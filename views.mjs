@@ -120,8 +120,8 @@ export function equipment(record, user, locations = []) {
   <p class="eyebrow">${escape(record.brand)} · ${escape(record.series)}</p><h1 itemprop="name">${escape(record.brand)} ${escape(record.model_number)}</h1>
   <meta itemprop="model" content="${escape(record.model_number)}">
   <p class="intro" itemprop="description">${escape(record.summary)}</p>
-  ${record.image ? `<figure class="catalog-image">${record.image.asset_path ?
-    `<img src="${escape(record.image.asset_path)}" alt="${escape(record.brand + ' ' + record.model_number)}" itemprop="image">` : ''}
+  ${record.image ? `<figure class="catalog-image">${(record.image.asset_path || record.image.preview_url) ?
+    `<img referrerpolicy="no-referrer" src="${escape(record.image.asset_path || record.image.preview_url)}" alt="${escape(record.brand + ' ' + record.model_number)}" itemprop="image">` : ''}
     <figcaption>${source(record.image,record.image.asset_path ? 'Image source' : (record.image.title || 'View manufacturer image'))}</figcaption></figure>` : ''}
   ${link('/ask?model=' + encodeURIComponent(record.slug), '✦ Ask about this model', 'button')}
   <div class="grid two section"><article class="panel"><h2>Specifications</h2>
@@ -133,6 +133,10 @@ export function equipment(record, user, locations = []) {
     ${record.serialRanges.map(range => `<li>${escape(range.serial_from)} – ${escape(range.serial_to)}
     <small>${range.is_demo ? 'Demo range for testing lookup' : source(range)}</small></li>`).join('')}
   </ul></article>` : ''}
+  ${record.maintenance?.length ? `<section class="panel section"><h2>Maintenance intervals</h2>
+    <ul>${record.maintenance.map(item => `<li><strong>${escape(item.cadence)} · ${escape(item.task)}</strong>
+    <p>${escape(item.guidance)} ${source(item,'Maintenance source')}</p></li>`).join('')}</ul>
+  </section>` : ''}
   <article class="panel"><h2>Verified parts & rebuild kits</h2>
   ${record.parts.length ? partsForm(record, user) : '<p>No model-specific parts fitment has been published for this equipment yet.</p>'}</article>
   ${user ? registration(record, user, locations) : ''}</section>`;

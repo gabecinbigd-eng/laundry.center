@@ -1,0 +1,2494 @@
+[
+  {
+    "slug": "lg-gcwf1069cs3",
+    "brand": "LG Commercial",
+    "series": "Giant-C",
+    "category": "commercial-washers",
+    "number": "GCWF1069CS3",
+    "name": "Giant-C Pro card-ready front-load washer",
+    "summary": "A commercial front-load washer with a 3.7 cu ft stainless-steel drum, pump drain, and inverter direct drive. The CS3 is the single-unit card configuration. LG lists this model as discontinued. Check the nameplate before selecting voltage-specific parts.",
+    "attributes": {
+      "Drum volume": "3.7 cu ft (104.8 L)",
+      "Max extraction speed": "1,200 rpm",
+      "Extract force": "449 G",
+      "Dimensions (W × H × D)": "27 × 38.7 × 30.2 in",
+      "Depth with door open": "52.6 in",
+      "Net weight": "191.8 lb (87 kg)",
+      "Drain": "Pump drain",
+      "Drive": "Inverter direct drive",
+      "Suspension": "Four friction dampers",
+      "Electrical": "LG lists 120 V / 60 Hz / 7 A and export ratings. Verify the nameplate.",
+      "Vend configuration": "Single-unit card-ready"
+    },
+    "source": {
+      "url": "https://solutions.lg.com/us/commercial-washers/lg-gcwf1069cs3",
+      "title": "LG GCWF1069CS3 specifications",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://solutions.lg.com/us/commercial-washers/lg-gcwf1069cs3",
+      "title": "View all LG product photos",
+      "verifiedOn": "2026-12-06",
+      "previewUrl": "https://media.us.lg.com/transform/ecomm-PDPGalleryThumbnail-350x350/3d861241-d74c-4304-a732-4d72be2c0ae7/MD08000910-D-01"
+    },
+    "documents": [
+      {
+        "kind": "Owner’s manual",
+        "url": "https://www.lg.com/us/support/product/lg-GCWF1069CS3.ASSEELC",
+        "title": "LG GCWF1069CS3 manuals and support",
+        "verifiedOn": "2026-12-06"
+      },
+      {
+        "kind": "Parts manual",
+        "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+        "title": "LG parts master and GCWF1069CS3 parts variations",
+        "verifiedOn": "2026-12-06"
+      },
+      {
+        "kind": "Service manual",
+        "url": "https://www.manualslib.com/manual/3845288/Lg-Gcwf1069cs3.html",
+        "title": "LG commercial washer service manual archive",
+        "verifiedOn": "2026-12-06"
+      }
+    ],
+    "maintenance": [
+      {
+        "cadence": "After each wash",
+        "task": "Dry the door and gasket",
+        "guidance": "Wipe moisture from the door and seal. Leave the door ajar to let the drum dry when the washer is out of use.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • After-wash care",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Weekly",
+        "task": "Clean the detergent dispenser",
+        "guidance": "Rinse the drawer and removable inserts with water to clear detergent buildup.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • Dispenser care",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Monthly",
+        "task": "Run TUB CLEAN",
+        "guidance": "Run the washer’s tub-clean program with the drum empty, following the manual for this model.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • Drum care",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Periodically",
+        "task": "Clean the inlet screens",
+        "guidance": "Check for sediment or mineral buildup, especially at hard-water sites.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • Inlet filter care",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Periodically",
+        "task": "Clean the drain-pump filter",
+        "guidance": "Check for debris that can restrict drainage. Use the owner’s manual for safe access and draining.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • Drain filter care",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Every five years",
+        "task": "Replace water inlet hoses",
+        "guidance": "Inspect hoses periodically for cracks, leaks, or wear and replace a damaged hose sooner.",
+        "source": {
+          "url": "https://manualsfile.com/product/pjl9l3gi5v.html",
+          "title": "LG GCWF1069CS3 owner’s manual • Water hose inspection and replacement",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ],
+    "parts": [
+      {
+        "number": "ABJ30921782",
+        "name": "Cabinet Assembly",
+        "description": "Cabinet identified at LG service location A100.",
+        "system": "Cabinet and loading door",
+        "type": "Cabinet",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A100. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3550ER1028A",
+        "name": "Cover, Rear",
+        "description": "Cover identified at LG service location A101.",
+        "system": "Cabinet and loading door",
+        "type": "Cover",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A101. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4830ER3001A",
+        "name": "Bush",
+        "description": "Bush identified at LG service location A102.",
+        "system": "Cabinet and loading door",
+        "type": "Bush",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A102. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4930ER3014A",
+        "name": "Holder",
+        "description": "Holder identified at LG service location A103.",
+        "system": "Cabinet and loading door",
+        "type": "Holder",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A103. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "FAA31690704",
+        "name": "Bolt Assembly",
+        "description": "Bolt identified at LG service location A104.",
+        "system": "Cabinet and loading door",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A104. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "FAA31690703",
+        "name": "Bolt Assembly",
+        "description": "Bolt identified at LG service location A105.",
+        "system": "Cabinet and loading door",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A105. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "FAA31690705",
+        "name": "Bolt Assembly",
+        "description": "Bolt identified at LG service location A106.",
+        "system": "Cabinet and loading door",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A106. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4810ER3024A",
+        "name": "Bracket, Hinge",
+        "description": "Bracket identified at LG service location A107.",
+        "system": "Cabinet and loading door",
+        "type": "Bracket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A107. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3550ER0045E",
+        "name": "Cover, Cabinet",
+        "description": "Cover identified at LG service location A130.",
+        "system": "Cabinet and loading door",
+        "type": "Cover",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A130. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AEJ33026601",
+        "name": "Holder Assembly",
+        "description": "Holder identified at LG service location A131.",
+        "system": "Cabinet and loading door",
+        "type": "Holder",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A131. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "2W20017E",
+        "name": "Clamp Assembly",
+        "description": "Clamp identified at LG service location A133.",
+        "system": "Cabinet and loading door",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A133. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4775ER2002E",
+        "name": "Hinge Assembly",
+        "description": "Hinge identified at LG service location A140.",
+        "system": "Cabinet and loading door",
+        "type": "Hinge",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A140. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AEJ33026401",
+        "name": "Holder Assembly",
+        "description": "Holder identified at LG service location A141.",
+        "system": "Cabinet and loading door",
+        "type": "Holder",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A141. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "ADC73648401",
+        "name": "Door Assembly",
+        "description": "Door identified at LG service location A150.",
+        "system": "Cabinet and loading door",
+        "type": "Door",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A150. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3212ER0005A",
+        "name": "Frame, Door(Outer)",
+        "description": "Frame identified at LG service location A151.",
+        "system": "Cabinet and loading door",
+        "type": "Frame",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A151. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3212ER1016A",
+        "name": "Frame, Door(Inner)",
+        "description": "Frame identified at LG service location A152.",
+        "system": "Cabinet and loading door",
+        "type": "Frame",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A152. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3650ER2004A",
+        "name": "Handle",
+        "description": "Component identified at LG service location A153.",
+        "system": "Cabinet and loading door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A153. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MFG62579001",
+        "name": "Locker, Hook",
+        "description": "Component identified at LG service location A154.",
+        "system": "Cabinet and loading door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A154. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3650FA3489A",
+        "name": "Handle",
+        "description": "Component identified at LG service location A155.",
+        "system": "Cabinet and loading door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A155. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AGM73610702",
+        "name": "Parts Assembly",
+        "description": "Assembly identified at LG service location A156.",
+        "system": "Cabinet and loading door",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A156. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3041ER0001C",
+        "name": "Base Assembly, Cabinet",
+        "description": "Cabinet identified at LG service location A200.",
+        "system": "Cabinet and loading door",
+        "type": "Cabinet",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A200. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4810ER3006A",
+        "name": "Bracket, Base",
+        "description": "Bracket identified at LG service location A201.",
+        "system": "Cabinet and loading door",
+        "type": "Bracket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A201. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AFC72755401",
+        "name": "Leg Assembly",
+        "description": "Assembly identified at LG service location A220.",
+        "system": "Cabinet and loading door",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A220. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5215FD3715U",
+        "name": "Hose, Inlet(hot)",
+        "description": "Hose identified at LG service location A275.",
+        "system": "Cabinet and loading door",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A275. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5215FD3715V",
+        "name": "Inlet hose(cold)",
+        "description": "Hose identified at LG service location A276.",
+        "system": "Cabinet and loading door",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A276. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3110ER2016A",
+        "name": "Case",
+        "description": "Component identified at LG service location A300.",
+        "system": "Cabinet and loading door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A300. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5006ER3009A",
+        "name": "Cap, Drain Hose",
+        "description": "Cap identified at LG service location A303.",
+        "system": "Cabinet and loading door",
+        "type": "Cap",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A303. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5006ER2012G",
+        "name": "Cap, Cover",
+        "description": "Cap identified at LG service location A310.",
+        "system": "Cabinet and loading door",
+        "type": "Cap",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A310. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6601ER1006G",
+        "name": "Switch Assembly, Pressure",
+        "description": "Switch identified at LG service location A410.",
+        "system": "Cabinet and loading door",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A410. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6411ER1006V",
+        "name": "Power Cord Assembly",
+        "description": "Assembly identified at LG service location A430.",
+        "system": "Cabinet and loading door",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A430. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EBF61315802",
+        "name": "Switch Assembly, Locker",
+        "description": "Switch identified at LG service location A440.",
+        "system": "Cabinet and loading door",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A440. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EBR81121307",
+        "name": "PCB Assembly, Main",
+        "description": "Control board identified at LG service location A450.",
+        "system": "Cabinet and loading door",
+        "type": "Control board",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A450. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3550ER1032A",
+        "name": "Cover, Protect",
+        "description": "Cover identified at LG service location A455.",
+        "system": "Cabinet and loading door",
+        "type": "Cover",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A455. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EBR81083402",
+        "name": "PCB Assembly, Sub",
+        "description": "Control board identified at LG service location A480.",
+        "system": "Cabinet and loading door",
+        "type": "Control board",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A480. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EAM62891002",
+        "name": "Filter Assembly",
+        "description": "Filter identified at LG service location A485.",
+        "system": "Cabinet and loading door",
+        "type": "Filter",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A485. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6877ER1047X",
+        "name": "Harness, Multi",
+        "description": "Harness identified at LG service location F120.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F120. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6877ER3003X",
+        "name": "Harness, Single",
+        "description": "Harness identified at LG service location F121.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F121. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6877ER3003V",
+        "name": "Harness, Single",
+        "description": "Harness identified at LG service location F122.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F122. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6850EC2007H",
+        "name": "Harness, Multi",
+        "description": "Harness identified at LG service location F130.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F130. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6877ER1016N",
+        "name": "Harness, Multi",
+        "description": "Harness identified at LG service location F140.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F140. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "6877ER3003B",
+        "name": "Harness, Single",
+        "description": "Harness identified at LG service location F145.",
+        "system": "Controls and wiring",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F145. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5221ER1003A",
+        "name": "Valve Assembly, Inlet",
+        "description": "Valve identified at LG service location F160.",
+        "system": "Controls and wiring",
+        "type": "Valve",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F160. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5220FR2006H",
+        "name": "Valve Assembly, Inlet",
+        "description": "Valve identified at LG service location F170.",
+        "system": "Controls and wiring",
+        "type": "Valve",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F170. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MEA61973302",
+        "name": "Guide, Cover",
+        "description": "Guide identified at LG service location F212.",
+        "system": "Controls and wiring",
+        "type": "Guide",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F212. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MBG62329501",
+        "name": "Button, Control",
+        "description": "Component identified at LG service location F214.",
+        "system": "Controls and wiring",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F214. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AGL73137009",
+        "name": "Panel Assembly, Drawer",
+        "description": "Panel identified at LG service location F220.",
+        "system": "Controls and wiring",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F220. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MBL62620901",
+        "name": "Cap, Siphone",
+        "description": "Cap identified at LG service location F226.",
+        "system": "Controls and wiring",
+        "type": "Cap",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F226. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4738ER1004A",
+        "name": "Bellows",
+        "description": "Component identified at LG service location F310.",
+        "system": "Dispenser and water inlet",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F310. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4738ER2002A",
+        "name": "Bellows",
+        "description": "Component identified at LG service location F315.",
+        "system": "Dispenser and water inlet",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F315. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214ER4003Z",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location F323.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F323. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214ER4001B",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location F324.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F324. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214ER4001R",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location F327.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F327. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214ER4003F",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location F340.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F340. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MEJ62484601",
+        "name": "Hose, Connector",
+        "description": "Hose identified at LG service location F360.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F360. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MEJ62484602",
+        "name": "Hose, Connector",
+        "description": "Hose identified at LG service location F365.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F365. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5215ER2002G",
+        "name": "Hose Assembly, Drain",
+        "description": "Hose identified at LG service location F430.",
+        "system": "Controls and wiring",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F430. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3W50712A",
+        "name": "Hanger",
+        "description": "Component identified at LG service location F432.",
+        "system": "Controls and wiring",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F432. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068C",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F441.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F441. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068E",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F461.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F461. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068A",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F462.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F462. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4860FR3092D",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F463.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F463. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4860FR3092K",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F464.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F464. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4860FR3092H",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F465.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F465. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068E",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location F468.",
+        "system": "Controls and wiring",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F468. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AJQ73413811",
+        "name": "Tub Assembly, Outer",
+        "description": "Tub identified at LG service location K105.",
+        "system": "Drum, drive and suspension",
+        "type": "Tub",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K105. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3045ER1017L",
+        "name": "Tub Assembly, Drum(Inner)",
+        "description": "Tub identified at LG service location K110.",
+        "system": "Drum, drive and suspension",
+        "type": "Tub",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K110. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AFH72909001",
+        "name": "Lifter Assembly",
+        "description": "Assembly identified at LG service location K111.",
+        "system": "Drum, drive and suspension",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K111. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4434ER0002J",
+        "name": "Spider",
+        "description": "Component identified at LG service location K115.",
+        "system": "Drum, drive and suspension",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K115. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4011FA4353E",
+        "name": "Bolt, Common",
+        "description": "Bolt identified at LG service location K117.",
+        "system": "Drum, drive and suspension",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K117. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MAP61913708",
+        "name": "Bearing, Ball",
+        "description": "Bearing identified at LG service location K121.",
+        "system": "Drum, drive and suspension",
+        "type": "Bearing",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K121. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MAP61913707",
+        "name": "Bearing, Ball",
+        "description": "Bearing identified at LG service location K122.",
+        "system": "Drum, drive and suspension",
+        "type": "Bearing",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K122. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4040FR4051C",
+        "name": "Bolt Assembly",
+        "description": "Bolt identified at LG service location K123.",
+        "system": "Drum, drive and suspension",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K123. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4036ER2004A",
+        "name": "Gasket",
+        "description": "Gasket identified at LG service location K125.",
+        "system": "Drum, drive and suspension",
+        "type": "Gasket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K125. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4866ER0007A",
+        "name": "Balance Weight",
+        "description": "Component identified at LG service location K130.",
+        "system": "Drum, drive and suspension",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K130. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "1SZZER4002A",
+        "name": "Screw, Customized",
+        "description": "Screw identified at LG service location K131.",
+        "system": "Drum, drive and suspension",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K131. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4866ER0004A",
+        "name": "Balance Weight",
+        "description": "Component identified at LG service location K135.",
+        "system": "Drum, drive and suspension",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K135. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3550ER0004H",
+        "name": "Cover, Tub",
+        "description": "Cover identified at LG service location K140.",
+        "system": "Drum, drive and suspension",
+        "type": "Cover",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K140. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4036ER4001B",
+        "name": "Gasket",
+        "description": "Gasket identified at LG service location K141.",
+        "system": "Drum, drive and suspension",
+        "type": "Gasket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K141. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "383EER3001W",
+        "name": "Parts Assembly",
+        "description": "Assembly identified at LG service location K142.",
+        "system": "Drum, drive and suspension",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K142. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4011FA4353B",
+        "name": "Bolt, Common",
+        "description": "Bolt identified at LG service location K143.",
+        "system": "Drum, drive and suspension",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K143. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4769ER4001B",
+        "name": "Float Assembly",
+        "description": "Assembly identified at LG service location K190.",
+        "system": "Drum, drive and suspension",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K190. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AEG33121528",
+        "name": "Heater Assembly",
+        "description": "Assembly identified at LG service location K320.",
+        "system": "Drum, drive and suspension",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K320. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4681EA2001T",
+        "name": "Motor Assembly, AC, Pump",
+        "description": "Motor identified at LG service location K340.",
+        "system": "Drain system",
+        "type": "Motor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K340. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://www.repairclinic.com/ProductDetail/2154773/c36",
+          "title": "View OEM drain pump photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214FR4006G",
+        "name": "Hose, Connector",
+        "description": "Hose identified at LG service location K342.",
+        "system": "Drain system",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K342. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3108ER1001E",
+        "name": "Casing, Pump",
+        "description": "Pump identified at LG service location K344.",
+        "system": "Drain system",
+        "type": "Pump",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K344. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EAU61383503",
+        "name": "Motor Assembly, AC, Pump",
+        "description": "Motor identified at LG service location K345.",
+        "system": "Drain system",
+        "type": "Motor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K345. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "383EER2001A",
+        "name": "Parts Assembly",
+        "description": "Assembly identified at LG service location K346.",
+        "system": "Drain system",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K346. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AJB73816004",
+        "name": "Stator Assembly",
+        "description": "Stator identified at LG service location K350.",
+        "system": "Drum, drive and suspension",
+        "type": "Stator",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K350. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AHL72914402",
+        "name": "Rotor Assembly",
+        "description": "Rotor identified at LG service location K360.",
+        "system": "Drum, drive and suspension",
+        "type": "Rotor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K360. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MBF62845101",
+        "name": "Bush, Rotor",
+        "description": "Bush identified at LG service location K361.",
+        "system": "Drum, drive and suspension",
+        "type": "Bush",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K361. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4970FR2084P",
+        "name": "Spring, Hinge",
+        "description": "Spring identified at LG service location K410.",
+        "system": "Drum, drive and suspension",
+        "type": "Spring",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K410. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4930FR3040A",
+        "name": "Holder",
+        "description": "Holder identified at LG service location K411.",
+        "system": "Drum, drive and suspension",
+        "type": "Holder",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K411. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4986ER0004L",
+        "name": "Gasket",
+        "description": "Gasket identified at LG service location K510.",
+        "system": "Drum, drive and suspension",
+        "type": "Gasket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K510. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MCD62387102",
+        "name": "Connector, Nozzle",
+        "description": "Connector identified at LG service location K512.",
+        "system": "Drum, drive and suspension",
+        "type": "Connector",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K512. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4974ER3008A",
+        "name": "Guide, Water",
+        "description": "Guide identified at LG service location K516.",
+        "system": "Drum, drive and suspension",
+        "type": "Guide",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K516. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4738ER1002A",
+        "name": "Bellows",
+        "description": "Component identified at LG service location K520.",
+        "system": "Drum, drive and suspension",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K520. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861ER2001F",
+        "name": "Clamp Assembly",
+        "description": "Clamp identified at LG service location K530.",
+        "system": "Drum, drive and suspension",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K530. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3504ER3002A",
+        "name": "Chamber, Air",
+        "description": "Component identified at LG service location K540.",
+        "system": "Drum, drive and suspension",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K540. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214FR4125N",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location K550.",
+        "system": "Drum, drive and suspension",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K550. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214FR4058Y",
+        "name": "Hose, Connector",
+        "description": "Hose identified at LG service location K570.",
+        "system": "Drum, drive and suspension",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K570. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4932ER4007B",
+        "name": "Connector, Hose",
+        "description": "Connector identified at LG service location K571.",
+        "system": "Drum, drive and suspension",
+        "type": "Connector",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K571. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068A",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location K572.",
+        "system": "Drum, drive and suspension",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K572. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "383EER3001J",
+        "name": "Parts Assembly",
+        "description": "Assembly identified at LG service location K610.",
+        "system": "Drum, drive and suspension",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K610. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4774FR3118B",
+        "name": "Hinge",
+        "description": "Hinge identified at LG service location K611.",
+        "system": "Drum, drive and suspension",
+        "type": "Hinge",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location K611. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=4",
+          "title": "LG Giant-C Pro exploded view, page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MCD63787601",
+        "name": "Connector, Hose",
+        "description": "Connector identified at LG service location M500.",
+        "system": "Cabinet and loading door",
+        "type": "Connector",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location M500. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068P",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location M505.",
+        "system": "Cabinet and loading door",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location M505. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4861FR3068K",
+        "name": "Clamp",
+        "description": "Clamp identified at LG service location M506.",
+        "system": "Cabinet and loading door",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location M506. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=7",
+          "title": "LG parts master • Giant-C Pro common parts",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AGU30071279",
+        "name": "Plate Assembly, Top",
+        "description": "Plate identified at LG service location A110.",
+        "system": "Cabinet and loading door",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A110. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MCK62998501",
+        "name": "Cover, Guide",
+        "description": "Cover identified at LG service location A117.",
+        "system": "Cabinet and loading door",
+        "type": "Cover",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A117. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AFG73189701",
+        "name": "Lid Assembly",
+        "description": "Lid identified at LG service location A160.",
+        "system": "Cabinet and loading door",
+        "type": "Lid",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A160. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MBL65796901",
+        "name": "Cap, Screw",
+        "description": "Cap identified at LG service location A161.",
+        "system": "Cabinet and loading door",
+        "type": "Cap",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A161. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3211ER1001S",
+        "name": "Frame Assembly",
+        "description": "Frame identified at LG service location A390.",
+        "system": "Cabinet and loading door",
+        "type": "Frame",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location A390. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "EBR83442801",
+        "name": "PCB Assembly, Display",
+        "description": "Control board identified at LG service location F110.",
+        "system": "Controls and wiring",
+        "type": "Control board",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F110. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AGL75092825",
+        "name": "Panel Assembly, Control",
+        "description": "Panel identified at LG service location F210.",
+        "system": "Controls and wiring",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F210. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "ACZ55907504",
+        "name": "Dispenser Assembly",
+        "description": "Dispenser identified at LG service location F300.",
+        "system": "Dispenser and water inlet",
+        "type": "Dispenser",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F300. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "AAZ68565002",
+        "name": "Box Assembly, Detergent",
+        "description": "Assembly identified at LG service location F301.",
+        "system": "Dispenser and water inlet",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F301. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=6",
+          "title": "LG Giant-C Pro exploded view, page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214ER4001A",
+        "name": "Hose, Inlet",
+        "description": "Hose identified at LG service location F326.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F326. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "5214FR4058D",
+        "name": "Hose, Connector",
+        "description": "Hose identified at LG service location F329.",
+        "system": "Dispenser and water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location F329. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=5",
+          "title": "LG Giant-C Pro exploded view, page 5",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "MDQ63560502",
+        "name": "Frame, Body",
+        "description": "Frame identified at LG service location M410.",
+        "system": "Cabinet and loading door",
+        "type": "Frame",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "Service location M410. Confirm the full model suffix and revision before ordering.",
+        "source": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=8",
+          "title": "LG parts master • GCWF1069CS3 card-single substitutions",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.fowlercompanies.com/wp-content/uploads/2019/11/LG-GCW-F_P-1069-parts-manual-1.pdf#page=3",
+          "title": "LG Giant-C Pro exploded view, page 3",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ]
+  }
+]

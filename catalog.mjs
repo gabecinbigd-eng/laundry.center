@@ -25,7 +25,7 @@ export async function model(slug) {
   const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
     WHERE m.slug=? AND m.published=1`, [slug]);
   if (!record) return null;
-  const [parts, documents, serialRanges, photos] = await Promise.all([
+  const [parts, documents, serialRanges, photos, maintenance] = await Promise.all([
     fitments(record.id),
     query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
       JOIN sources s ON s.id=d.source_id
@@ -34,10 +34,12 @@ export async function model(slug) {
       ORDER BY d.kind,s.title`, [record.id, record.series_id]),
     query(`SELECT r.serial_from,r.serial_to,r.is_demo,s.title,s.url FROM model_serial_ranges r
       LEFT JOIN sources s ON s.id=r.source_id WHERE r.model_id=? ORDER BY r.is_demo,r.serial_from`, [record.id]),
-    query(`SELECT media.asset_path,s.url,COALESCE(media.label,s.title) AS title FROM model_media media
+    query(`SELECT media.asset_path,media.preview_url,s.url,COALESCE(media.label,s.title) AS title FROM model_media media
       JOIN sources s ON s.id=media.source_id WHERE media.model_id=?`, [record.id]),
+    query(`SELECT x.task,x.cadence,x.guidance,s.url,s.title FROM model_maintenance x
+      JOIN sources s ON s.id=x.source_id WHERE x.model_id=? ORDER BY x.sort_order,x.task`, [record.id]),
   ]);
-  return { ...record, parts, documents, serialRanges, image: photos[0] || null };
+  return { ...record, parts, documents, serialRanges, maintenance, image: photos[0] || null };
 }
 
 function fitments(modelId, db) {

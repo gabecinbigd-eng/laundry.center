@@ -18,7 +18,8 @@ async function importImage(table, entityId, image, db) {
     throw new Error('An approved image asset must be a local catalog image.');
   }
   const source = await sourceId(image, db);
-  await query(`INSERT INTO ${table} VALUES (?,?,?,?)
+  const key = table === 'model_media' ? 'model_id' : 'part_id';
+  await query(`INSERT INTO ${table} (${key},source_id,asset_path,label) VALUES (?,?,?,?)
     ON DUPLICATE KEY UPDATE source_id=VALUES(source_id),asset_path=VALUES(asset_path),label=VALUES(label)`,
   [entityId,source,asset,image.title.slice(0,160)], db);
 }
@@ -48,6 +49,21 @@ async function importRecord(record, db) {
       [series.insertId, record.number, record.name, record.summary, JSON.stringify(record.attributes), source, modelId], db);
   }
   await importImage('model_media', modelId, record.image, db);
+  if (record.image && Object.hasOwn(record.image,'previewUrl')) {
+    const preview = record.image.previewUrl ? new URL(record.image.previewUrl) : null;
+    if (preview && (preview.origin !== 'https://media.us.lg.com' || preview.username || preview.password)) {
+      throw new Error('Unsupported manufacturer image host.');
+    }
+    await query('UPDATE model_media SET preview_url=? WHERE model_id=?', [preview?.href ?? null, modelId], db);
+  }
+  for (const [index,item] of (record.maintenance || []).entries()) {
+    if (!item.task || !item.cadence || !item.guidance) throw new Error('Incomplete maintenance guidance.');
+    const id = await sourceId(item.source, db);
+    await query(`INSERT INTO model_maintenance (model_id,task,cadence,guidance,source_id,sort_order) VALUES (?,?,?,?,?,?)
+      ON DUPLICATE KEY UPDATE cadence=VALUES(cadence),guidance=VALUES(guidance),source_id=VALUES(source_id),
+      sort_order=VALUES(sort_order)`, [modelId,item.task,item.cadence,item.guidance,id,index], db);
+  }
+
   for (const doc of record.documents || []) {
     const id = await sourceId(doc, db);
     const result = await query(`INSERT INTO documents (kind,source_id) VALUES (?,?)
