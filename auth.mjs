@@ -1,0 +1,34 @@
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { query } from './db.mjs';
+
+export const random = () => randomBytes(32).toString('hex');
+export const digest = value => createHash('sha256').update(value).digest('hex');
+
+export function passwordHash(password, salt = random()) {
+  return salt + ':' + scryptSync(password, salt, 64).toString('hex');
+}
+
+export function safeEqual(a, b) {
+  return typeof a === 'string' && typeof b === 'string' &&
+    Buffer.byteLength(a) === Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
+
+export async function currentUser(req) {
+  const token = req.headers.cookie?.match(/(?:^|;\s*)lc_session=([a-f0-9]{64})(?:;|$)/)?.[1];
+  if (!token) return null;
+  const [user] = await query(`SELECT u.id,u.email,s.org_id,s.csrf,m.role,o.name
+    FROM sessions s JOIN users u ON u.id=s.user_id JOIN organizations o ON o.id=s.org_id
+    JOIN memberships m ON m.user_id=u.id AND m.org_id=s.org_id
+    WHERE s.token_hash=? AND s.expires_at>UTC_TIMESTAMP()`, [digest(token)]);
+  return user ? { ...user, tokenHash: digest(token) } : null;
+}
+
+export async function withinLimit(key, max, seconds) {
+  const bucket = digest(key);
+  const window = Math.floor(Date.now() / (seconds * 1000));
+  await query(`INSERT INTO rate_limits(bucket,window_id,hits) VALUES (?,?,1)
+    ON DUPLICATE KEY UPDATE hits=IF(window_id=VALUES(window_id),hits+1,1),
+    window_id=VALUES(window_id)`, [bucket, window]);
+  const [row] = await query('SELECT hits FROM rate_limits WHERE bucket=?', [bucket]);
+  return row.hits <= max;
+}

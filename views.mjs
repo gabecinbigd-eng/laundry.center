@@ -1,0 +1,168 @@
+export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+
+const link = (href, label, classes = '') => `<a class="${classes}" href="${escape(href)}">${escape(label)}</a>`;
+const modelPath = slug => '/equipment/' + encodeURIComponent(slug);
+const nextPage = path => /^\/(?:ask(?:\?model=[a-z0-9-]+)?|equipment\/[a-z0-9-]+|workspace)$/.test(path) ? path : '/workspace';
+export { nextPage };
+const csrf = user => `<input type="hidden" name="csrf" value="${escape(user.csrf)}">`;
+const formModel = (record, user) => csrf(user) + `<input type="hidden" name="model" value="${record.id}">`;
+const source = (record, label = record.title) => {
+  const url = URL.parse(record.url);
+  if (!url || url.protocol !== 'https:') return escape(label);
+  return `<a href="${escape(url.href)}" rel="noopener noreferrer">${escape(label)} ↗</a>`;
+};
+
+export function layout({ title, body, brand, user, canonical }) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${escape(title ? title + ' | ' + brand : brand + ' — Commercial laundry equipment intelligence')}</title>
+  <meta name="description" content="Search commercial laundry equipment, check verified parts fitment, build rebuild kits and ask the catalog with manufacturer sources.">
+  ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
+  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head><body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
+  <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/plans','Workspace access')}</nav>
+  ${user ? link('/workspace','Workspace','button outline') : link('/login','Sign in','button outline')}</div></header>
+  <main class="wrap" id="content">${body}</main>
+  <footer><div class="wrap"><strong>${escape(brand)}</strong><span>Commercial laundry equipment intelligence</span>
+  ${link('/catalog','Catalog')}${link('/ask','Ask AI')}</div></footer></body></html>`;
+}
+
+const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">
+  <label class="sr-only" for="search">Search the catalog</label>
+  <input name="q" id="search" placeholder="Brand, model or OEM part number" maxlength="160" value="${escape(term)}">
+  ${groups.length ? `<label class="sr-only" for="category">Equipment type</label>
+  <select name="category" id="category"><option value="">All equipment</option>${groups.map(group =>
+  `<option value="${escape(group.slug)}" ${active === group.slug ? 'selected' : ''}>${escape(group.name)}</option>`).join('')}</select>` : ''}
+  <button type="submit">Search <span aria-hidden="true">↗</span></button></form>`;
+
+export function home(groups) {
+  const featured = ['commercial-washers', 'washer-extractors', 'tumble-dryers', 'stack-dryers'];
+  return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> Commercial laundry equipment</p>
+  <h1>Know the machine.<br><em>Find the right part.</em></h1>
+  <p class="intro">Look up equipment, find manufacturer documentation and build rebuild kits around verified parts fitment.</p>
+  ${searchBox()}<div class="hero-links">${link('/catalog','Browse the catalog →')}${link('/ask','✦ Ask the catalog')}</div></div>
+  <div class="hero-image" aria-hidden="true"></div></section>
+  <section class="section"><div class="section-title"><h2>Browse by equipment</h2>${link('/catalog','View all equipment →')}</div>
+  <div class="grid four">${featured.map((slug, index) => groups.find(group => group.slug === slug) || {
+    slug, name: ['Commercial washers','Washer-extractors','Commercial tumble dryers','Stack dryers'][index],
+  }).map((group, index) => `<a class="tile" href="/catalog?category=${encodeURIComponent(group.slug)}">
+    <span class="equipment-icon equipment-${index}" aria-hidden="true"></span><strong>${escape(group.name)}</strong><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>
+  <section class="section offerings"><h2>Tools for running and servicing your laundry</h2><div class="grid three">
+  ${[
+    ['Laundry owners','Track machines by location and serial number. Ask questions with links to manufacturer sources.','/workspace','Open workspace'],
+    ['Technicians & service engineers','Check part numbers and serial applicability before saving a rebuild kit.','/catalog','Find a model'],
+    ['Catalog owners','Publish source-backed equipment records and expose catalog lookup through MCP.','/catalog','Browse published records'],
+  ].map(([title, description, href, label]) => `<article class="panel"><h3>${title}</h3><p>${description}</p>${link(href,label + ' →')}</article>`).join('')}</div></section>`;
+}
+
+export function catalog(groups, results, term, category) {
+  return `<section class="section"><p class="eyebrow">Equipment reference</p><h1>Equipment catalog</h1>
+  ${searchBox(term, groups, category)}<div class="section-title results-heading"><h2>${term ? 'Results for “' + escape(term) + '”' : 'Published models'}</h2>
+  <span>${results.length}${results.length === 40 ? '+' : ''} models</span></div>
+  <div class="grid three">${results.map(record => `<article class="panel"><p class="eyebrow">${escape(record.brand)}</p>
+  <h3>${link(modelPath(record.slug), record.model_number + ' · ' + record.name)}</h3>
+  <p>${escape(record.summary)}</p><span class="muted">${escape(record.category)}</span></article>`).join('')}</div>
+  ${results.length ? '' : '<p class="panel">No published models match this search. Try the exact number on the equipment plate or choose another category.</p>'}</section>`;
+}
+
+export function equipment(record, user) {
+  const attributes = typeof record.attributes === 'string' ? JSON.parse(record.attributes) : record.attributes;
+  return `<section class="section" itemscope itemtype="https://schema.org/Product"><p class="crumb">${link('/catalog','Equipment catalog')} / ${escape(record.category)}</p>
+  <p class="eyebrow">${escape(record.brand)} · ${escape(record.series)}</p><h1 itemprop="name">${escape(record.brand)} ${escape(record.model_number)}</h1>
+  <meta itemprop="model" content="${escape(record.model_number)}">
+  <p class="intro" itemprop="description">${escape(record.summary)}</p>
+  ${link('/ask?model=' + encodeURIComponent(record.slug), '✦ Ask about this model', 'button')}
+  <div class="grid two section"><article class="panel"><h2>Specifications</h2>
+    <dl>${Object.entries(attributes).map(([key,value]) => `<dt>${escape(key)}</dt><dd>${escape(value)}</dd>`).join('')}</dl>
+    <p>${source(record)} <small>Checked ${escape(record.verified_on)}</small></p></article>
+    <article class="panel"><h2>Documentation</h2>
+    ${record.documents.length ? '<ul>' + record.documents.map(doc => `<li>${source(doc)} <small>${escape(doc.kind)}</small></li>`).join('') + '</ul>' : '<p>No linked documents yet.</p>'}</article></div>
+  <article class="panel"><h2>Verified parts & rebuild kits</h2>
+  ${record.parts.length ? partsForm(record, user) : '<p>No model-specific parts fitment has been published for this equipment yet.</p>'}</article>
+  ${user ? `<article class="panel section"><h2>Register this machine</h2><form class="stack" method="post" action="/workspace/assets">
+    ${formModel(record, user)}<label>Asset name<input name="name" maxlength="150" required></label>
+    <label>Location<input name="location" maxlength="150" required></label>
+    <label>Serial number<input name="serial" maxlength="64" required></label><button>Add to fleet</button></form></article>` : ''}</section>`;
+}
+
+function partsForm(record, user) {
+  const canSave = user && user.role !== 'catalog_manager';
+  const rows = record.parts.map(part => `<li>${canSave ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ` : ''}
+    <strong>${escape(part.part_number)}</strong> · ${escape(part.name)} · Qty ${part.quantity}${canSave ? '</label>' : ''}
+    <small>${part.serial_from === null ? 'All documented serials' : escape(part.serial_from) + ' – ' + escape(part.serial_to)} · ${source(part, 'Fitment source')}</small></li>`).join('');
+  if (!canSave) return '<ul>' + rows + '</ul>' + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));
+  return `<form class="stack" method="post" action="/workspace/kits">${formModel(record,user)}<ul class="parts">${rows}</ul>
+    <label>Kit name<input name="name" maxlength="150" required></label>
+    <label>Machine serial number<input name="serial" maxlength="64"></label><button>Save rebuild kit</button></form>`;
+}
+
+export function login(error = '', next = '/workspace') {
+  return `<section class="section narrow"><p class="eyebrow">Workspace access</p><h1>Sign in</h1>
+  <form class="panel stack" method="post" action="/login"><input type="hidden" name="next" value="${nextPage(next)}">${error ? `<p role="alert">${escape(error)}</p>` : ''}
+  <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button>Sign in</button></form></section>`;
+}
+
+export function workspace(user, assets, kits, history) {
+  const grouped = Map.groupBy(kits, kit => kit.id);
+  return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
+  <div class="grid two"><article class="panel"><h2>Equipment fleet</h2>
+  ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${escape(asset.model_number)} · ${escape(asset.serial_number)}</small>${user.role !== 'catalog_manager' ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
+  ${link('/catalog','Find a model to register →')}</article>
+  <article class="panel"><h2>Saved rebuild kits</h2>
+  ${[...grouped.values()].map(rows => `<section><h3>${escape(rows[0].name)}</h3><p>${escape(rows[0].model_number)} · ${escape(rows[0].serial_number || 'No serial required')}</p>
+  <ul>${rows.map(row => `<li>${row.quantity} × ${escape(row.part_number)} · ${escape(row.part)}</li>`).join('')}</ul></section>`).join('') || '<p>No saved rebuild kits.</p>'}
+  ${link('/catalog','Find parts for a kit →')}</article></div>
+  <section class="section"><h2>Service history</h2>${serviceOrders(user, assets, history)}</section>
+  <form class="section" method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
+}
+
+export function ask(user, record) {
+  return `<section class="section narrow"><p class="eyebrow">Source-backed Q&A</p><h1>Ask the catalog</h1>
+  <p class="intro">Ask about model specifications, documented parts or available manuals. Answers cite the catalog evidence they use.</p>
+  ${record ? `<p>Equipment selected: <strong>${escape(record.brand)} ${escape(record.model_number)}</strong></p>` :
+  `<p>${link('/catalog','Select a model from the catalog')} to ask about a specific machine.</p>`}
+  ${user ? `<form class="panel stack" id="ask-form" action="/api/questions" method="post">${csrf(user)}
+  <input type="hidden" name="equipment" value="${escape(record?.slug)}">
+  <label>Question<textarea name="question" maxlength="600" placeholder="What manuals are available for this model?" required></textarea></label>
+  <button>Ask AI ✦</button></form><div id="answer" class="section" aria-live="polite"></div>` :
+  link('/login?next=' + encodeURIComponent('/ask' + (record ? '?model=' + record.slug : '')),'Sign in to ask a question','button')}</section>`;
+}
+
+function issueForm(user, asset) {
+  return `<details><summary>Report an issue</summary><form class="stack" method="post" action="/workspace/issues">
+  ${csrf(user)}<input type="hidden" name="asset" value="${asset.id}">
+  <label>Issue summary<input name="summary" maxlength="200" required></label><button>Create work order</button></form></details>`;
+}
+
+function serviceOrders(user, assets, history) {
+  const grouped = Map.groupBy(history, event => event.id);
+  if (!grouped.size) return '<p>No work orders reported.</p>';
+  return '<div class="grid two">' + [...grouped.values()].map(events => {
+    const order = events[0];
+    const next = { reported: 'in_progress', in_progress: 'completed' }[order.status];
+    const asset = assets.find(item => item.id === order.asset_id);
+    return `<article class="panel"><h3>${escape(order.summary)}</h3><p>${escape(asset?.name)} · ${order.status.replaceAll('_',' ')}</p>
+    <ul>${events.map(event => `<li>${escape(event.note)} <small>${escape(event.created_at)} UTC</small></li>`).join('')}</ul>
+    ${next && user.role !== 'catalog_manager' ? `<form class="stack" method="post" action="/workspace/orders">
+    ${csrf(user)}<input type="hidden" name="order" value="${order.id}"><input type="hidden" name="status" value="${next}">
+    <label>Service note<textarea name="note" maxlength="1000" required></textarea></label><button>${next === 'completed' ? 'Complete work order' : 'Start work'}</button></form>` : ''}</article>`;
+  }).join('') + '</div>';
+}
+
+export function plans(error = '') {
+  return `<section class="section narrow"><p class="eyebrow">Commercial laundry workspace</p><h1>Request access</h1>
+  <p class="intro">Get workspace access for fleet records, service history, verified rebuild kits and source-backed AI Q&A.</p>
+  <form class="panel stack" method="post" action="/plans">
+  ${error ? `<p role="alert">${escape(error)}</p>` : ''}
+  <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  <label>Organization<input name="organization" autocomplete="organization" maxlength="150" required></label>
+  <label>Role<select name="audience" required><option value="">Choose your role</option>
+  <option value="owner">Laundry owner</option><option value="technician">Repair technician</option>
+  <option value="engineer">Service and repair engineer</option><option value="catalog_manager">Catalog owner</option></select></label>
+  <button>Request workspace access</button></form></section>`;
+}

@@ -1,0 +1,119 @@
+CREATE TABLE IF NOT EXISTS industries (
+ id INT PRIMARY KEY AUTO_INCREMENT, slug VARCHAR(100) NOT NULL UNIQUE, name VARCHAR(120) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS categories (
+ id INT PRIMARY KEY AUTO_INCREMENT, industry_id INT NOT NULL REFERENCES industries(id),
+ slug VARCHAR(100) NOT NULL UNIQUE, name VARCHAR(120) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS brands (
+ id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(120) NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS series (
+ id INT PRIMARY KEY AUTO_INCREMENT, brand_id INT NOT NULL REFERENCES brands(id),
+ category_id INT NOT NULL REFERENCES categories(id), name VARCHAR(120) NOT NULL,
+ UNIQUE (brand_id, category_id, name)
+);
+CREATE TABLE IF NOT EXISTS sources (
+ id INT PRIMARY KEY AUTO_INCREMENT, url VARCHAR(700) NOT NULL, title VARCHAR(255) NOT NULL,
+ verified_on DATE NOT NULL, UNIQUE(url)
+);
+CREATE TABLE IF NOT EXISTS models (
+ id INT PRIMARY KEY AUTO_INCREMENT, series_id INT NOT NULL REFERENCES series(id),
+ slug VARCHAR(140) NOT NULL UNIQUE, model_number VARCHAR(120) NOT NULL,
+ name VARCHAR(160) NOT NULL, summary TEXT NOT NULL, attributes JSON NOT NULL,
+ source_id INT NOT NULL REFERENCES sources(id), published BOOLEAN NOT NULL DEFAULT FALSE,
+ UNIQUE (series_id, model_number)
+);
+CREATE TABLE IF NOT EXISTS parts (
+ id INT PRIMARY KEY AUTO_INCREMENT, brand_id INT NOT NULL REFERENCES brands(id),
+ part_number VARCHAR(120) NOT NULL, name VARCHAR(160) NOT NULL, description TEXT NOT NULL,
+ source_id INT NOT NULL REFERENCES sources(id), published BOOLEAN NOT NULL DEFAULT FALSE,
+ UNIQUE(brand_id, part_number)
+);
+CREATE TABLE IF NOT EXISTS fitments (
+ id INT PRIMARY KEY AUTO_INCREMENT, model_id INT NOT NULL REFERENCES models(id),
+ part_id INT NOT NULL REFERENCES parts(id), quantity SMALLINT UNSIGNED NOT NULL,
+ serial_from VARCHAR(64) NULL, serial_to VARCHAR(64) NULL,
+ source_id INT NOT NULL REFERENCES sources(id), verified BOOLEAN NOT NULL DEFAULT FALSE,
+ CHECK (quantity > 0), CHECK ((serial_from IS NULL) = (serial_to IS NULL)),
+ INDEX(model_id, part_id)
+);
+CREATE TABLE IF NOT EXISTS documents (
+ id INT PRIMARY KEY AUTO_INCREMENT, kind VARCHAR(80) NOT NULL,
+ source_id INT NOT NULL REFERENCES sources(id), UNIQUE(kind,source_id)
+);
+CREATE TABLE IF NOT EXISTS model_documents (
+ model_id INT NOT NULL REFERENCES models(id), document_id INT NOT NULL REFERENCES documents(id),
+ PRIMARY KEY(model_id,document_id)
+);
+CREATE TABLE IF NOT EXISTS series_documents (
+ series_id INT NOT NULL REFERENCES series(id), document_id INT NOT NULL REFERENCES documents(id),
+ PRIMARY KEY(series_id,document_id)
+);
+CREATE TABLE IF NOT EXISTS organizations (
+ id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(150) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS users (
+ id INT PRIMARY KEY AUTO_INCREMENT, email VARCHAR(254) NOT NULL UNIQUE, password_hash VARCHAR(200) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS memberships (
+ user_id INT NOT NULL REFERENCES users(id), org_id INT NOT NULL REFERENCES organizations(id),
+ role ENUM('owner','technician','engineer','catalog_manager') NOT NULL, PRIMARY KEY(user_id,org_id)
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash CHAR(64) PRIMARY KEY, user_id INT NOT NULL REFERENCES users(id),
+ org_id INT NOT NULL REFERENCES organizations(id), csrf CHAR(64) NOT NULL, expires_at DATETIME NOT NULL,
+ INDEX(expires_at)
+);
+CREATE TABLE IF NOT EXISTS assets (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ model_id INT NOT NULL REFERENCES models(id), name VARCHAR(150) NOT NULL,
+ location VARCHAR(150) NOT NULL, serial_number VARCHAR(64) NOT NULL, INDEX(org_id)
+);
+CREATE TABLE IF NOT EXISTS kits (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ model_id INT NOT NULL REFERENCES models(id), name VARCHAR(150) NOT NULL, serial_number VARCHAR(64) NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX(org_id)
+);
+CREATE TABLE IF NOT EXISTS kit_items (
+ kit_id INT NOT NULL REFERENCES kits(id), fitment_id INT NOT NULL REFERENCES fitments(id),
+ quantity SMALLINT UNSIGNED NOT NULL, PRIMARY KEY(kit_id,fitment_id), CHECK(quantity > 0)
+);
+CREATE TABLE IF NOT EXISTS rate_limits (
+ bucket CHAR(64) PRIMARY KEY, window_id BIGINT NOT NULL, hits INT NOT NULL
+);
+
+INSERT IGNORE INTO industries (slug,name) VALUES ('commercial-laundry','Commercial laundry');
+INSERT IGNORE INTO categories (industry_id,slug,name)
+SELECT id, templates.slug, templates.name FROM industries JOIN (
+ SELECT 'commercial-washers' AS slug, 'Commercial washers' AS name
+ UNION ALL SELECT 'washer-extractors','Washer-extractors'
+ UNION ALL SELECT 'tumble-dryers','Commercial tumble dryers'
+ UNION ALL SELECT 'stack-dryers','Stack dryers'
+ UNION ALL SELECT 'stack-washer-dryers','Stack washer-dryers'
+ UNION ALL SELECT 'tunnel-washers','Industrial tunnel washers'
+ UNION ALL SELECT 'extractors','Industrial extractors'
+ UNION ALL SELECT 'flatwork-ironers','Flatwork ironers'
+ UNION ALL SELECT 'folding-machines','Folding machines'
+ UNION ALL SELECT 'payment-systems','Laundry payment systems'
+ UNION ALL SELECT 'chemical-dispensing','Chemical dispensing equipment'
+ UNION ALL SELECT 'water-heating','Water heating equipment'
+ UNION ALL SELECT 'water-treatment','Water treatment equipment'
+ UNION ALL SELECT 'ventilation','Laundry ventilation equipment'
+) AS templates ON industries.slug = 'commercial-laundry';
+
+CREATE TABLE IF NOT EXISTS access_requests (
+ id INT PRIMARY KEY AUTO_INCREMENT, email VARCHAR(254) NOT NULL, organization VARCHAR(150) NOT NULL,
+ audience ENUM('owner','technician','engineer','catalog_manager') NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(email,audience)
+);
+CREATE TABLE IF NOT EXISTS work_orders (
+ id INT PRIMARY KEY AUTO_INCREMENT, asset_id INT NOT NULL REFERENCES assets(id),
+ summary VARCHAR(200) NOT NULL, status ENUM('reported','in_progress','completed') NOT NULL DEFAULT 'reported',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS work_order_events (
+ id INT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL REFERENCES work_orders(id),
+ user_id INT NOT NULL REFERENCES users(id), status ENUM('reported','in_progress','completed') NOT NULL,
+ note VARCHAR(1000) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

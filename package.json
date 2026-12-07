@@ -1,0 +1,22 @@
+{
+  "name": "laundrocat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.22.2"
+  },
+  "scripts": {
+    "start": "node app.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "provision": "node scripts/provision.mjs",
+    "test": "node --test",
+    "build": "for file in *.mjs *.cjs public/*.js scripts/*.mjs; do node --check \"$file\" || exit 1; done",
+    "check:source": "git diff --cached --check && node scripts/check-source.mjs",
+    "import:catalog": "node scripts/import-catalog.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "mysql2": "3.26.1"
+  }
+}

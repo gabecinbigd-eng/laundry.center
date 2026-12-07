@@ -1,0 +1,86 @@
+import { query, transaction } from './db.mjs';
+
+const models = `FROM models m JOIN series se ON se.id=m.series_id
+ JOIN brands b ON b.id=se.brand_id JOIN categories c ON c.id=se.category_id
+ JOIN sources s ON s.id=m.source_id`;
+const modelFields = `m.id,m.slug,m.name,m.model_number,m.summary,m.attributes,
+ b.name AS brand,se.name AS series,c.name AS category,s.url,s.title,s.verified_on`;
+
+export const categories = () => query('SELECT slug,name FROM categories ORDER BY name');
+
+export function search(term = '', category = '') {
+  const pattern = '%' + term.trim().replace(/[!%_]/g, '!$&') + '%';
+  return query(`SELECT ${modelFields} ${models} WHERE m.published=1
+    AND (?='' OR c.slug=?) AND (
+    CONCAT_WS(' ',m.model_number,m.name,b.name,se.name,c.name,m.summary) LIKE ? ESCAPE '!'
+    OR EXISTS (SELECT 1 FROM fitments f JOIN parts p ON p.id=f.part_id
+      WHERE f.model_id=m.id AND f.verified=1 AND p.published=1
+      AND CONCAT_WS(' ',p.part_number,p.name) LIKE ? ESCAPE '!'))
+    ORDER BY (m.model_number=?) DESC, b.name,m.model_number LIMIT 40`,
+  [category, category, pattern, pattern, term.trim()]);
+}
+
+export async function model(slug) {
+  const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
+    WHERE m.slug=? AND m.published=1`, [slug]);
+  if (!record) return null;
+  const [parts, documents] = await Promise.all([
+    fitments(record.id),
+    query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
+      JOIN sources s ON s.id=d.source_id
+      WHERE EXISTS (SELECT 1 FROM model_documents x WHERE x.document_id=d.id AND x.model_id=?)
+      OR EXISTS (SELECT 1 FROM series_documents x WHERE x.document_id=d.id AND x.series_id=?)
+      ORDER BY d.kind,s.title`, [record.id, record.series_id]),
+  ]);
+  return { ...record, parts, documents };
+}
+
+function fitments(modelId, db) {
+  return query(`SELECT f.id,f.part_id,p.part_number,p.name,f.quantity,f.serial_from,f.serial_to,
+    s.title,s.url,s.verified_on FROM fitments f JOIN parts p ON p.id=f.part_id
+    JOIN sources s ON s.id=f.source_id WHERE f.model_id=? AND f.verified=1
+    AND p.published=1 ORDER BY p.name,f.id`, [modelId], db);
+}
+
+export function appliesToSerial(fitment, serial) {
+  const { serial_from: start, serial_to: end } = fitment;
+  if (start === null && end === null) return true;
+  if (!serial || !start || !end) return false;
+  if (start === end) return serial === start;
+  // Numeric ranges require a consistent width. Other formats require exact serial evidence.
+  return [start, end, serial].every(value => /^\d+$/.test(value) && value.length === start.length)
+    && serial >= start && serial <= end;
+}
+
+export async function saveKit(orgId, { modelId, name, serial, components }) {
+  return transaction(async db => {
+    const [equipment] = await query('SELECT id FROM models WHERE id=? AND published=1 FOR UPDATE', [modelId], db);
+    if (!equipment) return null;
+    const available = await fitments(modelId, db);
+    const eligible = new Map(available.filter(part => appliesToSerial(part, serial)).map(part => [part.id, part]));
+    if (!components.every(id => eligible.has(id))) return null;
+    const parts = new Set(components.map(id => eligible.get(id).part_id));
+    if (parts.size !== components.length) return null;
+    const kit = await query('INSERT INTO kits (org_id,model_id,name,serial_number) VALUES (?,?,?,?)',
+      [orgId, modelId, name, serial || null], db);
+    for (const id of components) {
+      await query('INSERT INTO kit_items (kit_id,fitment_id,quantity) VALUES (?,?,?)',
+        [kit.insertId, id, eligible.get(id).quantity], db);
+    }
+    return kit.insertId;
+  });
+}
+
+export function allSlugs() {
+  return query('SELECT slug FROM models WHERE published=1 ORDER BY slug');
+}
+
+export async function modelsInQuestion(question) {
+  const tokens = question.match(/[\p{L}\p{N}][\p{L}\p{N}._/-]*/gu) || [];
+  const identifiers = [...new Set(tokens.map(token => token.replace(/[.]+$/, ''))
+    .filter(token => /[0-9]/.test(token)))].slice(0, 30);
+  if (!identifiers.length) return [];
+  const placeholders = identifiers.map(() => '?').join(',');
+  return query(`SELECT slug FROM models WHERE published=1 AND model_number IN (${placeholders})
+    ORDER BY slug LIMIT 4`, identifiers);
+}

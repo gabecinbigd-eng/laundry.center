@@ -1,0 +1,50 @@
+# LaundroCat
+
+LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.2, Express and MariaDB 10.11 or later. The catalog serves HTML with canonical URLs, product markup and a sitemap. Customers can register equipment, track basic work orders, and save rebuild kits from documented parts. The private Q&A uses published catalog evidence. The read-only MCP endpoint exposes that same public catalog to authorized clients.
+
+## Local setup
+
+1. Create an empty MariaDB database and a dedicated database user.
+2. Copy `.env.example` to `.env` and set the database connection. Use Node from `.nvmrc`.
+3. Run the following commands.
+
+   ```sh
+   npm ci --ignore-scripts
+   npm test
+   npm run build
+   npm run migrate
+   npm run import:catalog -- data/starter-catalog.json
+   npm start
+   ```
+
+4. Open http://localhost:3000. For an initial organization account, supply `INITIAL_PASSWORD` in your private shell environment and run `npm run provision -- owner@example.test 'Example Laundry' owner`. Use a generated password. Unset the environment variable when done.
+
+The public plans page saves access requests for a deployment operator to review. Review `access_requests` through the database console. The CLI provisions a new organization and its first account. Password reset, MFA, self-service invitations and subscription checkout are future work. Organization roles are intentionally limited in this release. Users sign in to their first organization membership.
+
+## Catalog operations
+
+Review the evidence before running the import. The seed includes equipment from [Dexter Laundry](https://www.dexter.com/product-finder/?industry=on-premise&model=145&product=hardmount-washer&q=&questions=&style=6-cycle) and [Girbau](https://www.girbau.com/en-gb/commercial-washing-machines/hs-commercial-washers/). The Dexter T-600 starter kit components are documented inlet accessories scoped to the six-cycle on-premise model. Verify the equipment nameplate, configuration and documentation revision before ordering. The seed includes no price, stock, aftermarket-equivalence or reliability claims.
+
+Use the starter JSON as an import template. Imports publish reviewed data in a transaction. Model records, sources, parts, and exact fitment scopes are updated in place. Omitting a previously published record does not retire it. Keep a stable model slug. Give fitments an exact serial or a same-width numeric range when the source imposes one. Review serial syntax before import. Other serial ranges require an explicit comparator design before publication.
+
+## AI and MCP
+
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` to enable signed-in Q&A. Users can choose a model from its model page or include an exact model number in a question. The provider receives the question and public catalog evidence. Questions should exclude private data. Document links identify available documents. The app does not fetch or index manufacturer documents. The Q&A limit is ten questions per user per hour.
+
+Set a random `MCP_TOKEN` of at least 32 characters for the stateless Streamable HTTP endpoint at `/mcp`. Configure the client to send `Authorization: Bearer <token>` and accept JSON and event streams. It exposes `search_catalog` and `get_model` and returns JSON. This endpoint supports private bearer-token clients. OAuth discovery and public integration approval are future work. See the [MCP Streamable HTTP specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) and [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+Public API endpoints are `GET /api/catalog/search?q=&category=` and `GET /api/catalog/models/:slug`. Search returns at most 40 models. Use `/sitemap.xml` to discover published canonical pages.
+
+## cPanel deployment
+
+Target hostname is `laundrocat.4dfw.biz`. Use a dedicated cPanel app root such as `~/apps/LaundroCat` and a separate subdomain document root such as `~/public_html/LaundroCat`. Keep source, database credentials, and private files outside the public document root. Use the current [cPanel Node application guide](https://docs.cpanel.net/knowledge-base/web-services/how-to-install-a-node.js-application/) to confirm the account supports Passenger and Node 24.
+
+1. Create the subdomain, confirm DNS, and enable HTTPS. Create a new cPanel MariaDB database and scoped user for LaundroCat.
+2. Install the selected source revision into the private app root. Set `NODE_ENV=production`, `PUBLIC_URL=https://laundrocat.4dfw.biz`, and the DB environment in the app environment or a private mode-600 `.env`. Remove the local `PORT` setting when using Passenger.
+3. Run `npm ci --ignore-scripts`, `npm test`, `npm run build`, `npm run migrate`, and import the reviewed starter data. Provision the first organization account.
+4. Register the app at the subdomain root with `passenger.cjs` as its startup file. Restart using the app manager.
+5. Verify `/healthz`, `/catalog`, a model page, and `/sitemap.xml` over HTTPS. Verify sign-in, a kit, a service order, and Q&A with a test organization. Verify MCP with a configured client. Record the exact Git revision and health response.
+
+## Release boundaries
+
+This first release includes three source-backed equipment listings, parts for one documented configuration, a private fleet workspace, basic work orders, access-request capture, a Q&A integration, and a public-catalog MCP interface. Full maintenance scheduling, supplier inventory, procurement, paid SaaS subscriptions and commerce, broad manufacturer research and document indexing, and connected-machine telemetry are future work.

@@ -1,0 +1,75 @@
+:root{color-scheme:dark;--bg:#09151e;--panel:#122430;--line:#344f5e;--ink:#edf4f8;--muted:#b6c6d0;--accent:#66e5ff;--accent-text:#07232d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1240px,calc(100% - 72px));margin-inline:auto}
+header,footer{border-color:var(--line);border-style:solid;border-width:0 0 1px;background:#0c1b25}
+.navbar,footer .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:790;letter-spacing:-.055em;color:var(--ink)}
+.mark,.equipment-icon{display:inline-block;width:30px;height:30px;position:relative;border:2px solid var(--accent);border-radius:7px;color:var(--accent)}
+.mark::after,.equipment-icon::after{content:"";position:absolute;inset:7px 5px 4px;border:1.5px solid currentColor;border-radius:50%}
+.mark::before,.equipment-icon::before{content:"";position:absolute;top:3px;right:4px;width:5px;border-top:2px solid currentColor}
+nav{display:flex;gap:30px}
+nav a{color:var(--ink);font-weight:600}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:7px;padding:10px 17px;background:var(--accent);color:var(--accent-text);font:inherit;font-weight:750;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{filter:brightness(1.1);text-decoration:none}
+button:disabled{opacity:.65;cursor:wait}
+.outline{background:transparent;border-color:var(--line);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{min-height:62vh}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;min-height:505px;margin-top:36px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#10212d}
+.hero-copy{padding:clamp(28px,4.2vw,62px);position:relative;z-index:1}
+.hero-image{background:linear-gradient(90deg,#10212d 0%,transparent 25%),url('/laundry-hero.jpg') center/cover,#182e3c;min-height:240px}
+.eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:760;margin:0 0 13px}
+.eyebrow i{display:inline-block;background:var(--accent);border-radius:50%;width:7px;height:7px;margin-right:5px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.035em;margin:0 0 14px}
+h1{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:780}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(1.35rem,2.5vw,2rem)}
+h3{font-size:1.27rem}
+.intro{color:var(--muted);font-size:1.12rem;max-width:50ch;margin:0 0 26px}
+.hero-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;font-size:.93rem;font-weight:650}
+.section{margin-block:36px}
+.section-title{display:flex;gap:14px;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.section-title h2{margin:0}
+.results-heading{margin-top:32px}
+.grid{display:grid;gap:15px}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.tile{color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:17px;align-items:center}
+.tile .equipment-icon{grid-column:1/-1}
+.tile .arrow{color:var(--accent)}
+.equipment-1{border-radius:3px}
+.equipment-2{border-style:dashed}
+.equipment-3{height:34px;width:24px}
+.tile:hover{border-color:var(--accent);text-decoration:none}
+.panel p,.muted,small,.crumb,footer span{color:var(--muted)}
+.panel li small{display:block}
+.panel li{padding-block:5px}
+.panel dl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel dd{margin:0;color:var(--muted)}
+.search{display:flex;gap:8px;max-width:780px}
+input,select,textarea{min-width:0;width:100%;border:1px solid var(--line);background:#0a1a25;color:var(--ink);border-radius:7px;font:inherit;padding:10px 12px}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+.search select{max-width:230px}
+.search button{white-space:nowrap}
+.narrow{max-width:720px}
+.stack{display:grid;gap:16px;max-width:680px}
+.stack button{justify-self:start}
+.stack label{font-weight:650}
+.stack label input,.stack textarea{display:block;margin-top:5px}
+.stack textarea{min-height:105px}
+.stack .check input{display:inline;width:auto}
+.answer-text{white-space:pre-wrap}
+footer{border-width:1px 0 0;margin-top:55px}
+footer span{margin-right:auto}
+.skip,.sr-only{position:absolute;left:-10000px}
+.skip:focus{left:10px;top:8px;z-index:2;background:var(--panel);padding:8px}
+@media(max-width:900px){.hero{grid-template-columns:1fr .65fr}.four,.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.wrap{width:calc(100% - 30px)}.navbar{gap:12px;flex-wrap:wrap;min-height:66px;padding-block:10px}.wordmark{font-size:20px}nav{order:3;width:100%;gap:20px}.hero{grid-template-columns:1fr;margin-top:23px}.hero-image{min-height:190px;background-image:linear-gradient(180deg,#10212d 0%,transparent 22%),url('/laundry-hero.jpg')}.three,.two{grid-template-columns:1fr}.tile,.panel{padding:16px}.search{flex-wrap:wrap}.search input{flex:1 1 70%}.search select{flex:1}.hero .search button{flex:0 1 auto}.section-title{flex-wrap:wrap}footer .wrap{padding-block:15px;flex-wrap:wrap}}
+@media(min-width:1050px){.hero h1{font-size:clamp(2.7rem,4.1vw,3.55rem)}}
+@media(max-width:650px){.hero>*{min-width:0}nav{flex-wrap:wrap;column-gap:16px;row-gap:6px;font-size:.9rem}.hero .search input{flex:1 1 100%}}
+@media(max-width:650px){nav a{white-space:nowrap}.hero h1{font-size:clamp(1.85rem,8vw,2.45rem)}.hero-copy{padding:26px 22px}.hero-links{gap:12px 18px}}

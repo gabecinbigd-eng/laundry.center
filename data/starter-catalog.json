@@ -1,0 +1,96 @@
+[
+  {
+    "slug": "dexter-t-600-opl-6-cycle",
+    "brand": "Dexter Laundry",
+    "series": "On-Premise 6-Cycle",
+    "category": "washer-extractors",
+    "number": "T-600",
+    "name": "On-premise 6-cycle washer",
+    "summary": "A hardmount on-premise washer with a 40 lb dry-load rating. This listing covers the documented six-cycle configuration. Check the nameplate and manual revision before ordering parts.",
+    "attributes": {
+      "Dry load capacity": "40 lb (18.1 kg)",
+      "Cylinder volume": "6 cu ft (170 L)",
+      "Final extraction": "100 g (532 rpm)"
+    },
+    "source": {
+      "title": "Dexter T-600 6-cycle specification sheet",
+      "url": "https://www.dexter.com/upl/downloads/products/opl/documents/t-600-6-cycle-specification-sheet-2.pdf#page=2",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Owner and installation manual",
+        "title": "Dexter T600 40 lb OPL washer manual 8514-059-001C",
+        "url": "https://www.dexter.com/upl/downloads/opl-products/documents/t-600-6-cycle-owners-and-installation-manual.pdf",
+        "verifiedOn": "2026-12-06"
+      }
+    ],
+    "parts": [
+      {
+        "number": "9990-027-011",
+        "name": "Water supply hose",
+        "quantity": 2
+      },
+      {
+        "number": "8641-242-000",
+        "name": "Inlet hose washer",
+        "quantity": 2
+      },
+      {
+        "number": "9565-003-001",
+        "name": "Inlet hose strainer",
+        "quantity": 4
+      }
+    ],
+    "partsSource": {
+      "title": "Dexter T600 manual, furnished installation accessories",
+      "url": "https://www.dexter.com/upl/downloads/opl-products/documents/t-600-6-cycle-owners-and-installation-manual.pdf#search=ACCESSORIES",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "girbau-hs-6017",
+    "brand": "Girbau",
+    "series": "HS",
+    "category": "washer-extractors",
+    "number": "HS-6017",
+    "name": "HS commercial washer",
+    "summary": "A high-extract commercial washer listed in Girbau’s UK HS range with a rated capacity of 17 kg.",
+    "attributes": {
+      "Rated capacity": "17 kg",
+      "Extraction G-factor": "354 g"
+    },
+    "source": {
+      "title": "Girbau UK HS Commercial Washers",
+      "url": "https://www.girbau.com/en-gb/commercial-washing-machines/hs-commercial-washers/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-30-express-opl",
+    "brand": "Dexter Laundry",
+    "series": "On-Premise Express",
+    "category": "tumble-dryers",
+    "number": "T-30",
+    "name": "Express on-premise dryer",
+    "summary": "A single-pocket commercial dryer with a 30 lb dry-load rating. Verify the electrical and heating configuration on the equipment plate.",
+    "attributes": {
+      "Dry load capacity": "30 lb (13.6 kg)",
+      "Cylinder volume": "11.3 cu ft (320 L)",
+      "Tumbler speed": "47 rpm"
+    },
+    "source": {
+      "title": "Dexter T-30 Express on-premise dryer specifications",
+      "url": "https://www.dexter.com/upl/downloads/products/documents/68228d7eb7ff033c38c9e.pdf#page=2",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Technical document index",
+        "title": "Dexter T-30 on-premise parts documents",
+        "url": "https://www.dexter.com/support/technical-information/?file_type=6&industry=on-premise&product=dryer&size=t-30",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  }
+]
