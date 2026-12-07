@@ -1,3 +1,5 @@
+import { businessTypes, services, amenities, locationFields } from './locations.mjs';
+
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
@@ -75,7 +77,7 @@ export function catalog(groups, results, term, category) {
   ${results.length ? '' : '<p class="panel">No published models match this search. Try the exact number on the equipment plate or choose another category.</p>'}</section>`;
 }
 
-export function equipment(record, user) {
+export function equipment(record, user, locations = []) {
   const attributes = typeof record.attributes === 'string' ? JSON.parse(record.attributes) : record.attributes;
   return `<section class="section" itemscope itemtype="https://schema.org/Product"><p class="crumb">${link('/catalog','Equipment catalog')} / ${escape(record.category)}</p>
   <p class="eyebrow">${escape(record.brand)} · ${escape(record.series)}</p><h1 itemprop="name">${escape(record.brand)} ${escape(record.model_number)}</h1>
@@ -89,10 +91,26 @@ export function equipment(record, user) {
     ${record.documents.length ? '<ul>' + record.documents.map(doc => `<li>${source(doc)} <small>${escape(doc.kind)}</small></li>`).join('') + '</ul>' : '<p>No linked documents yet.</p>'}</article></div>
   <article class="panel"><h2>Verified parts & rebuild kits</h2>
   ${record.parts.length ? partsForm(record, user) : '<p>No model-specific parts fitment has been published for this equipment yet.</p>'}</article>
-  ${user ? `<article class="panel section"><h2>Register this machine</h2><form class="stack" method="post" action="/workspace/assets">
-    ${formModel(record, user)}<label>Asset name<input name="name" maxlength="150" required></label>
-    <label>Location<input name="location" maxlength="150" required></label>
-    <label>Serial number<input name="serial" maxlength="64" required></label><button>Add to fleet</button></form></article>` : ''}</section>`;
+  ${user ? registration(record, user, locations) : ''}</section>`;
+}
+
+function registration(record, user, locations) {
+  const content = locations.length
+    ? `<form class="stack" method="post" action="/workspace/assets">
+      ${formModel(record, user)}<label>Asset name<input name="name" maxlength="150" required></label>
+      ${locationSelect(locations)}
+      <label>Serial number<input name="serial" maxlength="64" required></label><button>Add to fleet</button></form>`
+    : `<p>Set up a location before adding equipment.</p>${user.role === 'owner'
+      ? link('/workspace/locations/new','Set up a location','button')
+      : '<p>Ask your workspace owner to add a location.</p>'}`;
+  return `<article class="panel section"><h2>Register this machine</h2>${content}</article>`;
+}
+
+function locationSelect(locations) {
+  return `<label>Location<select name="location" required>
+    <option value="">Choose a location</option>
+    ${locations.map(location => `<option value="${location.id}">${escape(location.name)} · ${escape(location.city)}</option>`).join('')}
+    </select></label>`;
 }
 
 function partsForm(record, user) {
@@ -114,18 +132,88 @@ export function login(error = '', next = '/workspace') {
   <button>Sign in</button></form></section>`;
 }
 
-export function workspace(user, assets, kits, history) {
+export function workspace(user, assets, kits, history, locations) {
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
-  <div class="grid two"><article class="panel"><h2>Equipment fleet</h2>
-  ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${escape(asset.model_number)} · ${escape(asset.serial_number)}</small>${user.role !== 'catalog_manager' ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
-  ${link('/catalog','Find a model to register →')}</article>
+  ${workspaceLocations(user, locations)}
+  <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
+  ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${escape(asset.model_number)} · ${escape(asset.serial_number)}</small>${legacyLocationForm(user, asset, locations)}${user.role !== 'catalog_manager' ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
+  ${locations.length ? link('/catalog','Find a model to register →') : '<p>Equipment can be added after a location is saved.</p>'}</article>
   <article class="panel"><h2>Saved rebuild kits</h2>
   ${[...grouped.values()].map(rows => `<section><h3>${escape(rows[0].name)}</h3><p>${escape(rows[0].model_number)} · ${escape(rows[0].serial_number || 'No serial required')}</p>
   <ul>${rows.map(row => `<li>${row.quantity} × ${escape(row.part_number)} · ${escape(row.part)}</li>`).join('')}</ul></section>`).join('') || '<p>No saved rebuild kits.</p>'}
   ${link('/catalog','Find parts for a kit →')}</article></div>
   <section class="section"><h2>Service history</h2>${serviceOrders(user, assets, history)}</section>
   <form class="section" method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
+}
+
+function workspaceLocations(user, locations) {
+  const canEdit = user.role === 'owner';
+  const heading = locations.length ? 'Locations' : 'Set up your first location';
+  const action = canEdit
+    ? link('/workspace/locations/new', locations.length ? 'Add location' : 'Set up location', 'button')
+    : '';
+  return `<section class="section panel location-panel" id="locations" aria-labelledby="locations-heading">
+    <div class="section-title"><h2 id="locations-heading">${heading}</h2>${action}</div>
+    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit)).join('')}</div>`
+    : canEdit ? '<p>Add your address, office phone, laundromat type, and services before registering equipment.</p>'
+      : '<p>Ask your workspace owner to add a location before registering equipment.</p>'}
+  </section>`;
+}
+
+function locationCard(location, canEdit) {
+  const business = businessTypes.find(([key]) => key === location.business_type)?.[1];
+  const offerings = [...services.filter(([key]) => location.services.includes(key)),
+    ...amenities.filter(([key]) => location.amenities.includes(key))];
+  return `<article class="location-card">
+    <div class="section-title"><h3>${escape(location.name)}</h3>
+    ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
+    <p>${escape(business)}</p>
+    <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
+    ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
+    ${escape(location.country)}</address>
+    ${location.office_phone ? `<p>Office phone · ${escape(location.office_phone)}</p>` : ''}
+    ${offerings.length ? `<ul class="location-tags">${offerings.map(([,label]) => `<li>${escape(label)}</li>`).join('')}</ul>` : ''}
+    ${location.other_offerings ? `<p>${escape(location.other_offerings)}</p>` : ''}
+  </article>`;
+}
+
+function legacyLocationForm(user, asset, locations) {
+  if (user.role !== 'owner' || asset.location_id || !locations.length) return '';
+  return `<details class="legacy-location"><summary>Assign to a saved location</summary>
+    <form class="stack" method="post" action="/workspace/assets/location">${csrf(user)}
+    <input type="hidden" name="asset" value="${asset.id}">${locationSelect(locations)}
+    <button type="submit">Assign location</button></form></details>`;
+}
+
+export function locationEditor(user, record = { country: 'United States' }, errors = []) {
+  const title = record.id ? 'Edit location' : 'Add a location';
+  const field = ([key,label,length,required,autocomplete]) => `<label>${label}
+    <input name="${key}" type="${key === 'office_phone' ? 'tel' : 'text'}"
+      autocomplete="${autocomplete}" maxlength="${length}" value="${escape(record[key])}" ${required ? 'required' : ''}></label>`;
+  const checks = (key, legend, options) => `<fieldset><legend>${legend}</legend><div class="location-checks">
+    ${options.map(([value,label]) => `<label class="check">
+      <input type="checkbox" name="${key}" value="${value}" ${record[key]?.includes(value) ? 'checked' : ''}> ${escape(label)}</label>`).join('')}
+  </div></fieldset>`;
+  return `<section class="section narrow location-editor">
+    <p class="crumb">${link('/workspace#locations','Workspace locations')}</p><h1>${title}</h1>
+    <form class="panel stack" method="post" action="/workspace/locations">
+      ${csrf(user)}${record.id ? `<input type="hidden" name="id" value="${record.id}">` : ''}
+      ${errors.length ? `<p role="alert">Check these fields: ${escape(errors.join(', '))}.</p>` : ''}
+      ${field(locationFields[0])}
+      <label>Laundromat type<select name="business_type" required>
+      <option value="">Choose a type</option>
+      ${businessTypes.map(([key,label]) => `<option value="${key}" ${key === record.business_type ? 'selected' : ''}>${escape(label)}</option>`).join('')}
+      </select></label>
+      <fieldset><legend>Address and contact</legend><div class="location-fields">
+        ${locationFields.slice(1,-1).map(field).join('')}
+      </div></fieldset>
+      ${checks('services','Laundry services',services)}
+      ${checks('amenities','Add-ons and amenities',amenities)}
+      ${field(locationFields.at(-1))}
+      <button type="submit">Save location</button>
+    </form>
+  </section>`;
 }
 
 export function ask(user, record) {

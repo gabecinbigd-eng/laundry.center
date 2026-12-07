@@ -117,3 +117,14 @@ CREATE TABLE IF NOT EXISTS work_order_events (
  user_id INT NOT NULL REFERENCES users(id), status ENUM('reported','in_progress','completed') NOT NULL,
  note VARCHAR(1000) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS locations (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ name VARCHAR(150) NOT NULL, business_type VARCHAR(32) NOT NULL,
+ address_line_1 VARCHAR(180) NOT NULL, address_line_2 VARCHAR(100) NOT NULL,
+ city VARCHAR(100) NOT NULL, region VARCHAR(100) NOT NULL, postal_code VARCHAR(24) NOT NULL,
+ country VARCHAR(100) NOT NULL, office_phone VARCHAR(40) NOT NULL,
+ services JSON NOT NULL, amenities JSON NOT NULL, other_offerings VARCHAR(400) NOT NULL,
+ INDEX(org_id)
+);
+ALTER TABLE assets ADD COLUMN IF NOT EXISTS location_id INT NULL REFERENCES locations(id);

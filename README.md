@@ -21,6 +21,10 @@ LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.
 
 The public plans page saves access requests for a deployment operator to review. Review `access_requests` through the database console. The CLI provisions a new organization and its first account. Password reset, MFA, self-service invitations and subscription checkout are future work. Organization roles are intentionally limited in this release. Users sign in to their first organization membership.
 
+## Location onboarding
+
+An organization owner adds and edits locations in the workspace. A location stores its business type, address and office phone, standard laundry services, amenities, and optional custom offerings. Equipment registration requires a saved location in the same organization. If an asset already has a free-text location, the owner can assign it to a saved location from the equipment fleet.
+
 ## Catalog operations
 
 Review the evidence before running the import. The seed includes equipment from [Dexter Laundry](https://www.dexter.com/product-finder/?industry=on-premise&model=145&product=hardmount-washer&q=&questions=&style=6-cycle) and [Girbau](https://www.girbau.com/en-gb/commercial-washing-machines/hs-commercial-washers/). The Dexter T-600 starter kit components are documented inlet accessories scoped to the six-cycle on-premise model. Verify the equipment nameplate, configuration and documentation revision before ordering. The seed includes no price, stock, aftermarket-equivalence or reliability claims.

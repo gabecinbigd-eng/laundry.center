@@ -6,6 +6,7 @@ import { currentUser, digest, random, passwordHash, safeEqual, withinLimit } fro
 import { answerQuestion } from './ai.mjs';
 import { handleMcp } from './mcp.mjs';
 import { serviceHistory, reportIssue, advanceOrder } from './service.mjs';
+import { listLocations, findLocation, readLocation, saveLocation } from './locations.mjs';
 import * as view from './views.mjs';
 
 const app = express();
@@ -15,6 +16,7 @@ if (production && !origin.startsWith('https://')) throw new Error('PUBLIC_URL mu
 const brand = process.env.BRAND_NAME || 'LaundroCat';
 const cookie = { httpOnly: true, secure: production, sameSite: 'lax', path: '/' };
 const input = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
+const locationId = value => typeof value === 'string' && /^[1-9]\d{0,9}$/.test(value) ? Number(value) : null;
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
@@ -91,7 +93,8 @@ app.get('/equipment/:slug', async (req, res) => {
   const equipment = await model(req.params.slug);
   if (!equipment) return res.status(404).page('Model not found', '<h1>Model not found</h1>');
   if (req.user) res.set('Cache-Control', 'private, no-store');
-  res.page(equipment.brand + ' ' + equipment.model_number, view.equipment(equipment, req.user), '/equipment/' + encodeURIComponent(equipment.slug));
+  const locations = req.user ? await listLocations(req.user.org_id) : [];
+  res.page(equipment.brand + ' ' + equipment.model_number, view.equipment(equipment, req.user, locations), '/equipment/' + encodeURIComponent(equipment.slug));
 });
 app.get('/login', (req, res) => {
   res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
@@ -122,16 +125,48 @@ app.post('/logout', protectedWrite, async (req, res) => {
 });
 app.get('/workspace', privatePage, async (req, res) => {
   const org = req.user.org_id;
-  const [assets, kits, history] = await Promise.all([
-    query(`SELECT a.id,a.name,a.location,a.serial_number,m.model_number FROM assets a
-      JOIN models m ON m.id=a.model_id WHERE a.org_id=? ORDER BY a.id DESC`, [org]),
+  const [assets, kits, history, locations] = await Promise.all([
+    query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.model_number
+      FROM assets a JOIN models m ON m.id=a.model_id
+      LEFT JOIN locations l ON l.id=a.location_id AND l.org_id=a.org_id
+      WHERE a.org_id=? ORDER BY a.id DESC`, [org]),
     query(`SELECT k.id,k.name,k.serial_number,m.model_number,ki.quantity,p.name AS part,p.part_number
       FROM kits k JOIN models m ON m.id=k.model_id JOIN kit_items ki ON ki.kit_id=k.id
       JOIN fitments f ON f.id=ki.fitment_id JOIN parts p ON p.id=f.part_id
       WHERE k.org_id=? ORDER BY k.id DESC,p.name`, [org]),
     serviceHistory(org),
+    listLocations(org),
   ]);
-  res.page('Workspace', view.workspace(req.user, assets, kits, history));
+  res.page('Workspace', view.workspace(req.user, assets, kits, history, locations));
+});
+const ownerOnly = (req, res, next) => req.user?.role === 'owner' ? next() : res.sendStatus(403);
+
+app.get('/workspace/locations/new', privatePage, ownerOnly, (req, res) => {
+  res.page('Add location', view.locationEditor(req.user));
+});
+app.get('/workspace/locations/:id', privatePage, ownerOnly, async (req, res) => {
+  const location = await findLocation(req.user.org_id, locationId(req.params.id));
+  if (!location) return res.sendStatus(404);
+  res.page('Edit location', view.locationEditor(req.user, location));
+});
+app.post('/workspace/locations', protectedWrite, ownerOnly, async (req, res) => {
+  const id = locationId(req.body.id);
+  if (req.body.id && (!id || !(await findLocation(req.user.org_id, id)))) return res.sendStatus(404);
+  const { record, errors } = readLocation(req.body);
+  if (errors.length) return res.status(422).page(id ? 'Edit location' : 'Add location',
+    view.locationEditor(req.user, { ...record,id }, errors));
+  await saveLocation(req.user.org_id, id, record);
+  res.redirect(303, '/workspace#locations');
+});
+app.post('/workspace/assets/location', protectedWrite, ownerOnly, async (req, res) => {
+  const org = req.user.org_id;
+  const asset = locationId(req.body.asset);
+  const location = locationId(req.body.location);
+  if (!asset || !location) return res.sendStatus(422);
+  const result = await query(`UPDATE assets a JOIN locations l ON l.id=? AND l.org_id=a.org_id
+    SET a.location_id=?, a.location=l.name WHERE a.id=? AND a.org_id=?`, [location,location,asset,org]);
+  if (!result.affectedRows) return res.sendStatus(422);
+  res.redirect(303, '/workspace#fleet');
 });
 app.post('/workspace/issues', protectedWrite, async (req, res) => {
   if (req.user.role === 'catalog_manager') return res.sendStatus(403);
@@ -149,12 +184,18 @@ app.post('/workspace/orders', protectedWrite, async (req, res) => {
   res.redirect(303, '/workspace');
 });
 app.post('/workspace/assets', protectedWrite, async (req, res) => {
-  const [name, location, serial] = [input(req.body.name, 150), input(req.body.location, 150), input(req.body.serial, 64)];
-  const [match] = await query('SELECT id FROM models WHERE id=? AND published=1', [input(req.body.model, 12)]);
-  if (!name || !location || !serial || !match) return res.status(422).page('Check asset details', '<h1>Check the asset fields and select a published model.</h1>');
-  await query('INSERT INTO assets (org_id,model_id,name,location,serial_number) VALUES (?,?,?,?,?)',
-    [req.user.org_id, match.id, name, location, serial]);
-  res.redirect(303, '/workspace');
+  const [name, serial] = [input(req.body.name, 150), input(req.body.serial, 64)];
+  const location = locationId(req.body.location);
+  const modelId = locationId(req.body.model);
+  if (!name || !location || !serial || !modelId) return res.status(422).page('Check asset details',
+    '<h1>Check asset details</h1><p>Select a saved location and enter the equipment name and serial number.</p>');
+  const result = await query(`INSERT INTO assets (org_id,model_id,name,location,serial_number,location_id)
+    SELECT l.org_id,m.id,?,l.name,?,l.id FROM locations l
+    JOIN models m ON m.id=? AND m.published=1 WHERE l.org_id=? AND l.id=?`,
+  [name,serial,modelId,req.user.org_id,location]);
+  if (!result.affectedRows) return res.status(422).page('Check asset details',
+    '<h1>Check asset details</h1><p>Select a published model and a location in this workspace.</p>');
+  res.redirect(303, '/workspace#fleet');
 });
 app.post('/workspace/kits', protectedWrite, async (req, res) => {
   if (req.user.role === 'catalog_manager') return res.sendStatus(403);
