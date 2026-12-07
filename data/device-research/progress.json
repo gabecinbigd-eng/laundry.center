@@ -63,9 +63,9 @@
       "seriesReviewed": [
         "E-Series"
       ],
-      "state": "parts_in_progress",
-      "reviewed": "Five catalog models and the EH030 and EH040 bearing kits from OEM bulletin PB-137.",
-      "next": "Review the model-specific EH manuals and electrical revision breakpoints.",
+      "state": "current_serial_handbooks_indexed",
+      "reviewed": "Five OEM parts handbooks with assembly and revision references, Continental architectural specs, published Inteli maintenance, and PB-137, PB-153 and ST-111 scope. EH070 excludes parts expressly labeled for EH080 only. Earlier serial ranges remain separate. Bearing tooling is distinguished from replacement bearings and seals.",
+      "next": "Cross-check older EH serial revisions against their original handbooks and reconcile revision-specific component substitutions. Then index the remaining E-Series models.",
       "source": "https://continental-laundry.com/services-support/technical-service/equipment-manuals/"
     },
     {

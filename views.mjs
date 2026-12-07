@@ -212,6 +212,43 @@ const partIssuesByModel = new Map([
   }],
 ]);
 
+const continentalMaintenance = 'https://continental-laundry.com/wp-content/uploads/2023/11/Inteli-Operation.pdf';
+const continentalDoorBulletins = new Set(['continental-girbau-eh060','continental-girbau-eh070','continental-girbau-eh080']);
+const continentalModels = new Set([...continentalDoorBulletins,'continental-girbau-eh030','continental-girbau-eh040']);
+
+function continentalPartIssue(slug, number) {
+  if (!continentalModels.has(slug)) return null;
+  if (continentalDoorBulletins.has(slug) && ['11916434','563346'].includes(number)) {
+    return {
+      text: 'Door leakage. Check gasket condition and verify the correct profile and hardware for this unit.',
+      url: 'https://continental-laundry.com/wp-content/uploads/2025/11/PB-153-EH060-70-80-RMG070-Door-Gasket-Part-Number.pdf',
+      title: 'Continental PB-153',
+    };
+  }
+  if (continentalDoorBulletins.has(slug) && number === '10407484') {
+    return {
+      text: 'Door lock chatter or repeated lock alarms on early units. Confirm the serial and installed lock before selecting the upgrade.',
+      url: 'https://continental-laundry.com/wp-content/uploads/2025/11/ST-111-EH060-70-80-Door-Lock-Upgrade-1.pdf',
+      title: 'Continental ST-111',
+    };
+  }
+  if (['10020808','283820'].includes(number)) {
+    return {
+      text: 'Water at this drain can indicate worn bearing housing seals. Have authorized service inspect it.',
+      url: continentalMaintenance + '#page=81',
+      title: 'Inteli maintenance manual',
+    };
+  }
+  if (['359810','563353','359828','563346'].includes(number)) {
+    return {
+      text: 'Check the door seal for trapped fabric or detergent buildup.',
+      url: continentalMaintenance + '#page=77',
+      title: 'Inteli maintenance manual',
+    };
+  }
+  return null;
+}
+
 function partsForm(record, user) {
   const canSave = user && user.role !== 'catalog_manager';
   const issues = partIssuesByModel.get(record.slug);
@@ -228,7 +265,9 @@ function partsForm(record, user) {
       const serial = part.serial_from ? escape(part.serial_from) + ' – ' + escape(part.serial_to) : '';
       const photo = part.image_asset ? `<img class="part-thumb" loading="lazy" src="${escape(part.image_asset)}" alt="${escape(part.name)}">` : '';
       const imageSource = part.image_url ? source({url:part.image_url},part.image_title || 'View part image') : '';
-      const issue = issues?.notes.get(part.part_number);
+      const documentedIssue = continentalPartIssue(record.slug, part.part_number);
+      const issue = documentedIssue?.text || issues?.notes.get(part.part_number);
+      const issueManual = documentedIssue || issues?.manual;
       return `<tr><th scope="row">${photo}
         ${selectable ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ${heading}</label>` : heading}
         ${part.description ? `<small>${escape(part.description)}</small>` : ''}</th>
@@ -236,7 +275,7 @@ function partsForm(record, user) {
         <td>${serial}${part.application_note ? `<small>${escape(part.application_note)}</small>` : ''}${!serial && !part.application_note ? '—' : ''}</td>
         <td>${source(part, 'Parts reference')}
         ${part.diagram_url ? source({url:part.diagram_url},'Assembly diagram') : ''}${imageSource}</td>
-        <td>${issue ? `${escape(issue)}<small>${source(issues.manual)}</small>` : '<span class="muted">No issue documented</span>'}</td></tr>`;
+        <td>${issue ? `${escape(issue)}<small>${source(issueManual)}</small>` : '<span class="muted">No issue documented</span>'}</td></tr>`;
     }).join('')}</tbody></table></div></details>`).join('');
   const kitAvailable = canSave && record.parts.some(part => part.kit_eligible && part.quantity);
   if (!kitAvailable) return sections + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));

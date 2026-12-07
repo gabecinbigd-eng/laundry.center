@@ -51,7 +51,7 @@ async function importRecord(record, db) {
   await importImage('model_media', modelId, record.image, db);
   if (record.image && Object.hasOwn(record.image,'previewUrl')) {
     const preview = record.image.previewUrl ? new URL(record.image.previewUrl) : null;
-    if (preview && (!['https://media.us.lg.com','https://images.thdstatic.com'].includes(preview.origin) || preview.username || preview.password)) {
+    if (preview && (!['https://media.us.lg.com','https://images.thdstatic.com','https://continental-laundry.com'].includes(preview.origin) || preview.username || preview.password)) {
       throw new Error('Unsupported manufacturer image host.');
     }
     await query('UPDATE model_media SET preview_url=? WHERE model_id=?', [preview?.href ?? null, modelId], db);
@@ -80,7 +80,7 @@ async function importRecord(record, db) {
         (!Number.isInteger(quantity) || quantity < 1 || quantity > 65535)) ||
         (start === null) !== (end === null) || (start !== null && (!start || !end))) throw new Error('Invalid fitment record.');
     const result = await query(`INSERT INTO parts(brand_id,part_number,name,description,source_id,published,part_type)
-      VALUES (?,?,?,?,?,1,?) ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id),published=1,
+      VALUES (?,?,?,?,?,1,?) ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id),published=1,name=VALUES(name),
       description=COALESCE(NULLIF(VALUES(description),''),description),part_type=COALESCE(VALUES(part_type),part_type)`,
     [brand.insertId, part.number, part.name, part.description || '', id, part.type || null], db);
     await importImage('part_media', result.insertId, part.image, db);
