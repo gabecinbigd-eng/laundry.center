@@ -193,9 +193,28 @@ const lgPartsIssues = new Map([
   ['4681EA2001T', 'Check for a blocked drain filter or hose before suspecting the pump motor.'],
 ]);
 
+const whirlpoolPartsIssues = new Map([
+  ['3406109', 'No start. Check whether the loading door closes and latches.'],
+  ['W10424310', 'No start. Check that the start button is fully pressed after the vend is set.'],
+  ['W10596627', 'Long drying times. Check for lint buildup on the screen and obstructions in the vent.'],
+  ['W10049370', 'Long drying times. Check for lint buildup on the screen and obstructions in the vent.'],
+  ['8066224', 'Long drying times. Check for restricted airflow in the exhaust path.'],
+]);
+
+const partIssuesByModel = new Map([
+  ['lg-gcwf1069cs3', {
+    notes: lgPartsIssues,
+    manual: { url: 'https://manualsfile.com/product/pjl9l3gi5v.html', title: 'LG owner’s manual' },
+  }],
+  ['whirlpool-commercial-cem2745fq', {
+    notes: whirlpoolPartsIssues,
+    manual: { url: 'https://assets.ajmadison.com/ajmadison/itemdocs/CEM2745FQ_installation.pdf#page=24', title: 'Whirlpool installation guide' },
+  }],
+]);
+
 function partsForm(record, user) {
   const canSave = user && user.role !== 'catalog_manager';
-  const issues = record.slug === 'lg-gcwf1069cs3' ? lgPartsIssues : null;
+  const issues = partIssuesByModel.get(record.slug);
   const sections = [...Map.groupBy(record.parts, part => part.part_system || 'Other parts')].map(([system,parts]) =>
     `<details class="part-system"><summary><strong>${escape(system)}</strong><span>${parts.length} parts</span></summary>
     <div class="part-grid" tabindex="0" role="region" aria-label="${escape(system)} parts">
@@ -209,7 +228,7 @@ function partsForm(record, user) {
       const serial = part.serial_from ? escape(part.serial_from) + ' – ' + escape(part.serial_to) : '';
       const photo = part.image_asset ? `<img class="part-thumb" loading="lazy" src="${escape(part.image_asset)}" alt="${escape(part.name)}">` : '';
       const imageSource = part.image_url ? source({url:part.image_url},part.image_title || 'View part image') : '';
-      const issue = issues?.get(part.part_number);
+      const issue = issues?.notes.get(part.part_number);
       return `<tr><th scope="row">${photo}
         ${selectable ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ${heading}</label>` : heading}
         ${part.description ? `<small>${escape(part.description)}</small>` : ''}</th>
@@ -217,7 +236,7 @@ function partsForm(record, user) {
         <td>${serial}${part.application_note ? `<small>${escape(part.application_note)}</small>` : ''}${!serial && !part.application_note ? '—' : ''}</td>
         <td>${source(part, 'Parts reference')}
         ${part.diagram_url ? source({url:part.diagram_url},'Assembly diagram') : ''}${imageSource}</td>
-        <td>${issue ? `${escape(issue)}<small>${source({url:'https://manualsfile.com/product/pjl9l3gi5v.html'},'LG owner’s manual')}</small>` : '<span class="muted">No issue documented</span>'}</td></tr>`;
+        <td>${issue ? `${escape(issue)}<small>${source(issues.manual)}</small>` : '<span class="muted">No issue documented</span>'}</td></tr>`;
     }).join('')}</tbody></table></div></details>`).join('');
   const kitAvailable = canSave && record.parts.some(part => part.kit_eligible && part.quantity);
   if (!kitAvailable) return sections + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));

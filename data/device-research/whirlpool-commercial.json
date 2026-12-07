@@ -52,10 +52,16 @@
     "category": "tumble-dryers",
     "number": "CEM2745FQ",
     "name": "Coin-slide commercial electric dryer",
-    "summary": "Whirlpool identifies this model as an electric commercial dryer with a coin slide.",
+    "summary": "White, coin-operated commercial electric dryer with a 7.4 cu. ft. front-loading drum, factory coin slide and cash box, a wide-opening side-swing door, and four drum support rollers. Use the full model number inside the door opening to confirm parts fitment.",
     "attributes": {
-      "Heating": "Electric",
-      "Vend type": "Coin slide"
+      "Capacity": "7.4 cu. ft.",
+      "Heating": "Electric, vented",
+      "Vend type": "Factory coin slide and coin box",
+      "Width × depth × height": "27 × 29¼ × 43 in.",
+      "Electrical supply": "240 V, 60 Hz, 30 A",
+      "Motor": "⅓ hp",
+      "Door": "180° side swing",
+      "Documented service suffixes": "CEM2745FQ0 and CEM2745FQ1"
     },
     "source": {
       "url": "https://www.whirlpool.com/laundry/commercial-laundry/dryers/top-load/p.commercial-electric-super-capacity-dryer%2C-coin-slide-and-coin-box.cem2745fq.html",
@@ -63,10 +69,3406 @@
       "verifiedOn": "2026-12-06"
     },
     "image": {
-      "url": "https://www.whirlpool.com/laundry/commercial-laundry/dryers/top-load/p.commercial-electric-super-capacity-dryer%2C-coin-slide-and-coin-box.cem2745fq.html",
-      "title": "View Whirlpool CEM2745FQ image",
-      "verifiedOn": "2026-12-06"
-    }
+      "url": "https://www.homedepot.com/p/301846897",
+      "title": "CEM2745FQ product photo · The Home Depot",
+      "verifiedOn": "2026-12-06",
+      "previewUrl": "https://images.thdstatic.com/productImages/c5a204f3-53c0-4142-af83-7b15dc743126/svn/whirlpool-commercial-dryers-cem2745fq-40_600.jpg"
+    },
+    "documents": [
+      {
+        "url": "https://www.whirlpool.com/content/dam/global/documents/201904/wpl_cem2745fq_specsheet_electric-supercapacitydryer-coinslide-and-coinbox.pdf",
+        "title": "Whirlpool CEM2745FQ specifications",
+        "verifiedOn": "2026-12-06",
+        "kind": "Specification sheet"
+      },
+      {
+        "url": "https://assets.ajmadison.com/ajmadison/itemdocs/CEM2745FQ_installation.pdf",
+        "title": "Whirlpool installation and maintenance instructions",
+        "verifiedOn": "2026-12-06",
+        "kind": "Installation guide"
+      },
+      {
+        "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+        "title": "CEM2745FQ0 illustrated replacement parts catalog",
+        "verifiedOn": "2026-12-06",
+        "kind": "Parts catalog"
+      },
+      {
+        "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf",
+        "title": "Whirlpool CEM2745FQ1 repair parts list W11483244 Rev. A",
+        "verifiedOn": "2026-12-06",
+        "kind": "Parts catalog"
+      }
+    ],
+    "maintenance": [
+      {
+        "cadence": "Before and after every cycle",
+        "task": "Clean the lint screen",
+        "guidance": "Remove accumulated lint to keep air moving.",
+        "source": {
+          "url": "https://assets.ajmadison.com/ajmadison/itemdocs/CEM2745FQ_installation.pdf#page=27",
+          "title": "Whirlpool installation guide · Maintenance instructions",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Every two years or sooner",
+        "task": "Clean inside the cabinet",
+        "guidance": "Have a qualified person remove lint. Shorten the interval with heavy use.",
+        "source": {
+          "url": "https://assets.ajmadison.com/ajmadison/itemdocs/CEM2745FQ_installation.pdf#page=27",
+          "title": "Whirlpool installation guide · Maintenance instructions",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "cadence": "Every two years or sooner",
+        "task": "Clean the exhaust vent",
+        "guidance": "Remove lint from the vent. Shorten the interval with heavy use.",
+        "source": {
+          "url": "https://assets.ajmadison.com/ajmadison/itemdocs/CEM2745FQ_installation.pdf#page=27",
+          "title": "Whirlpool installation guide · Maintenance instructions",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ],
+    "parts": [
+      {
+        "number": "3347825",
+        "name": "Mounting plate",
+        "description": "Mounting plate listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 9; CEM2745FQ1 item 9.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3349065",
+        "name": "Bolt",
+        "description": "Bolt listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 35; CEM2745FQ1 item 35.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3351136",
+        "name": "Assembly, service door",
+        "description": "Assembly, service door listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Door",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 32.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387974",
+        "name": "60-minute timing cam",
+        "description": "60-minute timing cam listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Cam",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 23; CEM2745FQ1 item 23. Select the vend duration for the installed configuration.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3390647",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 17; CEM2745FQ1 item 17.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "339805",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 22; CEM2745FQ1 item 22.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/339805/WPL_339805_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part 339805 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "339855",
+        "name": "45-minute timing cam",
+        "description": "45-minute timing cam listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Cam",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 23A; CEM2745FQ1 item 23. Select the vend duration for the installed configuration.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3400029",
+        "name": "Nut",
+        "description": "Nut listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Nut",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 40; CEM2745FQ1 item 36.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "343777",
+        "name": "30-minute timing cam",
+        "description": "30-minute timing cam listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Cam",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 23B; CEM2745FQ1 item 23. Select the vend duration for the installed configuration.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "385421",
+        "name": "Coin funnel",
+        "description": "Coin funnel listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Funnel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 24; CEM2745FQ1 item 24.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3954761",
+        "name": "Plate, adapter",
+        "description": "Plate, adapter listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 29.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3954807",
+        "name": "Kit, vertical 8-coin",
+        "description": "Kit, vertical 8-coin listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 31.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3954812",
+        "name": "Meter case cushion",
+        "description": "Meter case cushion listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Cushion",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 33; CEM2745FQ1 item 33.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316265",
+        "name": "Insert - 25 cent",
+        "description": "Insert - 25 cent listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 25A.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316520",
+        "name": "Coin chute",
+        "description": "Coin chute listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Chute",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 25.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316523",
+        "name": "Extension",
+        "description": "Extension listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 37.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316524",
+        "name": "Kit, chute decal",
+        "description": "Kit, chute decal listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Chute",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 36.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316525",
+        "name": "Money box w/lock",
+        "description": "Money box w/lock listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 39.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8316526",
+        "name": "777 lock and key",
+        "description": "777 lock and key listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 27.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8318517",
+        "name": "Bolt, slide mechanism",
+        "description": "Bolt, slide mechanism listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Bolt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 38.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533971",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 15; CEM2745FQ1 item 15.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8576631",
+        "name": "Coin chute",
+        "description": "Coin chute listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Chute",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 31.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90406",
+        "name": "Cage nut",
+        "description": "Cage nut listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Nut",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 28; CEM2745FQ1 item 28.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "98139",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 19; CEM2745FQ1 item 19.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "98445",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 10; CEM2745FQ1 item 10.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10114740",
+        "name": "Service door lock and key",
+        "description": "Service door lock and key listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 26; CEM2745FQ1 item 26. Specify key vendor and number when ordering.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10129843",
+        "name": "Harness, main",
+        "description": "Harness, main listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 18.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067900.jpg?width=1000",
+          "title": "CEM2745FQ0 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10133502",
+        "name": "Indicator light assembly",
+        "description": "Indicator light assembly listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 6; CEM2745FQ1 item 6.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10139100",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 2; CEM2745FQ1 item 2.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10177791",
+        "name": "Timer wiring harness",
+        "description": "Timer wiring harness listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 21; CEM2745FQ1 item 21.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10286180",
+        "name": "Terminal block cover",
+        "description": "Terminal block cover listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Terminal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 5; CEM2745FQ1 item 5.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10327105",
+        "name": "Cycle selector switch",
+        "description": "Cycle selector switch listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 13; CEM2745FQ1 item 13.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10386302",
+        "name": "Screw",
+        "description": "Screw listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 41; CEM2745FQ1 item 37.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10424310",
+        "name": "Push-to-start switch",
+        "description": "Push-to-start switch listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 14; CEM2745FQ1 item 14.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461070",
+        "name": "Control bracket",
+        "description": "Control bracket listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Bracket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 3; CEM2745FQ1 item 3.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461094",
+        "name": "Console",
+        "description": "Console listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 4; CEM2745FQ1 item 4.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461200",
+        "name": "Meter case",
+        "description": "Meter case listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 30; CEM2745FQ1 item 30.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10492412",
+        "name": "White top panel",
+        "description": "White top panel listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 8; CEM2745FQ1 item 8.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10492415",
+        "name": "Control knob",
+        "description": "Control knob listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Knob",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 7; CEM2745FQ1 item 7.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/W10492415/WPL_W10492415_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part W10492415 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10510149",
+        "name": "Push-to-start bezel",
+        "description": "Push-to-start bezel listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Bezel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 34; CEM2745FQ1 item 34.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10521398",
+        "name": "Timer and harness assembly",
+        "description": "Timer and harness assembly listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 20; CEM2745FQ1 item 20.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10662107",
+        "name": "Indicator lamp",
+        "description": "Indicator lamp listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Lamp",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 12; CEM2745FQ1 item 12.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10845275",
+        "name": "Console fascia",
+        "description": "Console fascia listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 11; CEM2745FQ1 item 11.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10860203",
+        "name": "Money box with lock",
+        "description": "Money box with lock listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 25.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10863354",
+        "name": "Rear console panel",
+        "description": "Rear console panel listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 16; CEM2745FQ1 item 16.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11113382",
+        "name": "777 lock and key",
+        "description": "777 lock and key listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 27.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11121427",
+        "name": "Main wiring harness",
+        "description": "Main wiring harness listed under controls and console.",
+        "system": "Controls and console",
+        "type": "Harness",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 18.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11269277",
+        "name": "Service door assembly",
+        "description": "Service door assembly listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Door",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 32.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11365290",
+        "name": "Adapter plate",
+        "description": "Adapter plate listed under controls and console.",
+        "system": "Coin slide and vend controls",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 29.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=3",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Controls and console",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=2",
+          "title": "Whirlpool CEM2745FQ1 · Controls and console diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "279318",
+        "name": "Terminal and screw kit",
+        "description": "Terminal and screw kit listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 34; CEM2745FQ1 item 34.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "279393",
+        "name": "Terminal block screw kit",
+        "description": "Terminal block screw kit listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 35; CEM2745FQ1 item 35.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "279810",
+        "name": "Extended leveling feet, two-pack",
+        "description": "Extended leveling feet, two-pack listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "279818",
+        "name": "Side and bottom exhaust vent kit",
+        "description": "Side and bottom exhaust vent kit listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 50. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387118",
+        "name": "Motor bracket",
+        "description": "Motor bracket listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Motor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 32; CEM2745FQ1 item 32.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387242",
+        "name": "Front panel seal",
+        "description": "Front panel seal listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 44; CEM2745FQ1 item 44.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3388229",
+        "name": "Retainer",
+        "description": "Retainer listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Retainer",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 38; CEM2745FQ1 item 38.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3389420",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 11; CEM2745FQ1 item 11.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3390647",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 4; CEM2745FQ1 item 4.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3390735",
+        "name": "Door seal",
+        "description": "Door seal listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 31; CEM2745FQ1 item 31.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3391846",
+        "name": "Front panel clip",
+        "description": "Front panel clip listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Clip",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 3; CEM2745FQ1 item 3.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/3391846/WPL_3391846_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part 3391846 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3391915",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 14; CEM2745FQ1 item 14.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3391943",
+        "name": "Leveling foot boot",
+        "description": "Leveling foot boot listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Foot",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 23; CEM2745FQ1 item 23.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3392100",
+        "name": "Foot, dryer",
+        "description": "Foot, dryer listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Foot",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 8.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3392186",
+        "name": "Washer",
+        "description": "Washer listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Washer",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 33; CEM2745FQ1 item 33.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3392538",
+        "name": "Door catch assembly",
+        "description": "Door catch assembly listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Catch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 22; CEM2745FQ1 item 22.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3393008",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 1; CEM2745FQ1 item 1.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3393657",
+        "name": "Belt retainer",
+        "description": "Belt retainer listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 13; CEM2745FQ1 item 13.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3394331",
+        "name": "Plate, cover",
+        "description": "Plate, cover listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 54. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3394341",
+        "name": "Motor pulley",
+        "description": "Motor pulley listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Pulley",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 28; CEM2745FQ1 item 28.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3394881",
+        "name": "Belt switch",
+        "description": "Belt switch listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 5; CEM2745FQ1 item 5.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3397659",
+        "name": "Terminal block",
+        "description": "Terminal block listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Terminal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 6; CEM2745FQ1 item 6.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3398948",
+        "name": "Belt switch jumper wire",
+        "description": "Belt switch jumper wire listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 20; CEM2745FQ1 item 20.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/PartPhotos/WPL/3398948/SMALL/1.jpg?width=60&height=60&mode=crop",
+          "title": "View part 3398948 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3406109",
+        "name": "Door switch",
+        "description": "Detects whether the loading door is closed.",
+        "system": "Cabinet and door",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 41; CEM2745FQ1 item 41.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "342055",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 45; CEM2745FQ1 item 45.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "343641",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 36; CEM2745FQ1 item 36.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "345670",
+        "name": "Top lock",
+        "description": "Top lock listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Lock",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 29; CEM2745FQ1 item 29.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "356674",
+        "name": "Wedge cone",
+        "description": "Wedge cone listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 17; CEM2745FQ1 item 17.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "488729",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 53. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "489463",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 51.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "49026",
+        "name": "Elbow",
+        "description": "Elbow listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 52. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "660658",
+        "name": "Motor clamp",
+        "description": "Motor clamp listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Motor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 9; CEM2745FQ1 item 9.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "693152",
+        "name": "Bumper",
+        "description": "Bumper listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 24; CEM2745FQ1 item 24.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "696144",
+        "name": "Door strike",
+        "description": "Door strike listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Strike",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 12; CEM2745FQ1 item 12.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697215",
+        "name": "White toe panel",
+        "description": "White toe panel listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 43; CEM2745FQ1 item 43.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697750",
+        "name": "Multivent plug (white)",
+        "description": "Multivent plug (white) listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Plug",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 51. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697773",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 25; CEM2745FQ1 item 25.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066120",
+        "name": "Belt switch lever",
+        "description": "Belt switch lever listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 40; CEM2745FQ1 item 40.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066134",
+        "name": "Switch assembly",
+        "description": "Switch assembly listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Switch",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 2; CEM2745FQ1 item 2.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8563747",
+        "name": "Pipe, exhaust (medium)",
+        "description": "Pipe, exhaust (medium) listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Pipe",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 55. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8563749",
+        "name": "Pipe, exhaust (long)",
+        "description": "Pipe, exhaust (long) listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Pipe",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 57. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8563750",
+        "name": "Pipe, exhaust (short)",
+        "description": "Pipe, exhaust (short) listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Pipe",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 56. Optional service item.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "98129",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 42; CEM2745FQ1 item 42.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10116360",
+        "name": "Door handle",
+        "description": "Door handle listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Handle",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 46; CEM2745FQ1 item 46.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131123",
+        "name": "U-nut",
+        "description": "U-nut listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Nut",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 26; CEM2745FQ1 item 26.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131172",
+        "name": "Drive belt",
+        "description": "Transfers rotation from the motor pulley to the dryer drum.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 30; CEM2745FQ1 item 30.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10139210",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 48; CEM2745FQ1 item 48.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10167612",
+        "name": "Belt switch wire",
+        "description": "Belt switch wire listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Belt",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 16; CEM2745FQ1 item 16.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/W10167612/WPL_W10167612_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part W10167612 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10191265",
+        "name": "White hinge plug",
+        "description": "White hinge plug listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Hinge",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 18; CEM2745FQ1 item 18.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10192882",
+        "name": "White front panel",
+        "description": "White front panel listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 15; CEM2745FQ1 item 15.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10279703",
+        "name": "Silver hinge and pin",
+        "description": "Silver hinge and pin listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Hinge",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 21; CEM2745FQ1 item 21.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10291934",
+        "name": "Clip",
+        "description": "Clip listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Clip",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 19; CEM2745FQ1 item 19.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10322546",
+        "name": "Front door panel",
+        "description": "Front door panel listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 49; CEM2745FQ1 item 49.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10323061",
+        "name": "Rear door panel",
+        "description": "Rear door panel listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Panel",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 47; CEM2745FQ1 item 47.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10323246",
+        "name": "Four-way vent kit",
+        "description": "Four-way vent kit listed under cabinet and door.",
+        "system": "Optional service accessories",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10344193",
+        "name": "Idler pulley assembly",
+        "description": "Idler pulley assembly that tensions the drum drive belt.",
+        "system": "Drum drive and support",
+        "type": "Pulley",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 39; CEM2745FQ1 item 39.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10396031",
+        "name": "Drive motor",
+        "description": "Drive motor listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Motor",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 27; CEM2745FQ1 item 27.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10446781",
+        "name": "Idler spring",
+        "description": "Idler spring listed under cabinet and door.",
+        "system": "Drum drive and support",
+        "type": "Spring",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 10; CEM2745FQ1 item 10.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10547697",
+        "name": "Cabinet (white)",
+        "description": "Cabinet (white) listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Cabinet",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 7.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067898.jpg?width=1000",
+          "title": "CEM2745FQ0 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10561321",
+        "name": "Leveling foot",
+        "description": "Leveling foot listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Foot",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 8.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10773242",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 37; CEM2745FQ1 item 37.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10879744",
+        "name": "Screw",
+        "description": "Screw listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 50.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11161907",
+        "name": "White cabinet",
+        "description": "White cabinet listed under cabinet and door.",
+        "system": "Cabinet and door",
+        "type": "Cabinet",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 7.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=5",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Cabinet and door",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=4",
+          "title": "Whirlpool CEM2745FQ1 · Cabinet and door diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "279973",
+        "name": "Thermal cutoff kit with thermostat",
+        "description": "Service kit containing the thermal cutoff and thermostat.",
+        "system": "Heating and thermal protection",
+        "type": "Thermal cutoff",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 24; CEM2745FQ1 item 24.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3357011",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 39; CEM2745FQ1 item 39.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387230",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 43; CEM2745FQ1 item 38.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/PartPhotos/WPL/3387230/SMALL/1.jpg?width=60&height=60&mode=crop",
+          "title": "View part 3387230 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387459",
+        "name": "Washer",
+        "description": "Washer listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Washer",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 18; CEM2745FQ1 item 18.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3387809",
+        "name": "Bulkhead, rear",
+        "description": "Bulkhead, rear listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Bulkhead",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 17.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3390647",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 13; CEM2745FQ1 item 13.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3391914",
+        "name": "HL-295/215 thermostat",
+        "description": "HL-295/215 thermostat listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Thermostat",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 32; CEM2745FQ1 item 32.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3392519",
+        "name": "91°C thermal fuse",
+        "description": "One-time 91°C thermal fuse.",
+        "system": "Heating and thermal protection",
+        "type": "Thermal fuse",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 34; CEM2745FQ1 item 34.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3394986",
+        "name": "Spring, lint screen door",
+        "description": "Spring, lint screen door listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Lint screen",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 28.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3934666",
+        "name": "Hex nut",
+        "description": "Hex nut listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Nut",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 8; CEM2745FQ1 item 8.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "489463",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 11.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "693995",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 11; CEM2745FQ1 item 3.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "695240",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 31; CEM2745FQ1 item 31.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697354",
+        "name": "Assembly, air duct",
+        "description": "Assembly, air duct listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Duct",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 5.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697557",
+        "name": "Front bulkhead",
+        "description": "Front bulkhead listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Bulkhead",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 30; CEM2745FQ1 item 30.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697693",
+        "name": "Drum baffle",
+        "description": "Drum baffle listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Baffle",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 40; CEM2745FQ1 item 40.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697770",
+        "name": "Cover plate seal",
+        "description": "Cover plate seal listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 35; CEM2745FQ1 item 35.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "697814",
+        "name": "Front drum seal",
+        "description": "Front drum seal listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 7; CEM2745FQ1 item 7.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066086",
+        "name": "Drum hole plug",
+        "description": "Drum hole plug listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Plug",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 6; CEM2745FQ1 item 6.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/PartPhotos/WPL/8066086/SMALL/1.jpg?width=60&height=60&mode=crop",
+          "title": "View part 8066086 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066099",
+        "name": "Heater box bracket",
+        "description": "Heater box bracket listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Bracket",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 29; CEM2745FQ1 item 29.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/8066099/WPL_8066099_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part 8066099 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066168",
+        "name": "Lint duct assembly",
+        "description": "Lint duct assembly listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Duct",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 41; CEM2745FQ1 item 41.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8066224",
+        "name": "Exhaust pipe",
+        "description": "Exhaust pipe listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Pipe",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 9; CEM2745FQ1 item 9.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533971",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 3.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8572105",
+        "name": "Exhaust clip",
+        "description": "Exhaust clip listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Clip",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 10; CEM2745FQ1 item 10.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90767",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 2; CEM2745FQ1 item 2.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10001120",
+        "name": "Left-thread hex nut",
+        "description": "Left-thread hex nut listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Nut",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 16; CEM2745FQ1 item 16.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10049370",
+        "name": "Lint screen",
+        "description": "Removable screen that catches lint in the dryer airflow.",
+        "system": "Airflow and lint collection",
+        "type": "Lint screen",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 36.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131836",
+        "name": "Thermostat",
+        "description": "Thermostat listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Thermostat",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 42; CEM2745FQ1 item 28.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10135254",
+        "name": "Blower housing",
+        "description": "Blower housing listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Blower",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 4; CEM2745FQ1 item 4.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10178809",
+        "name": "155°F electronic thermostat",
+        "description": "155°F electronic thermostat listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Thermostat",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 22; CEM2745FQ1 item 22.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10219342",
+        "name": "Screw",
+        "description": "Screw listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Screw",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 26; CEM2745FQ1 item 26.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10314171",
+        "name": "Drum support roller",
+        "description": "Roller that supports the drum as it turns.",
+        "system": "Drum drive and support",
+        "type": "Roller",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 21; CEM2745FQ1 item 21.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10345456",
+        "name": "Spring clip",
+        "description": "Spring clip listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Clip",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 15; CEM2745FQ1 item 15.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10349492",
+        "name": "Blower wheel",
+        "description": "Wheel that moves air through the dryer and into the exhaust.",
+        "system": "Airflow and lint collection",
+        "type": "Blower",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 37; CEM2745FQ1 item 37.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10359271",
+        "name": "Right-thread drum roller shaft",
+        "description": "Right-thread drum roller shaft listed under drum and bulkhead.",
+        "system": "Drum drive and support",
+        "type": "Roller",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 1; CEM2745FQ1 item 1.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10359272",
+        "name": "Left-thread drum roller shaft",
+        "description": "Left-thread drum roller shaft listed under drum and bulkhead.",
+        "system": "Drum drive and support",
+        "type": "Roller",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 19; CEM2745FQ1 item 19.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10512946",
+        "name": "Tri-ring washer",
+        "description": "Tri-ring washer listed under drum and bulkhead.",
+        "system": "Drum drive and support",
+        "type": "Washer",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 20; CEM2745FQ1 item 20.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10521118",
+        "name": "Drum seal",
+        "description": "Drum seal listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 27; CEM2745FQ1 item 27.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10545923",
+        "name": "Drum assembly",
+        "description": "Drum assembly listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 25; CEM2745FQ1 item 25.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10596627",
+        "name": "White lint screen",
+        "description": "Removable white lint screen.",
+        "system": "Airflow and lint collection",
+        "type": "Lint screen",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 36.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10608837",
+        "name": "Assembly, weld heater box",
+        "description": "Assembly, weld heater box listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 12.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10685668",
+        "name": "Door, lint screen",
+        "description": "Door, lint screen listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Lint screen",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 38.",
+        "source": {
+          "url": "https://applianceparts.lowes.com/appliance-model/cem2745fq0",
+          "title": "CEM2745FQ0 illustrated replacement parts catalog",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.marcone.com/remote/PicturesAndImages/WhirlpoolImg_20230528-20230628_00067897.jpg?width=1000",
+          "title": "CEM2745FQ0 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10685669",
+        "name": "Outlet housing assembly",
+        "description": "Outlet housing assembly listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Housing",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 23; CEM2745FQ1 item 23.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10692558",
+        "name": "Outlet grille",
+        "description": "Outlet grille listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Grille",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 33; CEM2745FQ1 item 33.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10832958",
+        "name": "Heating element",
+        "description": "Electric element that heats the dryer airflow.",
+        "system": "Heating and thermal protection",
+        "type": "Heating element",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 item 14; CEM2745FQ1 item 14.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10891205",
+        "name": "Heater box assembly",
+        "description": "Heater box assembly listed under drum and bulkhead.",
+        "system": "Heating and thermal protection",
+        "type": "Component",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 12.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11104018",
+        "name": "Air duct assembly",
+        "description": "Air duct assembly listed under drum and bulkhead.",
+        "system": "Airflow and lint collection",
+        "type": "Duct",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 5.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11162462",
+        "name": "Rear bulkhead",
+        "description": "Rear bulkhead listed under drum and bulkhead.",
+        "system": "Drum and bulkhead",
+        "type": "Bulkhead",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ1 item 17.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=7",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Drum and bulkhead",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=6",
+          "title": "Whirlpool CEM2745FQ1 · Drum and bulkhead diagram",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "350930",
+        "name": "White spray paint",
+        "description": "White spray paint listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Paint",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/350930/WPL_350930_VI.jpg?width=60&height=60&mode=crop",
+          "title": "View part 350930 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "350938",
+        "name": "Gray spray primer",
+        "description": "Gray spray primer listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Paint",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "4392067",
+        "name": "Dryer repair kit",
+        "description": "Dryer repair kit listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/DigitalMedia/WPL/4392067/WPL_4392067_default.jpg?width=60&height=60&mode=crop",
+          "title": "View part 4392067 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "72017",
+        "name": "White touch-up paint",
+        "description": "White touch-up paint listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Paint",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "799344",
+        "name": "White bulk paint",
+        "description": "White bulk paint listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Paint",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://images.marcone.com/remote/PartPhotos/WPL/799344/SMALL/1.jpg?width=60&height=60&mode=crop",
+          "title": "View part 799344 photo",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8522199",
+        "name": "Dryer vent testing kit",
+        "description": "Dryer vent testing kit listed under optional service accessories.",
+        "system": "Optional service accessories",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "applicationNote": "CEM2745FQ0 (unillustrated); CEM2745FQ1 (unillustrated). Optional service item.",
+        "source": {
+          "url": "https://images.thdstatic.com/catalog/pdfImages/38/387d5bbd-33f1-4a0b-80a1-226c3265aaad.pdf#page=8",
+          "title": "Whirlpool CEM2745FQ1 W11483244 Rev. A · Optional service accessories",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ]
   },
   {
     "slug": "whirlpool-commercial-cae2795fq2",

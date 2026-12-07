@@ -89,8 +89,8 @@
         "Commercial top-load dryers"
       ],
       "state": "first_manual_reviewed",
-      "reviewed": "CAE2795FQ2 W11717190 Rev A illustrated parts tables and optional accessories. Literature identifiers remain discoverable via the manual link. Quantities are not supplied.",
-      "next": "Review CAE2745FQ exact revisions and CEM2745FQ dryer repair parts.",
+      "reviewed": "CAE2795FQ2 W11717190 Rev A illustrated parts tables and optional accessories. CEM2745FQ0 W10868970 Rev A illustrated catalog and CEM2745FQ1 W11483244 Rev A pages 2–8, covering console, cabinet, bulkhead and optional accessories. The base model records suffix and callout per part, with literature linked separately. No kit quantities or serial breaks were verified.",
+      "next": "Review the exact CAE2745FQ washer revisions. For the dryer, use the full nameplate suffix to verify any additional configurations before adding fitment.",
       "source": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf"
     },
     {

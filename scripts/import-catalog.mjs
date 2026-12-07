@@ -51,7 +51,7 @@ async function importRecord(record, db) {
   await importImage('model_media', modelId, record.image, db);
   if (record.image && Object.hasOwn(record.image,'previewUrl')) {
     const preview = record.image.previewUrl ? new URL(record.image.previewUrl) : null;
-    if (preview && (preview.origin !== 'https://media.us.lg.com' || preview.username || preview.password)) {
+    if (preview && (!['https://media.us.lg.com','https://images.thdstatic.com'].includes(preview.origin) || preview.username || preview.password)) {
       throw new Error('Unsupported manufacturer image host.');
     }
     await query('UPDATE model_media SET preview_url=? WHERE model_id=?', [preview?.href ?? null, modelId], db);
