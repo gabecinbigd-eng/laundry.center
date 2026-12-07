@@ -184,27 +184,45 @@ export function manualEquipment(user, locations, directory, brandId, series = ''
   <button>Add to fleet</button></form></section>`;
 }
 
+const lgPartsIssues = new Map([
+  ['5215FD3715U', 'Slow fill if kinked. Inspect for cracks, wear, or leaks.'],
+  ['5215FD3715V', 'Slow fill if kinked. Inspect for cracks, wear, or leaks.'],
+  ['5215ER2002G', 'Slow or incomplete draining if kinked or clogged.'],
+  ['EBF61315802', 'Check the door latch and lock if the washer reports a door error with the door closed.'],
+  ['4681EA2001T', 'Check for a blocked drain filter or hose before suspecting the pump motor.'],
+]);
+
 function partsForm(record, user) {
   const canSave = user && user.role !== 'catalog_manager';
+  const issues = record.slug === 'lg-gcwf1069cs3' ? lgPartsIssues : null;
   const sections = [...Map.groupBy(record.parts, part => part.part_system || 'Other parts')].map(([system,parts]) =>
-    `<section class="part-system"><h3>${escape(system)}</h3><ul class="parts">${parts.map(part => {
+    `<details class="part-system"><summary><strong>${escape(system)}</strong><span>${parts.length} parts</span></summary>
+    <div class="part-grid" tabindex="0" role="region" aria-label="${escape(system)} parts">
+    <table aria-label="${escape(system)} parts"><thead><tr>
+      <th scope="col">Part / OEM number</th><th scope="col">Type / quantity</th>
+      <th scope="col">Fitment</th><th scope="col">References</th><th scope="col">Issues</th>
+    </tr></thead><tbody>${parts.map(part => {
       const selectable = canSave && part.kit_eligible && part.quantity;
-      const heading = `<strong>${escape(part.part_number)}</strong> · ${escape(part.name)}`;
-      const type = part.part_type ? escape(part.part_type) + ' · ' : '';
+      const heading = `<strong>${escape(part.name)}</strong><small>${escape(part.part_number)}</small>`;
       const quantity = part.quantity ? 'Qty ' + part.quantity : 'Quantity undocumented';
-      const serial = part.serial_from === null ? '' : escape(part.serial_from) + ' – ' + escape(part.serial_to) + ' · ';
+      const serial = part.serial_from ? escape(part.serial_from) + ' – ' + escape(part.serial_to) : '';
       const photo = part.image_asset ? `<img class="part-thumb" loading="lazy" src="${escape(part.image_asset)}" alt="${escape(part.name)}">` : '';
-      const imageSource = part.image_url ? ' · ' + source({url:part.image_url},part.image_title || 'View part image') : '';
-      return `<li>${photo}${selectable ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ${heading}</label>` : heading}
-        <small>${type}${quantity} · ${serial}${source(part, 'Parts reference')}${part.diagram_url ? ' · ' + source({url:part.diagram_url},'Assembly diagram') : ''}${imageSource}</small>
-        ${part.description ? `<small>${escape(part.description)}</small>` : ''}
-        ${part.application_note ? `<small>${escape(part.application_note)}</small>` : ''}</li>`;
-    }).join('')}</ul></section>`).join('');
+      const imageSource = part.image_url ? source({url:part.image_url},part.image_title || 'View part image') : '';
+      const issue = issues?.get(part.part_number);
+      return `<tr><th scope="row">${photo}
+        ${selectable ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ${heading}</label>` : heading}
+        ${part.description ? `<small>${escape(part.description)}</small>` : ''}</th>
+        <td>${escape(part.part_type || '—')}<small>${escape(quantity)}</small></td>
+        <td>${serial}${part.application_note ? `<small>${escape(part.application_note)}</small>` : ''}${!serial && !part.application_note ? '—' : ''}</td>
+        <td>${source(part, 'Parts reference')}
+        ${part.diagram_url ? source({url:part.diagram_url},'Assembly diagram') : ''}${imageSource}</td>
+        <td>${issue ? `${escape(issue)}<small>${source({url:'https://manualsfile.com/product/pjl9l3gi5v.html'},'LG owner’s manual')}</small>` : '<span class="muted">No issue documented</span>'}</td></tr>`;
+    }).join('')}</tbody></table></div></details>`).join('');
   const kitAvailable = canSave && record.parts.some(part => part.kit_eligible && part.quantity);
   if (!kitAvailable) return sections + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));
-  return `<form class="stack" method="post" action="/workspace/kits">${formModel(record,user)}${sections}
+  return `<form method="post" action="/workspace/kits">${formModel(record,user)}${sections}<div class="stack">
     <label>Kit name<input name="name" maxlength="150" required></label>
-    <label>Machine serial number<input name="serial" maxlength="64"></label><button>Save rebuild kit</button></form>`;
+    <label>Machine serial number<input name="serial" maxlength="64"></label><button>Save rebuild kit</button></div></form>`;
 }
 
 export function login(error = '', next = '/workspace') {
