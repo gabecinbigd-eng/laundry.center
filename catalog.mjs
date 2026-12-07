@@ -16,7 +16,7 @@ export function search(term = '', category = '', brandId = null, seriesId = null
     CONCAT_WS(' ',m.model_number,m.name,b.name,se.name,c.name,m.summary) LIKE ? ESCAPE '!'
     OR EXISTS (SELECT 1 FROM fitments f JOIN parts p ON p.id=f.part_id
       WHERE f.model_id=m.id AND f.verified=1 AND p.published=1
-      AND CONCAT_WS(' ',p.part_number,p.name) LIKE ? ESCAPE '!'))
+      AND CONCAT_WS(' ',p.part_number,p.name,p.part_type,f.part_system) LIKE ? ESCAPE '!'))
     ORDER BY (m.model_number=?) DESC, b.name,m.model_number LIMIT 40`,
   [category, category, brandId, brandId, seriesId, seriesId, pattern, pattern, term.trim()]);
 }
@@ -25,7 +25,7 @@ export async function model(slug) {
   const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
     WHERE m.slug=? AND m.published=1`, [slug]);
   if (!record) return null;
-  const [parts, documents, serialRanges] = await Promise.all([
+  const [parts, documents, serialRanges, photos] = await Promise.all([
     fitments(record.id),
     query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
       JOIN sources s ON s.id=d.source_id
@@ -34,15 +34,20 @@ export async function model(slug) {
       ORDER BY d.kind,s.title`, [record.id, record.series_id]),
     query(`SELECT r.serial_from,r.serial_to,r.is_demo,s.title,s.url FROM model_serial_ranges r
       LEFT JOIN sources s ON s.id=r.source_id WHERE r.model_id=? ORDER BY r.is_demo,r.serial_from`, [record.id]),
+    query(`SELECT media.asset_path,s.url,COALESCE(media.label,s.title) AS title FROM model_media media
+      JOIN sources s ON s.id=media.source_id WHERE media.model_id=?`, [record.id]),
   ]);
-  return { ...record, parts, documents, serialRanges };
+  return { ...record, parts, documents, serialRanges, image: photos[0] || null };
 }
 
 function fitments(modelId, db) {
-  return query(`SELECT f.id,f.part_id,p.part_number,p.name,f.quantity,f.serial_from,f.serial_to,
-    s.title,s.url,s.verified_on FROM fitments f JOIN parts p ON p.id=f.part_id
-    JOIN sources s ON s.id=f.source_id WHERE f.model_id=? AND f.verified=1
-    AND p.published=1 ORDER BY p.name,f.id`, [modelId], db);
+  return query(`SELECT f.id,f.part_id,p.part_number,p.name,p.description,p.part_type,
+    f.quantity,f.serial_from,f.serial_to,f.part_system,f.application_note,f.kit_eligible,
+    s.title,s.url,s.verified_on,pm.asset_path AS image_asset,ms.url AS image_url,COALESCE(pm.label,ms.title) AS image_title,ds.url AS diagram_url FROM fitments f JOIN parts p ON p.id=f.part_id
+    JOIN sources s ON s.id=f.source_id
+    LEFT JOIN part_media pm ON pm.part_id=p.id LEFT JOIN sources ms ON ms.id=pm.source_id
+    LEFT JOIN sources ds ON ds.id=f.diagram_source_id
+    WHERE f.model_id=? AND f.verified=1 AND p.published=1 ORDER BY f.part_system,p.name,f.id`, [modelId], db);
 }
 
 export function appliesToSerial(fitment, serial) {
@@ -60,7 +65,7 @@ export async function saveKit(orgId, { modelId, name, serial, components }) {
     const [equipment] = await query('SELECT id FROM models WHERE id=? AND published=1 FOR UPDATE', [modelId], db);
     if (!equipment) return null;
     const available = await fitments(modelId, db);
-    const eligible = new Map(available.filter(part => appliesToSerial(part, serial)).map(part => [part.id, part]));
+    const eligible = new Map(available.filter(part => part.kit_eligible && part.quantity && appliesToSerial(part, serial)).map(part => [part.id, part]));
     if (!components.every(id => eligible.has(id))) return null;
     const parts = new Set(components.map(id => eligible.get(id).part_id));
     if (parts.size !== components.length) return null;

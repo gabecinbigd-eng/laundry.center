@@ -46,6 +46,12 @@ Review the evidence before running the import. The seed includes equipment from 
 
 Use the starter JSON as an import template. Imports publish reviewed data in a transaction. Model records, sources, parts, and exact fitment scopes are updated in place. Omitting a previously published record does not retire it. Keep a stable model slug. Give fitments an exact serial or a same-width numeric range when the source imposes one. Review serial syntax before import. Other serial ranges require an explicit comparator design before publication.
 
+### Device and parts research
+
+Use the `$get-device-parts` skill to resume one brand or manual at a time. Its progress file is `data/device-research/progress.json`. Each brand has a reviewed import packet. Import a packet with `npm run import:catalog -- data/device-research/<brand>.json`.
+
+Model pages display OEM image links, model attributes, technical documents and parts grouped by system. Part rows keep the OEM SKU, part type, and page-level table and diagram references. A quantity is displayed only when sourced and unambiguous. Unreviewed kit fitment stays outside the kit selector even when the catalog lists the part. Individual part photographs require their own source and approval before a local copy can be published.
+
 ## AI and MCP
 
 Set `OPENAI_API_KEY` and `OPENAI_MODEL` to enable signed-in Q&A. Users can choose a model from its model page or include an exact model number in a question. The provider receives the question and public catalog evidence. Questions should exclude private data. Document links identify available documents. The app does not fetch or index manufacturer documents. The Q&A limit is ten questions per user per hour.

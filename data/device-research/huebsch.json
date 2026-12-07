@@ -1,0 +1,628 @@
+[
+  {
+    "slug": "huebsch-hfnnxasp115cw01",
+    "brand": "Huebsch",
+    "series": "HFN front-load",
+    "category": "commercial-washers",
+    "number": "HFNNXASP115CW01",
+    "name": "Commercial front-load washer",
+    "summary": "Alliance lists this exact commercial front-load model in its July 2026 parts manual. Confirm the full model and serial before selecting variant-specific hardware.",
+    "attributes": {
+      "Equipment class": "Commercial front-load washer",
+      "Service publication": "Alliance 807224R8"
+    },
+    "source": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=5",
+      "title": "Alliance 807224R8 • model identification, July 2026",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=1",
+      "title": "View Alliance commercial washer family drawing",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf",
+        "title": "Alliance 807224R8 commercial front-load washer parts manual",
+        "verifiedOn": "2026-12-06"
+      }
+    ],
+    "parts": [
+      {
+        "number": "806354",
+        "name": "Door glass mounting plate",
+        "description": "Plate listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "802695P",
+        "name": "Door glass",
+        "description": "Glass listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Glass",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "802803",
+        "name": "Door catch",
+        "description": "Assembly listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "802934",
+        "name": "Door hinge",
+        "description": "Hinge listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Hinge",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803920",
+        "name": "Door latch",
+        "description": "Assembly listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "802206",
+        "name": "Hinge mounting plate",
+        "description": "Plate listed for the loading door assembly.",
+        "system": "Loading door",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=41",
+          "title": "Alliance 807224R8 • parts table, PDF page 41",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=40",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 40",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803843",
+        "name": "Dispenser mounting plate",
+        "description": "Plate listed for the detergent dispenser assembly.",
+        "system": "Detergent dispenser",
+        "type": "Plate",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=43",
+          "title": "Alliance 807224R8 • parts table, PDF page 43",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=42",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 42",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "807386",
+        "name": "Dispenser hose clamp",
+        "description": "Clamp listed for the detergent dispenser assembly.",
+        "system": "Detergent dispenser",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=43",
+          "title": "Alliance 807224R8 • parts table, PDF page 43",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=42",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 42",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "804717",
+        "name": "Detergent hose",
+        "description": "Hose listed for the detergent dispenser assembly.",
+        "system": "Detergent dispenser",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=43",
+          "title": "Alliance 807224R8 • parts table, PDF page 43",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=42",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 42",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803698",
+        "name": "Detergent dispenser",
+        "description": "Assembly listed for the detergent dispenser assembly.",
+        "system": "Detergent dispenser",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=43",
+          "title": "Alliance 807224R8 • parts table, PDF page 43",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=42",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 42",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803667",
+        "name": "Dispenser drawer",
+        "description": "Drawer listed for the detergent dispenser assembly.",
+        "system": "Detergent dispenser",
+        "type": "Drawer",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=43",
+          "title": "Alliance 807224R8 • parts table, PDF page 43",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=42",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 42",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "203719",
+        "name": "Hot-water fill hose",
+        "description": "Hose listed for the water inlet assembly.",
+        "system": "Water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=45",
+          "title": "Alliance 807224R8 • parts table, PDF page 45",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=44",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 44",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "203720",
+        "name": "Cold-water fill hose",
+        "description": "Hose listed for the water inlet assembly.",
+        "system": "Water inlet",
+        "type": "Hose",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=45",
+          "title": "Alliance 807224R8 • parts table, PDF page 45",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=44",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 44",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803777P",
+        "name": "Shock absorber assembly",
+        "description": "Damper listed for the suspension and tub assembly.",
+        "system": "Suspension and tub",
+        "type": "Damper",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=47",
+          "title": "Alliance 807224R8 • parts table, PDF page 47",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=46",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 46",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Refer to the manual’s four-shock replacement requirement."
+      },
+      {
+        "number": "807476",
+        "name": "Counterweight",
+        "description": "Counterweight listed for the suspension and tub assembly.",
+        "system": "Suspension and tub",
+        "type": "Counterweight",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=47",
+          "title": "Alliance 807224R8 • parts table, PDF page 47",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=46",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 46",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803770",
+        "name": "Front tub section",
+        "description": "Tub listed for the suspension and tub assembly.",
+        "system": "Suspension and tub",
+        "type": "Tub",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=47",
+          "title": "Alliance 807224R8 • parts table, PDF page 47",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=46",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 46",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803801",
+        "name": "Front tub seal",
+        "description": "Seal listed for the suspension and tub assembly.",
+        "system": "Suspension and tub",
+        "type": "Seal",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=47",
+          "title": "Alliance 807224R8 • parts table, PDF page 47",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=46",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 46",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "803802",
+        "name": "Tub clamp ring",
+        "description": "Clamp listed for the suspension and tub assembly.",
+        "system": "Suspension and tub",
+        "type": "Clamp",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=47",
+          "title": "Alliance 807224R8 • parts table, PDF page 47",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=46",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 46",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "805730",
+        "name": "Bearing kit",
+        "description": "Bearing kit listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Bearing kit",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://parts.alliancelaundry.com/i-23839771-alliance-805730-washer-dryer-kit-bearing-cobra.html",
+          "title": "View Alliance bearing kit listing",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "804393",
+        "name": "Basket balance ring",
+        "description": "Assembly listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Assembly",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "804382",
+        "name": "Basket lifter",
+        "description": "Lifter listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Lifter",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "804376P",
+        "name": "Inner basket kit",
+        "description": "Kit listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Kit",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "804374P",
+        "name": "Inner basket assembly",
+        "description": "Basket listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Basket",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "808043P",
+        "name": "Trunnion shaft kit",
+        "description": "Shaft kit listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Shaft kit",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "808197",
+        "name": "Drive pulley",
+        "description": "Pulley listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Pulley",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "805525",
+        "name": "Bearing housing kit",
+        "description": "Housing kit listed for the cylinder, spin and bearings assembly.",
+        "system": "Cylinder, spin and bearings",
+        "type": "Housing kit",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=49",
+          "title": "Alliance 807224R8 • parts table, PDF page 49",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=48",
+          "title": "Alliance 807224R8 • assembly drawing, PDF page 48",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "huebsch-hfnneasp115cw01",
+    "brand": "Huebsch",
+    "series": "HFN front-load",
+    "category": "commercial-washers",
+    "number": "HFNNEASP115CW01",
+    "name": "Commercial front-load washer",
+    "summary": "Alliance lists this exact commercial front-load model in its July 2026 parts manual. Confirm the full model and serial before selecting variant-specific hardware.",
+    "attributes": {
+      "Equipment class": "Commercial front-load washer",
+      "Service publication": "Alliance 807224R8"
+    },
+    "source": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=5",
+      "title": "Alliance 807224R8 • model identification, July 2026",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=1",
+      "title": "View Alliance commercial washer family drawing",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf",
+        "title": "Alliance 807224R8 commercial front-load washer parts manual",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "slug": "huebsch-hfnnersp115cw01",
+    "brand": "Huebsch",
+    "series": "HFN front-load",
+    "category": "commercial-washers",
+    "number": "HFNNERSP115CW01",
+    "name": "Commercial front-load washer",
+    "summary": "Alliance lists this exact commercial front-load model in its July 2026 parts manual. Confirm the full model and serial before selecting variant-specific hardware.",
+    "attributes": {
+      "Equipment class": "Commercial front-load washer",
+      "Service publication": "Alliance 807224R8"
+    },
+    "source": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=5",
+      "title": "Alliance 807224R8 • model identification, July 2026",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=1",
+      "title": "View Alliance commercial washer family drawing",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf",
+        "title": "Alliance 807224R8 commercial front-load washer parts manual",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "slug": "huebsch-hfnnyasp116cw01",
+    "brand": "Huebsch",
+    "series": "HFN front-load",
+    "category": "commercial-washers",
+    "number": "HFNNYASP116CW01",
+    "name": "Commercial front-load washer",
+    "summary": "Alliance lists this exact commercial front-load model in its July 2026 parts manual. Confirm the full model and serial before selecting variant-specific hardware.",
+    "attributes": {
+      "Equipment class": "Commercial front-load washer",
+      "Service publication": "Alliance 807224R8"
+    },
+    "source": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=5",
+      "title": "Alliance 807224R8 • model identification, July 2026",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf#page=1",
+      "title": "View Alliance commercial washer family drawing",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf",
+        "title": "Alliance 807224R8 commercial front-load washer parts manual",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  }
+]

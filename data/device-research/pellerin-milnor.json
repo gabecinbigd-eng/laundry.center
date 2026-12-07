@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "pellerin-milnor-30015t6x",
+    "brand": "Pellerin Milnor",
+    "series": "T-Series",
+    "category": "washer-extractors",
+    "number": "30015T6X",
+    "name": "T-Series washer-extractor",
+    "summary": "Pellerin Milnor identifies this model in its redesigned T-Series commercial laundry equipment line.",
+    "attributes": {
+      "Rated capacity": "40 lb (18 kg)"
+    },
+    "source": {
+      "url": "https://www.milnor.com/news/redesigned-t-series/",
+      "title": "Milnor T-Series model and capacity announcement",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.milnor.com/brochures/gear-guardian-washer/#page=4",
+      "title": "View Milnor washer-extractor family images",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Technical document index",
+        "url": "https://www.milnor.com/operator-guides/",
+        "title": "Milnor model-specific operator guide index",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "slug": "pellerin-milnor-30022t6x",
+    "brand": "Pellerin Milnor",
+    "series": "T-Series",
+    "category": "washer-extractors",
+    "number": "30022T6X",
+    "name": "T-Series washer-extractor",
+    "summary": "Pellerin Milnor identifies this model in its redesigned T-Series commercial laundry equipment line.",
+    "attributes": {
+      "Rated capacity": "60 lb (27 kg)"
+    },
+    "source": {
+      "url": "https://www.milnor.com/news/redesigned-t-series/",
+      "title": "Milnor T-Series model and capacity announcement",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.milnor.com/brochures/gear-guardian-washer/#page=4",
+      "title": "View Milnor washer-extractor family images",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Technical document index",
+        "url": "https://www.milnor.com/operator-guides/",
+        "title": "Milnor model-specific operator guide index",
+        "verifiedOn": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "slug": "milnor-30022vrj",
+    "brand": "Pellerin Milnor",
+    "series": "Rigid mount with E-P Plus",
+    "category": "washer-extractors",
+    "number": "30022VRJ",
+    "name": "Rigid-mount washer-extractor",
+    "summary": "A rigid-mount Milnor machine with the E-P Plus controller.",
+    "attributes": {
+      "Rated capacity": "60 lb (27 kg)",
+      "Cylinder volume": "9 cu ft (255 L)"
+    },
+    "source": {
+      "title": "Pellerin Milnor 30022VRJ",
+      "url": "https://www.milnor.com/products/30022vrj/",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.milnor.com/products/30022vrj/",
+      "title": "View Milnor 30022VRJ product photo",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": []
+  }
+]

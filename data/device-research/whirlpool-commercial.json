@@ -1,0 +1,2278 @@
+[
+  {
+    "slug": "whirlpool-cae2795fq",
+    "brand": "Whirlpool Commercial",
+    "series": "CAE commercial top-load",
+    "category": "commercial-washers",
+    "number": "CAE2795FQ",
+    "name": "Commercial non-vended top-load washer",
+    "summary": "Whirlpool lists this as a commercial non-vended washer.",
+    "attributes": {
+      "Vend type": "Non-vended"
+    },
+    "source": {
+      "title": "Whirlpool commercial top-load washer catalog",
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "title": "View Whirlpool commercial washer product photos",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": []
+  },
+  {
+    "slug": "whirlpool-cae2745fq",
+    "brand": "Whirlpool Commercial",
+    "series": "CAE commercial top-load",
+    "category": "commercial-washers",
+    "number": "CAE2745FQ",
+    "name": "Commercial coin-slide top-load washer",
+    "summary": "Whirlpool lists this model with a coin slide.",
+    "attributes": {
+      "Vend type": "Coin slide"
+    },
+    "source": {
+      "title": "Whirlpool commercial top-load washer catalog",
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "title": "View Whirlpool commercial washer product photos",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": []
+  },
+  {
+    "slug": "whirlpool-commercial-cem2745fq",
+    "brand": "Whirlpool Commercial",
+    "series": "Commercial top-load dryers",
+    "category": "tumble-dryers",
+    "number": "CEM2745FQ",
+    "name": "Coin-slide commercial electric dryer",
+    "summary": "Whirlpool identifies this model as an electric commercial dryer with a coin slide.",
+    "attributes": {
+      "Heating": "Electric",
+      "Vend type": "Coin slide"
+    },
+    "source": {
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/dryers/top-load/p.commercial-electric-super-capacity-dryer%2C-coin-slide-and-coin-box.cem2745fq.html",
+      "title": "Whirlpool CEM2745FQ product page",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/dryers/top-load/p.commercial-electric-super-capacity-dryer%2C-coin-slide-and-coin-box.cem2745fq.html",
+      "title": "View Whirlpool CEM2745FQ image",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "whirlpool-commercial-cae2795fq2",
+    "brand": "Whirlpool Commercial",
+    "series": "CAE commercial top-load",
+    "category": "commercial-washers",
+    "number": "CAE2795FQ2",
+    "name": "Non-vended commercial top-load washer",
+    "summary": "The manufacturer repair-parts catalog identifies the CAE2795FQ2 revision. Compare the full model suffix before ordering.",
+    "attributes": {
+      "Configuration": "Non-vended top-load washer"
+    },
+    "source": {
+      "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=1",
+      "title": "Whirlpool CAE2795FQ2 revision-specific parts list",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "title": "View Whirlpool CAE family photo",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf",
+        "title": "Whirlpool CAE2795FQ2 exploded diagrams and repair-parts list",
+        "verifiedOn": "2026-12-06"
+      },
+      {
+        "kind": "Literature list",
+        "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+        "title": "Whirlpool CAE2795FQ2 manual and technical sheet identifiers",
+        "verifiedOn": "2026-12-06"
+      }
+    ],
+    "parts": [
+      {
+        "number": "W10852765",
+        "name": "White cabinet top",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10251302",
+        "name": "White lid and bumper assembly",
+        "type": "Assembly",
+        "system": "Cabinet and loading lid",
+        "description": "Assembly listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11241723",
+        "name": "Lid bumper",
+        "type": "Bumper",
+        "system": "Cabinet and loading lid",
+        "description": "Bumper listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "9740848",
+        "name": "Cabinet screw, callout 5",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "91770",
+        "name": "Left lid hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10119872",
+        "name": "Cabinet screw, callout 7",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10240513",
+        "name": "White lid lock strike",
+        "type": "Strike",
+        "system": "Cabinet and loading lid",
+        "description": "Strike listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10273971",
+        "name": "Cabinet screw, callout 9",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3359452",
+        "name": "Hex nut",
+        "type": "Nut",
+        "system": "Cabinet and loading lid",
+        "description": "Nut listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10392041",
+        "name": "White lid lock bezel",
+        "type": "Bezel",
+        "system": "Cabinet and loading lid",
+        "description": "Bezel listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "21258",
+        "name": "Lid hinge bearing",
+        "type": "Bearing",
+        "system": "Cabinet and loading lid",
+        "description": "Bearing listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90016",
+        "name": "Wiring harness clip",
+        "type": "Clip",
+        "system": "Cabinet and loading lid",
+        "description": "Clip listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10482836",
+        "name": "Lid lock latch assembly",
+        "type": "Latch",
+        "system": "Cabinet and loading lid",
+        "description": "Latch listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10588613",
+        "name": "Cabinet screw, callout 15",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11417173",
+        "name": "Rear cabinet panel",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10845574",
+        "name": "White cabinet",
+        "type": "Cabinet",
+        "system": "Cabinet and loading lid",
+        "description": "Cabinet listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11634773",
+        "name": "Front top brace without hooks",
+        "type": "Brace",
+        "system": "Cabinet and loading lid",
+        "description": "Brace listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11089573",
+        "name": "Rear top brace",
+        "type": "Brace",
+        "system": "Cabinet and loading lid",
+        "description": "Brace listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10660565",
+        "name": "Cabinet screw, callout 20",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461182",
+        "name": "Top lock",
+        "type": "Lock",
+        "system": "Cabinet and loading lid",
+        "description": "Lock listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10245373",
+        "name": "Leveling foot",
+        "type": "Foot",
+        "system": "Cabinet and loading lid",
+        "description": "Foot listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461176",
+        "name": "Top hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10142728",
+        "name": "Cabinet screw, callout 24",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461180",
+        "name": "Harness cover",
+        "type": "Cover",
+        "system": "Cabinet and loading lid",
+        "description": "Cover listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3400076",
+        "name": "Cabinet screw, callout 26",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11203364",
+        "name": "External drain hose assembly",
+        "type": "Hose",
+        "system": "Cabinet and loading lid",
+        "description": "Hose listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10280024",
+        "name": "U-shaped drain hose guide",
+        "type": "Guide",
+        "system": "Cabinet and loading lid",
+        "description": "Guide listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "356138",
+        "name": "Drain hose clamp",
+        "type": "Clamp",
+        "system": "Cabinet and loading lid",
+        "description": "Clamp listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10339879",
+        "name": "Cable tie",
+        "type": "Tie",
+        "system": "Cabinet and loading lid",
+        "description": "Tie listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "54583",
+        "name": "Right lid hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461181",
+        "name": "Top screw bushing",
+        "type": "Bushing",
+        "system": "Cabinet and loading lid",
+        "description": "Bushing listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90406",
+        "name": "Cage nut",
+        "type": "Nut",
+        "system": "Cabinet and loading lid",
+        "description": "Nut listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10567155",
+        "name": "Cabinet screw, callout 34",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10486616",
+        "name": "Cabinet screw, callout 35",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11129581",
+        "name": "Front top bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10161707",
+        "name": "Foam seal for cabinet top",
+        "type": "Seal",
+        "system": "Cabinet and loading lid",
+        "description": "Seal listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11610868",
+        "name": "Base bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11552072",
+        "name": "White front panel",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10866521",
+        "name": "Front panel bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8283273",
+        "name": "Brace damper",
+        "type": "Damper",
+        "system": "Cabinet and loading lid",
+        "description": "Damper listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10862638",
+        "name": "Front top lock",
+        "type": "Lock",
+        "system": "Cabinet and loading lid",
+        "description": "Lock listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11096159",
+        "name": "Sound damper",
+        "type": "Damper",
+        "system": "Cabinet and loading lid",
+        "description": "Damper listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10866523",
+        "name": "Cabinet rivet",
+        "type": "Rivet",
+        "system": "Cabinet and loading lid",
+        "description": "Rivet listed for the CAE2795FQ2 cabinet and loading lid group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=3",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=2",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11124005",
+        "name": "Control console",
+        "type": "Console",
+        "system": "Controls and water inlet",
+        "description": "Console listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131119",
+        "name": "Console screw, callout 2",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11689483",
+        "name": "Machine and motor control unit",
+        "type": "Control board",
+        "system": "Controls and water inlet",
+        "description": "Control board listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461159",
+        "name": "Rear console panel cover",
+        "type": "Cover",
+        "system": "Controls and water inlet",
+        "description": "Cover listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10660565",
+        "name": "Console screw, callout 5",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90767",
+        "name": "Console screw, callout 6",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10916256",
+        "name": "Power cord",
+        "type": "Cord",
+        "system": "Controls and water inlet",
+        "description": "Cord listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3400076",
+        "name": "Console screw, callout 8",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461101",
+        "name": "Gray timer knob",
+        "type": "Knob",
+        "system": "Controls and water inlet",
+        "description": "Knob listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461100",
+        "name": "Gray knob and bumper assembly",
+        "type": "Assembly",
+        "system": "Controls and water inlet",
+        "description": "Assembly listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10285518",
+        "name": "Five-position rotary encoder",
+        "type": "Switch",
+        "system": "Controls and water inlet",
+        "description": "Switch listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10694672",
+        "name": "Upper E-Star harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843663",
+        "name": "Water inlet assembly",
+        "type": "Assembly",
+        "system": "Controls and water inlet",
+        "description": "Assembly listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843398",
+        "name": "Valve wiring harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461117",
+        "name": "Start push button",
+        "type": "Button",
+        "system": "Controls and water inlet",
+        "description": "Button listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461066",
+        "name": "Rear bracket",
+        "type": "Bracket",
+        "system": "Controls and water inlet",
+        "description": "Bracket listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10828903",
+        "name": "Seven-position encoder stop",
+        "type": "Stop",
+        "system": "Controls and water inlet",
+        "description": "Stop listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10829501",
+        "name": "Console fascia",
+        "type": "Panel",
+        "system": "Controls and water inlet",
+        "description": "Panel listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131123",
+        "name": "U-shaped nut",
+        "type": "Nut",
+        "system": "Controls and water inlet",
+        "description": "Nut listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10852720",
+        "name": "Cold-water inlet hose",
+        "type": "Hose",
+        "system": "Controls and water inlet",
+        "description": "Hose listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10852721",
+        "name": "Hot-water inlet hose",
+        "type": "Hose",
+        "system": "Controls and water inlet",
+        "description": "Hose listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843661",
+        "name": "Upper wiring harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11032871",
+        "name": "Relay",
+        "type": "Relay",
+        "system": "Controls and water inlet",
+        "description": "Relay listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10510149",
+        "name": "Push-to-start bezel",
+        "type": "Bezel",
+        "system": "Controls and water inlet",
+        "description": "Bezel listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10242307",
+        "name": "Hose washer",
+        "type": "Washer",
+        "system": "Controls and water inlet",
+        "description": "Washer listed for the CAE2795FQ2 controls and water inlet group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=5",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=4",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131111",
+        "name": "Agitator cap",
+        "type": "Cap",
+        "system": "Basket, tub and suspension",
+        "description": "Cap listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10003790",
+        "name": "Agitator screw and washer set",
+        "type": "Hardware set",
+        "system": "Basket, tub and suspension",
+        "description": "Hardware set listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3949550",
+        "name": "Agitator washer",
+        "type": "Washer",
+        "system": "Basket, tub and suspension",
+        "description": "Washer listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131112",
+        "name": "Agitator",
+        "type": "Agitator",
+        "system": "Basket, tub and suspension",
+        "description": "Agitator listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10755559",
+        "name": "Rubber impeller washer",
+        "type": "Washer",
+        "system": "Basket, tub and suspension",
+        "description": "Washer listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10424289",
+        "name": "Balance-ring adapter",
+        "type": "Adapter",
+        "system": "Basket, tub and suspension",
+        "description": "Adapter listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461196",
+        "name": "Tub ring",
+        "type": "Ring",
+        "system": "Basket, tub and suspension",
+        "description": "Ring listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10389330",
+        "name": "Wash basket assembly",
+        "type": "Basket",
+        "system": "Basket, tub and suspension",
+        "description": "Basket listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "21366",
+        "name": "Spanner nut",
+        "type": "Nut",
+        "system": "Basket, tub and suspension",
+        "description": "Nut listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10198148",
+        "name": "Basket drive block",
+        "type": "Drive block",
+        "system": "Basket, tub and suspension",
+        "description": "Drive block listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10215093",
+        "name": "Drain pump filter",
+        "type": "Filter",
+        "system": "Basket, tub and suspension",
+        "description": "Filter listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533928",
+        "name": "Tub screw, callout 12",
+        "type": "Screw",
+        "system": "Basket, tub and suspension",
+        "description": "Screw listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10839119",
+        "name": "Snubber strap",
+        "type": "Strap",
+        "system": "Basket, tub and suspension",
+        "description": "Strap listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10821954",
+        "name": "Tub suspension damper set of four",
+        "type": "Damper set",
+        "system": "Basket, tub and suspension",
+        "description": "Damper set listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10238320",
+        "name": "Outer tub",
+        "type": "Tub",
+        "system": "Basket, tub and suspension",
+        "description": "Tub listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843660",
+        "name": "Lower harness with pressure hose",
+        "type": "Harness",
+        "system": "Basket, tub and suspension",
+        "description": "Harness listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10531633",
+        "name": "Pressure-switch hose",
+        "type": "Hose",
+        "system": "Basket, tub and suspension",
+        "description": "Hose listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10005430",
+        "name": "Cable clamp",
+        "type": "Clamp",
+        "system": "Basket, tub and suspension",
+        "description": "Clamp listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533943",
+        "name": "Tub screw, callout 19",
+        "type": "Screw",
+        "system": "Basket, tub and suspension",
+        "description": "Screw listed for the CAE2795FQ2 basket, tub and suspension group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=7",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=6",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10276397",
+        "name": "Drain pump assembly",
+        "type": "Pump",
+        "system": "Gearcase, drive and drain",
+        "description": "Pump listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://www.whirlpoolparts.com/PartDetail/Drain-Pump/WPW10276397/1874334",
+          "title": "View Whirlpool replacement pump photo",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Alliance lists WPW10276397 as the replacement for this catalog SKU."
+      },
+      {
+        "number": "W10004910",
+        "name": "Drive-system screw, callout 2",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10763078",
+        "name": "Internal drain hose assembly",
+        "type": "Hose",
+        "system": "Gearcase, drive and drain",
+        "description": "Hose listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8317496",
+        "name": "Internal hose clamp",
+        "type": "Clamp",
+        "system": "Gearcase, drive and drain",
+        "description": "Clamp listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11261590",
+        "name": "Gearcase assembly",
+        "type": "Gearcase",
+        "system": "Gearcase, drive and drain",
+        "description": "Gearcase listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10249633",
+        "name": "Drive-system screw, callout 6",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10850134",
+        "name": "Drive motor",
+        "type": "Motor",
+        "system": "Gearcase, drive and drain",
+        "description": "Motor listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10094780",
+        "name": "Drive-system screw, callout 8",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11495180",
+        "name": "Drive belt",
+        "type": "Belt",
+        "system": "Gearcase, drive and drain",
+        "description": "Belt listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11112160",
+        "name": "Shift actuator",
+        "type": "Actuator",
+        "system": "Gearcase, drive and drain",
+        "description": "Actuator listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "9741052",
+        "name": "Drive-system screw, callout 11",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10625042",
+        "name": "Motor run capacitor",
+        "type": "Capacitor",
+        "system": "Gearcase, drive and drain",
+        "description": "Capacitor listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10427633",
+        "name": "Pulley guard",
+        "type": "Guard",
+        "system": "Gearcase, drive and drain",
+        "description": "Guard listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "357640",
+        "name": "Drive-system screw, callout 14",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10721967",
+        "name": "60 Hz splutch kit",
+        "type": "Drive kit",
+        "system": "Gearcase, drive and drain",
+        "description": "Drive kit listed for the CAE2795FQ2 gearcase, drive and drain group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=9",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=8",
+          "title": "Whirlpool W11717190 Rev A • exploded drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "72017",
+        "name": "White touch-up paint",
+        "type": "Paint",
+        "system": "Optional accessories",
+        "description": "Paint listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "350938",
+        "name": "Gray spray primer",
+        "type": "Primer",
+        "system": "Optional accessories",
+        "description": "Primer listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "350930",
+        "name": "White spray paint",
+        "type": "Paint",
+        "system": "Optional accessories",
+        "description": "Paint listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "799344",
+        "name": "White bulk paint",
+        "type": "Paint",
+        "system": "Optional accessories",
+        "description": "Paint listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "285195",
+        "name": "Gasket sealant",
+        "type": "Sealant",
+        "system": "Optional accessories",
+        "description": "Sealant listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "W10575888",
+        "name": "Fill hose set",
+        "type": "Hose kit",
+        "system": "Optional accessories",
+        "description": "Hose kit listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "285834",
+        "name": "Siphon break kit",
+        "type": "Kit",
+        "system": "Optional accessories",
+        "description": "Kit listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "285835",
+        "name": "Siphon system connector",
+        "type": "Connector",
+        "system": "Optional accessories",
+        "description": "Connector listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "285863",
+        "name": "Four-foot drain hose and clamp",
+        "type": "Hose kit",
+        "system": "Optional accessories",
+        "description": "Hose kit listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "3363920",
+        "name": "Two-inch to one-inch standpipe adapter",
+        "type": "Adapter",
+        "system": "Optional accessories",
+        "description": "Adapter listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "350008",
+        "name": "Ten-foot inlet hose",
+        "type": "Hose",
+        "system": "Optional accessories",
+        "description": "Hose listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "76314",
+        "name": "Six-foot inlet hose with elbow",
+        "type": "Hose",
+        "system": "Optional accessories",
+        "description": "Hose listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "W10135699",
+        "name": "Washer cleaner",
+        "type": "Cleaner",
+        "system": "Optional accessories",
+        "description": "Cleaner listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "8212526",
+        "name": "Washer drip tray",
+        "type": "Tray",
+        "system": "Optional accessories",
+        "description": "Tray listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      },
+      {
+        "number": "W10576550",
+        "name": "Main top rear support",
+        "type": "Support",
+        "system": "Optional accessories",
+        "description": "Support listed for the CAE2795FQ2 optional accessories group.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf#page=10",
+          "title": "Whirlpool W11717190 Rev A • parts table, PDF page 10",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Optional item; not supplied with the listed washer."
+      }
+    ]
+  }
+]

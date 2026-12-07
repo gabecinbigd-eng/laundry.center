@@ -1,0 +1,2133 @@
+[
+  {
+    "slug": "maytag-mat20",
+    "brand": "Maytag Commercial",
+    "series": "MAT20",
+    "category": "commercial-washers",
+    "number": "MAT20",
+    "name": "Commercial top-load washer family",
+    "summary": "Maytag publishes this commercial top-load washer family as MAT20. Check the full unit model on the nameplate.",
+    "attributes": {},
+    "source": {
+      "title": "Maytag Commercial MAT20",
+      "url": "https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20",
+      "title": "View Maytag MAT20 family photo",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": []
+  },
+  {
+    "slug": "maytag-mat20mnagw",
+    "brand": "Maytag Commercial",
+    "series": "MAT20",
+    "category": "commercial-washers",
+    "number": "MAT20MNAGW",
+    "name": "MAT20 export commercial top-load washer",
+    "summary": "The non-coin export variant in Maytag’s MAT20 line. The published specification uses mechanical controls.",
+    "attributes": {
+      "Cylinder volume": "3.27 cu ft",
+      "Electrical rating": "220–240 V / 50 Hz"
+    },
+    "source": {
+      "title": "Maytag MAT20MN export specification",
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201803/Specification%20Sheet%20-%20MY180041.pdf#page=2",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20",
+      "title": "View Maytag MAT20 family photo",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": []
+  },
+  {
+    "slug": "maytag-commercial-mde20pdagw",
+    "brand": "Maytag Commercial",
+    "series": "MDE20",
+    "category": "tumble-dryers",
+    "number": "MDE20PDAGW",
+    "name": "Commercial export dryer",
+    "summary": "This export dryer is documented in the Maytag MDE/MDG20 installation and specification material. Confirm energy source and electrical plate.",
+    "attributes": {
+      "Heating": "Electric",
+      "Market": "Export specification"
+    },
+    "source": {
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201707/CommercialSpecifications-MY170022.pdf#page=2",
+      "title": "Maytag MDE/MDG20 PD export specifications",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201707/CommercialSpecifications-MY170022.pdf#page=1",
+      "title": "View Maytag commercial dryer family image",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "maytag-commercial-mdg20pdagw",
+    "brand": "Maytag Commercial",
+    "series": "MDG20",
+    "category": "tumble-dryers",
+    "number": "MDG20PDAGW",
+    "name": "Commercial export dryer",
+    "summary": "This export dryer is documented in the Maytag MDE/MDG20 installation and specification material. Confirm energy source and electrical plate.",
+    "attributes": {
+      "Heating": "Gas",
+      "Market": "Export specification"
+    },
+    "source": {
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201707/CommercialSpecifications-MY170022.pdf#page=2",
+      "title": "Maytag MDE/MDG20 PD export specifications",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201707/CommercialSpecifications-MY170022.pdf#page=1",
+      "title": "View Maytag commercial dryer family image",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "maytag-commercial-mat20mnaww1",
+    "brand": "Maytag Commercial",
+    "series": "MAT20",
+    "category": "commercial-washers",
+    "number": "MAT20MNAWW1",
+    "name": "MAT20 commercial top-load washer",
+    "summary": "This exact MAT20 revision is shown in the Whirlpool PartSmart drawings archived by a commercial laundry distributor. Verify the full model suffix before ordering.",
+    "attributes": {
+      "Equipment class": "Commercial top-load washer",
+      "Parts publication": "Whirlpool PartSmart"
+    },
+    "source": {
+      "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+      "title": "Maytag MAT20MNAWW1 illustrated repair-parts list",
+      "verifiedOn": "2026-12-06"
+    },
+    "image": {
+      "url": "https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20",
+      "title": "View Maytag MAT20 manufacturer family photo",
+      "verifiedOn": "2026-12-06"
+    },
+    "documents": [
+      {
+        "kind": "Parts manual",
+        "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf",
+        "title": "Maytag MAT20MNAWW1 parts drawings and tables",
+        "verifiedOn": "2026-12-06"
+      },
+      {
+        "kind": "Literature list",
+        "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+        "title": "MAT20MNAWW1 technical sheet and installation document identifiers",
+        "verifiedOn": "2026-12-06"
+      }
+    ],
+    "parts": [
+      {
+        "number": "W10245373",
+        "name": "Leveling foot",
+        "type": "Foot",
+        "system": "Cabinet and loading lid",
+        "description": "Foot identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3359452",
+        "name": "Hex nut",
+        "type": "Nut",
+        "system": "Cabinet and loading lid",
+        "description": "Nut identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10015090",
+        "name": "Cabinet screw, callout 10",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8283273",
+        "name": "Brace damper",
+        "type": "Damper",
+        "system": "Cabinet and loading lid",
+        "description": "Damper identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "356138",
+        "name": "Drain hose clamp",
+        "type": "Clamp",
+        "system": "Cabinet and loading lid",
+        "description": "Clamp identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90406",
+        "name": "Cage nut",
+        "type": "Nut",
+        "system": "Cabinet and loading lid",
+        "description": "Nut identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "21097",
+        "name": "Lid hinge pad",
+        "type": "Pad",
+        "system": "Cabinet and loading lid",
+        "description": "Pad identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "91770",
+        "name": "Left lid hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "21258",
+        "name": "Lid hinge bearing",
+        "type": "Bearing",
+        "system": "Cabinet and loading lid",
+        "description": "Bearing identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90016",
+        "name": "Wiring harness clip",
+        "type": "Clip",
+        "system": "Cabinet and loading lid",
+        "description": "Clip identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "356907",
+        "name": "Plastic rivet",
+        "type": "Rivet",
+        "system": "Cabinet and loading lid",
+        "description": "Rivet identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "54583",
+        "name": "Right lid hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "9740848",
+        "name": "Cabinet screw, callout 5",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3400076",
+        "name": "Cabinet screw, callout 26",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10142728",
+        "name": "Cabinet screw, callout 24",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10119872",
+        "name": "Cabinet screw, callout 7",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10240513",
+        "name": "White lid lock strike",
+        "type": "Strike",
+        "system": "Cabinet and loading lid",
+        "description": "Strike identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10273971",
+        "name": "Cabinet screw, callout 9",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10392041",
+        "name": "White lid lock bezel",
+        "type": "Bezel",
+        "system": "Cabinet and loading lid",
+        "description": "Bezel identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10482836",
+        "name": "Lid lock latch assembly",
+        "type": "Latch",
+        "system": "Cabinet and loading lid",
+        "description": "Latch identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10588613",
+        "name": "Cabinet screw, callout 15",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10250884",
+        "name": "Rear cabinet panel",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461182",
+        "name": "Top lock",
+        "type": "Lock",
+        "system": "Cabinet and loading lid",
+        "description": "Lock identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461176",
+        "name": "Top hinge",
+        "type": "Hinge",
+        "system": "Cabinet and loading lid",
+        "description": "Hinge identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461180",
+        "name": "Harness cover",
+        "type": "Cover",
+        "system": "Cabinet and loading lid",
+        "description": "Cover identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10280024",
+        "name": "U-shaped drain hose guide",
+        "type": "Guide",
+        "system": "Cabinet and loading lid",
+        "description": "Guide identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10339879",
+        "name": "Cable tie",
+        "type": "Tie",
+        "system": "Cabinet and loading lid",
+        "description": "Tie identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10486616",
+        "name": "Cabinet screw, callout 35",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461181",
+        "name": "Top screw bushing",
+        "type": "Bushing",
+        "system": "Cabinet and loading lid",
+        "description": "Bushing identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10318627",
+        "name": "O-ring",
+        "type": "O-ring",
+        "system": "Cabinet and loading lid",
+        "description": "O-ring identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10845574",
+        "name": "White cabinet",
+        "type": "Cabinet",
+        "system": "Cabinet and loading lid",
+        "description": "Cabinet identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10724131",
+        "name": "White front cabinet brace",
+        "type": "Brace",
+        "system": "Cabinet and loading lid",
+        "description": "Brace identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11089573",
+        "name": "Rear top brace",
+        "type": "Brace",
+        "system": "Cabinet and loading lid",
+        "description": "Brace identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10660565",
+        "name": "Cabinet screw, callout 20",
+        "type": "Screw",
+        "system": "Cabinet and loading lid",
+        "description": "Screw identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10850379",
+        "name": "Cabinet base bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10811028",
+        "name": "White front panel",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10866521",
+        "name": "Front panel bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10862638",
+        "name": "Front top lock",
+        "type": "Lock",
+        "system": "Cabinet and loading lid",
+        "description": "Lock identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10866523",
+        "name": "Cabinet rivet",
+        "type": "Rivet",
+        "system": "Cabinet and loading lid",
+        "description": "Rivet identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=2",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 2",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11241723",
+        "name": "Lid bumper",
+        "type": "Bumper",
+        "system": "Cabinet and loading lid",
+        "description": "Bumper identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11203364",
+        "name": "External drain hose assembly",
+        "type": "Hose",
+        "system": "Cabinet and loading lid",
+        "description": "Hose identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11096159",
+        "name": "Sound damper",
+        "type": "Damper",
+        "system": "Cabinet and loading lid",
+        "description": "Damper identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11129581",
+        "name": "Front top bracket",
+        "type": "Bracket",
+        "system": "Cabinet and loading lid",
+        "description": "Bracket identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10161707",
+        "name": "Foam seal for cabinet top",
+        "type": "Seal",
+        "system": "Cabinet and loading lid",
+        "description": "Seal identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11349836",
+        "name": "White lid and bumper assembly",
+        "type": "Assembly",
+        "system": "Cabinet and loading lid",
+        "description": "Assembly identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11349835",
+        "name": "White cabinet top",
+        "type": "Panel",
+        "system": "Cabinet and loading lid",
+        "description": "Panel identified in the MAT20MNAWW1 cabinet and loading lid parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=3",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 3",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=1",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 1",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "90767",
+        "name": "Console screw, callout 6",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131119",
+        "name": "Console screw, callout 2",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3400076",
+        "name": "Console screw, callout 8",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10242307",
+        "name": "Hose washer",
+        "type": "Washer",
+        "system": "Controls and water inlet",
+        "description": "Washer identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131123",
+        "name": "U-shaped nut",
+        "type": "Nut",
+        "system": "Controls and water inlet",
+        "description": "Nut identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10510149",
+        "name": "Push-to-start bezel",
+        "type": "Bezel",
+        "system": "Controls and water inlet",
+        "description": "Bezel identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10133504",
+        "name": "Gray timer knob assembly",
+        "type": "Knob",
+        "system": "Controls and water inlet",
+        "description": "Knob identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461159",
+        "name": "Rear console panel cover",
+        "type": "Cover",
+        "system": "Controls and water inlet",
+        "description": "Cover identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461097",
+        "name": "Gray knob and bumper",
+        "type": "Assembly",
+        "system": "Controls and water inlet",
+        "description": "Assembly identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461117",
+        "name": "Start push button",
+        "type": "Button",
+        "system": "Controls and water inlet",
+        "description": "Button identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461066",
+        "name": "Rear bracket",
+        "type": "Bracket",
+        "system": "Controls and water inlet",
+        "description": "Bracket identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10660565",
+        "name": "Console screw, callout 5",
+        "type": "Screw",
+        "system": "Controls and water inlet",
+        "description": "Screw identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10916256",
+        "name": "Power cord",
+        "type": "Cord",
+        "system": "Controls and water inlet",
+        "description": "Cord identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10285518",
+        "name": "Five-position rotary encoder",
+        "type": "Switch",
+        "system": "Controls and water inlet",
+        "description": "Switch identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843663",
+        "name": "Water inlet assembly",
+        "type": "Assembly",
+        "system": "Controls and water inlet",
+        "description": "Assembly identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843398",
+        "name": "Valve wiring harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10828903",
+        "name": "Seven-position encoder stop",
+        "type": "Stop",
+        "system": "Controls and water inlet",
+        "description": "Stop identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843661",
+        "name": "LED wiring harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11032871",
+        "name": "Relay",
+        "type": "Relay",
+        "system": "Controls and water inlet",
+        "description": "Relay identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10852720",
+        "name": "Cold-water inlet hose",
+        "type": "Hose",
+        "system": "Controls and water inlet",
+        "description": "Hose identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10852721",
+        "name": "Hot-water inlet hose",
+        "type": "Hose",
+        "system": "Controls and water inlet",
+        "description": "Hose identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10829504",
+        "name": "Control fascia",
+        "type": "Panel",
+        "system": "Controls and water inlet",
+        "description": "Panel identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11124005",
+        "name": "Control console",
+        "type": "Console",
+        "system": "Controls and water inlet",
+        "description": "Console identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11298479",
+        "name": "Machine and motor control unit",
+        "type": "Control board",
+        "system": "Controls and water inlet",
+        "description": "Control board identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10694672",
+        "name": "Upper E-Star harness",
+        "type": "Harness",
+        "system": "Controls and water inlet",
+        "description": "Harness identified in the MAT20MNAWW1 controls and water inlet parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=5",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 5",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=4",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 4",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "21366",
+        "name": "Spanner nut",
+        "type": "Nut",
+        "system": "Basket, tub and suspension",
+        "description": "Nut identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "3949550",
+        "name": "Agitator washer",
+        "type": "Washer",
+        "system": "Basket, tub and suspension",
+        "description": "Washer identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10003790",
+        "name": "Agitator screw and washer set",
+        "type": "Hardware set",
+        "system": "Basket, tub and suspension",
+        "description": "Hardware set identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131111",
+        "name": "Agitator cap",
+        "type": "Cap",
+        "system": "Basket, tub and suspension",
+        "description": "Cap identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10131112",
+        "name": "Agitator",
+        "type": "Agitator",
+        "system": "Basket, tub and suspension",
+        "description": "Agitator identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10461196",
+        "name": "Tub ring",
+        "type": "Ring",
+        "system": "Basket, tub and suspension",
+        "description": "Ring identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10389330",
+        "name": "Wash basket assembly",
+        "type": "Basket",
+        "system": "Basket, tub and suspension",
+        "description": "Basket identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10198148",
+        "name": "Basket drive block",
+        "type": "Drive block",
+        "system": "Basket, tub and suspension",
+        "description": "Drive block identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10238320",
+        "name": "Outer tub",
+        "type": "Tub",
+        "system": "Basket, tub and suspension",
+        "description": "Tub identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10215093",
+        "name": "Drain pump filter",
+        "type": "Filter",
+        "system": "Basket, tub and suspension",
+        "description": "Filter identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533928",
+        "name": "Tub screw, callout 12",
+        "type": "Screw",
+        "system": "Basket, tub and suspension",
+        "description": "Screw identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10531633",
+        "name": "Pressure-switch hose",
+        "type": "Hose",
+        "system": "Basket, tub and suspension",
+        "description": "Hose identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10005430",
+        "name": "Cable clamp",
+        "type": "Clamp",
+        "system": "Basket, tub and suspension",
+        "description": "Clamp identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8533943",
+        "name": "Tub screw, callout 19",
+        "type": "Screw",
+        "system": "Basket, tub and suspension",
+        "description": "Screw identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10424289",
+        "name": "Balance-ring adapter",
+        "type": "Adapter",
+        "system": "Basket, tub and suspension",
+        "description": "Adapter identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10755559",
+        "name": "Rubber impeller washer",
+        "type": "Washer",
+        "system": "Basket, tub and suspension",
+        "description": "Washer identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10839119",
+        "name": "Snubber strap",
+        "type": "Strap",
+        "system": "Basket, tub and suspension",
+        "description": "Strap identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10843660",
+        "name": "Lower harness with pressure hose",
+        "type": "Harness",
+        "system": "Basket, tub and suspension",
+        "description": "Harness identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10821942",
+        "name": "Tub suspension damper set of four",
+        "type": "Damper set",
+        "system": "Basket, tub and suspension",
+        "description": "Damper set identified in the MAT20MNAWW1 basket, tub and suspension parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=7",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 7",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=6",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 6",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10094780",
+        "name": "Drive-system screw, callout 8",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "357640",
+        "name": "Drive-system screw, callout 14",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "8317496",
+        "name": "Internal hose clamp",
+        "type": "Clamp",
+        "system": "Gearcase, drive and drain",
+        "description": "Clamp identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10276397",
+        "name": "Drain pump assembly",
+        "type": "Pump",
+        "system": "Gearcase, drive and drain",
+        "description": "Pump identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        },
+        "image": {
+          "url": "https://www.whirlpoolparts.com/PartDetail/Drain-Pump/WPW10276397/1874334",
+          "title": "View Whirlpool replacement pump photo",
+          "verifiedOn": "2026-12-06"
+        },
+        "applicationNote": "Alliance lists WPW10276397 as the replacement for this catalog SKU."
+      },
+      {
+        "number": "W10004910",
+        "name": "Drive-system screw, callout 2",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10763078",
+        "name": "Internal drain hose assembly",
+        "type": "Hose",
+        "system": "Gearcase, drive and drain",
+        "description": "Hose identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10249633",
+        "name": "Drive-system screw, callout 6",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "9741052",
+        "name": "Drive-system screw, callout 11",
+        "type": "Screw",
+        "system": "Gearcase, drive and drain",
+        "description": "Screw identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10427633",
+        "name": "Pulley guard",
+        "type": "Guard",
+        "system": "Gearcase, drive and drain",
+        "description": "Guard identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10721967",
+        "name": "60 Hz splutch kit",
+        "type": "Drive kit",
+        "system": "Gearcase, drive and drain",
+        "description": "Drive kit identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10850134",
+        "name": "Drive motor",
+        "type": "Motor",
+        "system": "Gearcase, drive and drain",
+        "description": "Motor identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10850138",
+        "name": "Drive belt",
+        "type": "Belt",
+        "system": "Gearcase, drive and drain",
+        "description": "Belt identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W10625042",
+        "name": "Motor run capacitor",
+        "type": "Capacitor",
+        "system": "Gearcase, drive and drain",
+        "description": "Capacitor identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11112160",
+        "name": "Shift actuator",
+        "type": "Actuator",
+        "system": "Gearcase, drive and drain",
+        "description": "Actuator identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      },
+      {
+        "number": "W11261592",
+        "name": "Gearcase assembly",
+        "type": "Gearcase",
+        "system": "Gearcase, drive and drain",
+        "description": "Gearcase identified in the MAT20MNAWW1 gearcase, drive and drain parts table.",
+        "quantity": null,
+        "kitEligible": false,
+        "source": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=9",
+          "title": "Maytag MAT20MNAWW1 • parts table, PDF page 9",
+          "verifiedOn": "2026-12-06"
+        },
+        "diagram": {
+          "url": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf#page=8",
+          "title": "Maytag MAT20MNAWW1 • assembly drawing, PDF page 8",
+          "verifiedOn": "2026-12-06"
+        }
+      }
+    ]
+  }
+]

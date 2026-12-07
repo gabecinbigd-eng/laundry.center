@@ -1,0 +1,4 @@
+interface:
+  display_name: "Get Device Parts"
+  short_description: "Research and catalog commercial laundry device parts"
+  default_prompt: "Use $get-device-parts to research the specified equipment model and record its verified parts."

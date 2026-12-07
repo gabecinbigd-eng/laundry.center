@@ -159,3 +159,20 @@ INSERT IGNORE INTO categories(industry_id,slug,name)
  SELECT id,'garment-conveyors','Laundry and garment conveyors' FROM industries WHERE slug='commercial-laundry';
 INSERT IGNORE INTO categories(industry_id,slug,name)
  SELECT id,'flatwork-feeders','Commercial flatwork feeders' FROM industries WHERE slug='commercial-laundry';
+
+CREATE TABLE IF NOT EXISTS model_media (
+ model_id INT PRIMARY KEY REFERENCES models(id), source_id INT NOT NULL REFERENCES sources(id),
+ asset_path VARCHAR(250) NULL
+);
+CREATE TABLE IF NOT EXISTS part_media (
+ part_id INT PRIMARY KEY REFERENCES parts(id), source_id INT NOT NULL REFERENCES sources(id),
+ asset_path VARCHAR(250) NULL
+);
+ALTER TABLE parts ADD COLUMN IF NOT EXISTS part_type VARCHAR(80) NULL;
+ALTER TABLE fitments MODIFY COLUMN quantity SMALLINT UNSIGNED NULL,
+ ADD COLUMN IF NOT EXISTS part_system VARCHAR(100) NULL,
+ ADD COLUMN IF NOT EXISTS application_note VARCHAR(255) NULL,
+ ADD COLUMN IF NOT EXISTS kit_eligible BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE fitments ADD COLUMN IF NOT EXISTS diagram_source_id INT NULL REFERENCES sources(id);
+ALTER TABLE model_media ADD COLUMN IF NOT EXISTS label VARCHAR(160) NULL;
+ALTER TABLE part_media ADD COLUMN IF NOT EXISTS label VARCHAR(160) NULL;

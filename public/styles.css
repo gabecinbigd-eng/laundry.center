@@ -132,3 +132,10 @@ footer span{margin-right:auto}
  .lookup-fields button{grid-column:4}
 }
 @media(max-width:650px){.hero-search select{flex-basis:100%}}
+
+.catalog-image{margin:0 0 20px}
+.catalog-image img{display:block;max-width:min(420px,100%);max-height:360px;object-fit:contain;border-radius:8px}
+.catalog-image figcaption{margin-top:6px}
+.part-system{margin-block:14px}
+.part-system .parts{margin:0;padding-inline-start:18px}
+.part-system .part-thumb{display:block;max-width:110px;max-height:90px;object-fit:contain;border-radius:4px;margin-bottom:6px}

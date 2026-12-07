@@ -120,6 +120,9 @@ export function equipment(record, user, locations = []) {
   <p class="eyebrow">${escape(record.brand)} · ${escape(record.series)}</p><h1 itemprop="name">${escape(record.brand)} ${escape(record.model_number)}</h1>
   <meta itemprop="model" content="${escape(record.model_number)}">
   <p class="intro" itemprop="description">${escape(record.summary)}</p>
+  ${record.image ? `<figure class="catalog-image">${record.image.asset_path ?
+    `<img src="${escape(record.image.asset_path)}" alt="${escape(record.brand + ' ' + record.model_number)}" itemprop="image">` : ''}
+    <figcaption>${source(record.image,record.image.asset_path ? 'Image source' : (record.image.title || 'View manufacturer image'))}</figcaption></figure>` : ''}
   ${link('/ask?model=' + encodeURIComponent(record.slug), '✦ Ask about this model', 'button')}
   <div class="grid two section"><article class="panel"><h2>Specifications</h2>
     <dl>${Object.entries(attributes).map(([key,value]) => `<dt>${escape(key)}</dt><dd>${escape(value)}</dd>`).join('')}</dl>
@@ -179,11 +182,23 @@ export function manualEquipment(user, locations, directory, brandId, series = ''
 
 function partsForm(record, user) {
   const canSave = user && user.role !== 'catalog_manager';
-  const rows = record.parts.map(part => `<li>${canSave ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ` : ''}
-    <strong>${escape(part.part_number)}</strong> · ${escape(part.name)} · Qty ${part.quantity}${canSave ? '</label>' : ''}
-    <small>${part.serial_from === null ? 'All documented serials' : escape(part.serial_from) + ' – ' + escape(part.serial_to)} · ${source(part, 'Fitment source')}</small></li>`).join('');
-  if (!canSave) return '<ul>' + rows + '</ul>' + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));
-  return `<form class="stack" method="post" action="/workspace/kits">${formModel(record,user)}<ul class="parts">${rows}</ul>
+  const sections = [...Map.groupBy(record.parts, part => part.part_system || 'Other parts')].map(([system,parts]) =>
+    `<section class="part-system"><h3>${escape(system)}</h3><ul class="parts">${parts.map(part => {
+      const selectable = canSave && part.kit_eligible && part.quantity;
+      const heading = `<strong>${escape(part.part_number)}</strong> · ${escape(part.name)}`;
+      const type = part.part_type ? escape(part.part_type) + ' · ' : '';
+      const quantity = part.quantity ? 'Qty ' + part.quantity : 'Quantity undocumented';
+      const serial = part.serial_from === null ? '' : escape(part.serial_from) + ' – ' + escape(part.serial_to) + ' · ';
+      const photo = part.image_asset ? `<img class="part-thumb" loading="lazy" src="${escape(part.image_asset)}" alt="${escape(part.name)}">` : '';
+      const imageSource = part.image_url ? ' · ' + source({url:part.image_url},part.image_title || 'View part image') : '';
+      return `<li>${photo}${selectable ? `<label class="check"><input type="checkbox" name="parts" value="${part.id}"> ${heading}</label>` : heading}
+        <small>${type}${quantity} · ${serial}${source(part, 'Parts reference')}${part.diagram_url ? ' · ' + source({url:part.diagram_url},'Assembly diagram') : ''}${imageSource}</small>
+        ${part.description ? `<small>${escape(part.description)}</small>` : ''}
+        ${part.application_note ? `<small>${escape(part.application_note)}</small>` : ''}</li>`;
+    }).join('')}</ul></section>`).join('');
+  const kitAvailable = canSave && record.parts.some(part => part.kit_eligible && part.quantity);
+  if (!kitAvailable) return sections + (user ? '' : link('/login?next=' + encodeURIComponent(modelPath(record.slug)),'Sign in to build a kit →'));
+  return `<form class="stack" method="post" action="/workspace/kits">${formModel(record,user)}${sections}
     <label>Kit name<input name="name" maxlength="150" required></label>
     <label>Machine serial number<input name="serial" maxlength="64"></label><button>Save rebuild kit</button></form>`;
 }

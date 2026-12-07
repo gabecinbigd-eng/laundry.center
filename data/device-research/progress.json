@@ -1,0 +1,118 @@
+{
+  "checked": "2026-12-06",
+  "scope": "First pass across ten widely distributed or serviced U.S. commercial laundry brands. Order is the research sequence, not a market-share ranking.",
+  "nextBrand": "Dexter Laundry",
+  "brands": [
+    {
+      "brand": "Dexter Laundry",
+      "file": "dexter.json",
+      "seriesReviewed": [
+        "On-Premise 6-Cycle"
+      ],
+      "state": "parts_in_progress",
+      "reviewed": "OEM 8533-082-001 model matrix, accessories, wiring, cabinet, drive, bearings, loading door, inlet, drain, actuator and control tables. Applies from serial W1.15244.001. Voltage and -39 variants are labeled.",
+      "next": "Resolve nonstandard cells on PDF pages 111 and 114 and check label and remaining variant tables. Then continue with the Express dryer manuals.",
+      "source": "https://www.dexter.com/upl/downloads/products/opl/documents/t-600-6-cycle-wn-6-cycle-washer-service-manual-regular-chassis.pdf"
+    },
+    {
+      "brand": "Speed Queen",
+      "file": "speed-queen.json",
+      "seriesReviewed": [
+        "SFN front-load",
+        "SW commercial top-load"
+      ],
+      "state": "parts_in_progress",
+      "reviewed": "Selected exact models in Alliance 807224R8 plus SW top-load units in the manufacturer spec sheet. Selected common front-load door, dispenser, inlet, tub and drive components.",
+      "next": "Reconcile the remaining model index and exact SFN options, then review SW manuals.",
+      "source": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf"
+    },
+    {
+      "brand": "Huebsch",
+      "file": "huebsch.json",
+      "seriesReviewed": [
+        "HFN front-load"
+      ],
+      "state": "parts_in_progress",
+      "reviewed": "Selected HFN exact models and common components in Alliance 807224R8.",
+      "next": "Review the remaining HFN variants and the Galaxy hardmount equipment parts breakdowns.",
+      "source": "https://docs.alliancelaundry.com/tech_pdf/PartsService/807224.pdf"
+    },
+    {
+      "brand": "UniMac",
+      "file": "unimac.json",
+      "seriesReviewed": [
+        "UW"
+      ],
+      "state": "models_indexed",
+      "next": "Locate the correct UW model-specific manuals and resolve market and control variants.",
+      "source": "https://unimac.com/international/products/washer-extractors/high-performance-industrial-washer-extractors/high-performance-industrial-washer-extractor-100-to-400g-force/"
+    },
+    {
+      "brand": "Wascomat",
+      "file": "wascomat.json",
+      "seriesReviewed": [
+        "WQD-Series"
+      ],
+      "state": "models_indexed",
+      "next": "Reconcile the inconsistent 45 lb model spelling against an exact manual, then capture WQD model parts and move to WED.",
+      "source": "https://laundrylux.com/technical-manuals/"
+    },
+    {
+      "brand": "Continental Girbau",
+      "file": "continental-girbau.json",
+      "seriesReviewed": [
+        "E-Series"
+      ],
+      "state": "parts_in_progress",
+      "reviewed": "Five catalog models and the EH030 and EH040 bearing kits from OEM bulletin PB-137.",
+      "next": "Review the model-specific EH manuals and electrical revision breakpoints.",
+      "source": "https://continental-laundry.com/services-support/technical-service/equipment-manuals/"
+    },
+    {
+      "brand": "Maytag Commercial",
+      "file": "maytag-commercial.json",
+      "seriesReviewed": [
+        "MAT20",
+        "MDE20",
+        "MDG20"
+      ],
+      "state": "first_manual_reviewed",
+      "next": "Check remaining vend and export suffixes against their own parts lists, then cover the MDE20 and MDG20 dryers.",
+      "source": "https://rjkool.com/wp-content/uploads/2023/10/MAT20MNAWW1.pdf",
+      "reviewed": "MAT20MNAWW1 PartSmart archive covers 105 orderable items in cabinet, controls, basket and drive tables. Literature has separate references."
+    },
+    {
+      "brand": "Whirlpool Commercial",
+      "file": "whirlpool-commercial.json",
+      "seriesReviewed": [
+        "CAE commercial top-load",
+        "Commercial top-load dryers"
+      ],
+      "state": "first_manual_reviewed",
+      "reviewed": "CAE2795FQ2 W11717190 Rev A illustrated parts tables and optional accessories. Literature identifiers remain discoverable via the manual link. Quantities are not supplied.",
+      "next": "Review CAE2745FQ exact revisions and CEM2745FQ dryer repair parts.",
+      "source": "https://www.whirlpool.com/content/dam/global/documents/202402/repair-parts-list-w11717190-reva.pdf"
+    },
+    {
+      "brand": "Electrolux Professional",
+      "file": "electrolux-professional.json",
+      "seriesReviewed": [
+        "Line 6000"
+      ],
+      "state": "models_indexed",
+      "next": "Use exact professional product code and serial or market to locate the Electrolux parts catalog; continue with the dryer matrix.",
+      "source": "https://www.electroluxprofessional.com/gb/commercial-laundry-equipment/line-6000-solutions/"
+    },
+    {
+      "brand": "Pellerin Milnor",
+      "file": "pellerin-milnor.json",
+      "seriesReviewed": [
+        "T-Series",
+        "Rigid mount with E-P Plus"
+      ],
+      "state": "models_indexed",
+      "next": "Collect the exact 30022T6X and 30022VRJ service parts by assembly and revision.",
+      "source": "https://www.milnor.com/products/30022t6x/"
+    }
+  ]
+}

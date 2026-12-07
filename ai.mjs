@@ -5,7 +5,7 @@ export function collectEvidence(records) {
     { title: record.title, url: record.url, verified: record.verified_on,
       text: [record.brand, record.series, record.model_number, record.summary, JSON.stringify(record.attributes)].join(' ') },
     ...record.parts.map(part => ({ title: part.title, url: part.url, verified: part.verified_on,
-      text: `${record.model_number}: ${part.part_number} ${part.name}, quantity ${part.quantity}. Serial bounds: ${part.serial_from ?? 'all'} to ${part.serial_to ?? 'all'}.` })),
+      text: `${record.model_number}: ${part.part_number} ${part.name}, quantity ${part.quantity ?? 'undocumented'}. Serial bounds: ${part.serial_from ?? 'all'} to ${part.serial_to ?? 'all'}.` })),
     ...record.documents.map(doc => ({ title: doc.title, url: doc.url, verified: doc.verified_on,
       text: `${record.model_number} — ${doc.kind}. Document link only. No document text available.` })),
   ]).slice(0, 20);
