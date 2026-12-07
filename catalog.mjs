@@ -95,9 +95,14 @@ export function brands() {
 }
 
 export function seriesForBrand(brandId) {
-  return query(`SELECT MIN(se.id) AS id,se.name FROM series se
-    WHERE se.brand_id=? AND EXISTS (SELECT 1 FROM models m WHERE m.series_id=se.id AND m.published=1)
-    GROUP BY se.name ORDER BY se.name`, [brandId]);
+  return query(`SELECT MIN(se.id) AS id,se.name,COUNT(DISTINCT m.id) AS model_count,
+    MAX(s.url) AS source_url,MAX(ss.kind) AS source_kind
+    FROM series se
+    LEFT JOIN models m ON m.series_id=se.id AND m.published=1
+    LEFT JOIN series_sources ss ON ss.series_id=se.id LEFT JOIN sources s ON s.id=ss.source_id
+    WHERE se.brand_id=?
+    GROUP BY se.name HAVING COUNT(DISTINCT m.id)>0 OR COUNT(ss.source_id)>0
+    ORDER BY se.name`, [brandId]);
 }
 
 export function modelChoices(brandId, seriesId) {

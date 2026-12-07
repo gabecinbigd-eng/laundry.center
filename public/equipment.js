@@ -33,13 +33,18 @@ if (lookup) {
   const serialStatus = lookup.querySelector('#serial-status');
   const matches = lookup.querySelector('#serial-matches');
   const manual = lookup.querySelector('.manual-equipment-link');
+  const reference = lookup.querySelector('#lookup-series-reference');
   let filterRequest;
   let serialRequest;
   let timer;
 
   function options(select, placeholder, rows = []) {
     select.replaceChildren(new Option(placeholder, ''));
-    for (const [value, text] of rows) select.add(new Option(text, value));
+    for (const [value, text, sourceUrl] of rows) {
+      const option = new Option(text, value);
+      if (sourceUrl) option.dataset.source = sourceUrl;
+      select.add(option);
+    }
     select.disabled = rows.length === 0;
   }
 
@@ -102,20 +107,38 @@ if (lookup) {
     }
   }
 
+  function updateSeriesLinks() {
+    const params = new URLSearchParams();
+    if (brand.value) params.set('brand', brand.value);
+    if (series.value) params.set('series', series.value);
+    if (manual) manual.href = '/workspace/assets/new' + (params.size ? '?' + params : '');
+    const url = URL.parse(series.selectedOptions[0]?.dataset.source || '');
+    reference.replaceChildren();
+    reference.hidden = url?.protocol !== 'https:';
+    if (!reference.hidden) {
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Series reference ↗';
+      reference.append(link);
+    }
+  }
+
   brand.addEventListener('change', () => {
     options(model, 'Choose a model');
     submit.textContent = 'Browse models';
-    if (manual) manual.href = '/workspace/assets/new' + (brand.value ? '?brand=' + encodeURIComponent(brand.value) : '');
     lookup.querySelector('.brand-reference')?.remove();
     queueSerialSearch();
     loadOptions(series, 'Choose a series', brand.value && '/api/catalog/series?brand=' + encodeURIComponent(brand.value),
-      'No models indexed for this brand yet.', row => [row.id, row.name]);
+      'No series documented for this brand yet.', row => [row.id, row.name, row.source_url]);
+    updateSeriesLinks();
   });
   series.addEventListener('change', () => {
     submit.textContent = 'Browse models';
+    updateSeriesLinks();
     queueSerialSearch();
     const params = new URLSearchParams({ brand: brand.value, series: series.value });
-    loadOptions(model, 'Choose a model', series.value && '/api/catalog/models?' + params, 'No models indexed for this series.',
+    loadOptions(model, 'Choose a model', series.value && '/api/catalog/models?' + params, 'Series documented. Individual models are pending.',
       row => [row.slug, row.model_number]);
   });
   model.addEventListener('change', () => { submit.textContent = model.value ? 'View model' : 'Browse models'; });

@@ -217,8 +217,13 @@ app.post('/workspace/orders', protectedWrite, async (req, res) => {
   res.redirect(303, '/workspace');
 });
 app.get('/workspace/assets/new', privatePage, async (req, res) => {
-  const [locations, directory] = await Promise.all([listLocations(req.user.org_id), brands()]);
-  res.page('Add unlisted equipment', view.manualEquipment(req.user, locations, directory, positiveId(req.query.brand)));
+  const brandId = positiveId(req.query.brand);
+  const seriesId = positiveId(req.query.series);
+  const [locations, directory, availableSeries] = await Promise.all([
+    listLocations(req.user.org_id), brands(), brandId && seriesId ? seriesForBrand(brandId) : [],
+  ]);
+  const series = availableSeries.find(row => row.id === seriesId)?.name || '';
+  res.page('Add unlisted equipment', view.manualEquipment(req.user, locations, directory, brandId, series));
 });
 
 app.post('/workspace/assets', protectedWrite, async (req, res) => {

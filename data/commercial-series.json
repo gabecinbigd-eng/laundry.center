@@ -1,0 +1,587 @@
+[
+  {
+    "brand": "Ajax",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial garment presses","category":"garment-presses","kind":"legacy","title":"Protek Ajax service parts catalog","url":"https://www.proteklaundry.com/product/ajax-press-pads-covers/"}
+    ]
+  },
+  {
+    "brand": "American Dryer Corporation (ADC)",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"AD Series","category":"tumble-dryers","kind":"series","title":"ADC commercial dryer manufacturer brochure","url":"https://adclaundry.com/ADC_Brochure.pdf#page=4"},
+      {"name":"i-Series","category":"tumble-dryers","kind":"series","title":"ADC commercial dryer manufacturer brochure","url":"https://adclaundry.com/ADC_Brochure.pdf#page=4"},
+      {"name":"EcoDry ES","category":"tumble-dryers","kind":"product_line","title":"ADC EcoDry ES-35 service manual","url":"https://www.adclaundry.com/wp-content/themes/liofolio/library/manuals/on-premise/ES35_OPL.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "ASKO",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"WMC professional washers","category":"commercial-washers","kind":"product_line","title":"ASKO professional laundry manufacturer catalog","url":"https://global.asko.com/professional/laundry/c/aoprofe03"},
+      {"name":"TDC professional dryers","category":"tumble-dryers","kind":"product_line","title":"ASKO professional laundry manufacturer catalog","url":"https://global.asko.com/professional/laundry/c/aoprofe03"}
+    ]
+  },
+  {
+    "brand": "B&C Technologies",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"HE","category":"washer-extractors","kind":"series","title":"B&C commercial washer-extractor manufacturer brochures","url":"https://www.bandctech.com/Brochures/B-C-Technologies-Commercial-Laundry-Product-Catalog.pdf#page=3"},
+      {"name":"HI","category":"washer-extractors","kind":"series","title":"B&C HI washer-extractor manual","url":"https://bandctech.com/Manuals/406%20-%20HI%20Manual.pdf#page=4"},
+      {"name":"SPS","category":"washer-extractors","kind":"series","title":"B&C SPS commercial washer brochure","url":"https://bandctech.com/Brochures/SPS-Commercial-Washer-Brochure.pdf#page=4"}
+    ]
+  },
+  {
+    "brand": "Barbanti",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Industrial garment finishers","category":"garment-presses","kind":"product_line","title":"Barbanti manufacturer product catalog","url":"https://barbanti.it/en/products/"},
+      {"name":"FinishBox","category":"garment-presses","kind":"product_line","title":"Barbanti FinishBox manufacturer product guide","url":"https://barbanti.it/en/products/mod-950-finishbox/"}
+    ]
+  },
+  {
+    "brand": "Battistella",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"KER","category":"garment-presses","kind":"product_line","title":"Battistella industrial ironing machine product catalog","url":"https://battistellag.eu/en/products/products/"},
+      {"name":"ARCHIMEDE","category":"garment-presses","kind":"product_line","title":"Battistella industrial ironing machine product catalog","url":"https://battistellag.eu/en/products/products/"}
+    ]
+  },
+  {
+    "brand": "Braun",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"OP","category":"washer-extractors","kind":"product_line","title":"JENSEN Braun legacy product catalog","url":"https://www.jensen-group.com/north-america/braun-legacy/products"},
+      {"name":"TSL","category":"washer-extractors","kind":"product_line","title":"JENSEN Braun legacy product catalog","url":"https://www.jensen-group.com/north-america/braun-legacy/products"},
+      {"name":"EL","category":"washer-extractors","kind":"product_line","title":"JENSEN Braun legacy product catalog","url":"https://www.jensen-group.com/north-america/braun-legacy/products"},
+      {"name":"PT","category":"tumble-dryers","kind":"product_line","title":"JENSEN Braun legacy product catalog","url":"https://www.jensen-group.com/north-america/braun-legacy/products"},
+      {"name":"TD","category":"tumble-dryers","kind":"product_line","title":"JENSEN Braun legacy product catalog","url":"https://www.jensen-group.com/north-america/braun-legacy/products"}
+    ]
+  },
+  {
+    "brand": "Chicago Dryer",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Mid-Range Laser Series","category":"flatwork-ironers","kind":"series","title":"Chicago Dryer manufacturer product lines","url":"https://www.chidry.com/products"},
+      {"name":"Imperial Series","category":"flatwork-ironers","kind":"series","title":"Chicago Dryer manufacturer product lines","url":"https://www.chidry.com/products"},
+      {"name":"Edge Series","category":"flatwork-feeders","kind":"series","title":"Chicago Dryer manufacturer product lines","url":"https://www.chidry.com/products"},
+      {"name":"King Edge Series","category":"flatwork-feeders","kind":"series","title":"Chicago Dryer manufacturer product lines","url":"https://www.chidry.com/products"}
+    ]
+  },
+  {
+    "brand": "Cissell",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial tumblers","category":"tumble-dryers","kind":"legacy","title":"Cissell tumbler parts manual in the Alliance technical archive","url":"https://docs.alliancelaundry.com/tech_pdf/production/D0561.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "CLM",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Industrial tumble dryers","category":"tumble-dryers","kind":"product_line","title":"CLM industrial dryer model catalog","url":"https://clmco.com/dryers-models.html"},
+      {"name":"GP general-purpose dryers","category":"tumble-dryers","kind":"product_line","title":"CLM 165 GP product specifications","url":"https://www.clmco.com/dryers-165GP.html"}
+    ]
+  },
+  {
+    "brand": "CMV Sharper Finish",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Finish Master","category":"flatwork-ironers","kind":"product_line","title":"CMV Sharper Finish installation and operation manual","url":"https://cmvsharperfinish.com/Service/Install_Oper_Man_CMV_IOM.pdf#page=1"},
+      {"name":"Mini Rite","category":"flatwork-ironers","kind":"product_line","title":"CMV Sharper Finish manufacturer equipment brochures","url":"https://cmvsharperfinish.com/brochures-all/"},
+      {"name":"Finish Rite","category":"flatwork-ironers","kind":"product_line","title":"CMV Sharper Finish manufacturer equipment brochures","url":"https://cmvsharperfinish.com/brochures-all/"},
+      {"name":"Impress","category":"flatwork-ironers","kind":"product_line","title":"CMV Sharper Finish manufacturer equipment brochures","url":"https://cmvsharperfinish.com/brochures-all/"}
+    ]
+  },
+  {
+    "brand": "Colmac",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"CFS Narrow Body","category":"garment-presses","kind":"series","title":"Colmac CFS Series Narrow Body manufacturer product guide","url":"https://colmacind.com/products/tunnel-finishers/cfs-series-narrow-body/"}
+    ]
+  },
+  {
+    "brand": "Continental Girbau",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Genius","category":"washer-extractors","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"ExpressWash","category":"washer-extractors","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"E-Series","category":"washer-extractors","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"G-Flex","category":"washer-extractors","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"REM-Series","category":"washer-extractors","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"ExpressDry+","category":"tumble-dryers","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"ProDry2+","category":"tumble-dryers","kind":"series","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"},
+      {"name":"Express Heated-Roll","category":"flatwork-ironers","kind":"product_line","title":"Girbau North America official literature catalog","url":"https://continental-laundry.com/wp-content/uploads/2024/12/BrochureCatalog.pdf#page=2"}
+    ]
+  },
+  {
+    "brand": "Crosley",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial Grade top-load","category":"commercial-washers","kind":"product_line","title":"Crosley Commercial Grade top-load product specifications","url":"https://www.crosley.com/5tw4207stws.html"}
+    ]
+  },
+  {
+    "brand": "Danube",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"DD Silver ET2","category":"tumble-dryers","kind":"series","title":"Danube DD-Silver commercial dryer specifications","url":"https://www.danube-international.com/en/machinery/80-11kg-efficient-tumble-dryers/"}
+    ]
+  },
+  {
+    "brand": "Dexter Laundry",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"C-Series","category":"washer-extractors","kind":"series","title":"Dexter technical document library","url":"https://www.dexter.com/support/technical-information/"},
+      {"name":"O-Series","category":"washer-extractors","kind":"series","title":"Dexter technical document library","url":"https://www.dexter.com/support/technical-information/"},
+      {"name":"N-Series","category":"washer-extractors","kind":"series","title":"Dexter technical document library","url":"https://www.dexter.com/support/technical-information/"},
+      {"name":"On-Premise 6-Cycle","category":"washer-extractors","kind":"series","title":"Dexter technical document library","url":"https://www.dexter.com/support/technical-information/"},
+      {"name":"X-Series","category":"tumble-dryers","kind":"series","title":"Dexter X-Series vended dryer brochure","url":"https://www.dexter.com/upl/downloads/products/documents/6a049a7b2662e41f79cba.pdf#page=1"},
+      {"name":"X-Series","category":"stack-dryers","kind":"series","title":"Dexter X-Series vended dryer brochure","url":"https://www.dexter.com/upl/downloads/products/documents/6a049a7b2662e41f79cba.pdf#page=1"},
+      {"name":"A-Series","category":"washer-extractors","kind":"legacy","title":"Dexter manuals hosted by its authorized distributor","url":"https://www.go.dexter.com/services/manuals/"},
+      {"name":"Historical base models","category":"washer-extractors","kind":"legacy","title":"Dexter model identification guide","url":"https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "Domus",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"DHS","category":"washer-extractors","kind":"series","title":"Domus high-spin washer product guide","url":"https://www.domuslaundry.com/en/maquinaria/industrial-washing-machines-120-60kg/"},
+      {"name":"Heavy Professional washers","category":"commercial-washers","kind":"product_line","title":"Domus Heavy Professional product catalog","url":"https://www.domuslaundry.us/en/products/heavy-professional-laundry-18/index.htm"}
+    ]
+  },
+  {
+    "brand": "Dyna Wash",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"DynaWash three-pocket end loaders","category":"washer-extractors","kind":"product_line","title":"EDRO DynaWash equipment manufacturer guide","url":"https://edrocorp.com/dw.html"}
+    ]
+  },
+  {
+    "brand": "EDRO",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"DynaWash","category":"washer-extractors","kind":"product_line","title":"EDRO commercial washer-extractor manufacturer catalog","url":"https://edrocorp.com/washer-extractors.html"},
+      {"name":"DynaWash PassThru","category":"washer-extractors","kind":"product_line","title":"EDRO PassThru barrier washer specifications","url":"https://www.edrocorp.com/dwpt.html"}
+    ]
+  },
+  {
+    "brand": "Electrolux Professional",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Line 6000","category":"washer-extractors","kind":"series","title":"Electrolux Professional Line 6000 product guide","url":"https://www.electroluxprofessional.com/gb/commercial-laundry-equipment/line-6000-solutions/"},
+      {"name":"Line 6000","category":"tumble-dryers","kind":"series","title":"Electrolux Professional Line 6000 product guide","url":"https://www.electroluxprofessional.com/gb/commercial-laundry-equipment/line-6000-solutions/"},
+      {"name":"Line 6000 lagoon Advanced Care","category":"washer-extractors","kind":"product_line","title":"Electrolux Professional lagoon Advanced Care brochure","url":"https://www.electroluxprofessional.com/us/wp-content/uploads/2025/07/EPR-LAC-brochure-19022025_EN.pdf#page=10"}
+    ]
+  },
+  {
+    "brand": "Fabcare",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Washer-extractors","category":"washer-extractors","kind":"product_line","title":"Fabcare industrial washing product catalog","url":"https://fabcare.com/product-category/industrial-washing/"}
+    ]
+  },
+  {
+    "brand": "Fagor Professional",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"LA","category":"washer-extractors","kind":"series","title":"Fagor industrial washer manufacturer specifications","url":"https://www.fagorprofessional.com/documents/20127/230036/EN_LAVADORAS_FAGOR_2024.pdf/00acd6d8-54da-1ae8-08bd-d2b148208502?t=1764686853744#page=9"},
+      {"name":"LR","category":"washer-extractors","kind":"series","title":"Fagor self-service equipment manufacturer brochure","url":"https://www.fagorprofessional.com/documents/20127/548598/07_SELBSTBEDIENUNG.pdf/5b4365e1-3fd2-a7de-c83e-a9ce2998377d?t=1581603465567#page=17"},
+      {"name":"LN","category":"washer-extractors","kind":"series","title":"Fagor self-service equipment manufacturer brochure","url":"https://www.fagorprofessional.com/documents/20127/548598/07_SELBSTBEDIENUNG.pdf/5b4365e1-3fd2-a7de-c83e-a9ce2998377d?t=1581603465567#page=17"}
+    ]
+  },
+  {
+    "brand": "Fimas",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Garment finishing equipment","category":"garment-presses","kind":"product_line","title":"FIMAS manufacturer finishing equipment catalog","url":"https://www.fimas.it/index.php?lang=en&page=catalogo"}
+    ]
+  },
+  {
+    "brand": "Firbimatic",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"F Series","category":"dry-cleaning-machines","kind":"series","title":"Firbimatic F Series manufacturer guide","url":"https://www.firbimatic.it/en/news/firbimatic-f-series"},
+      {"name":"EcoGreen","category":"dry-cleaning-machines","kind":"product_line","title":"Firbimatic USA EcoGreen equipment catalog","url":"https://firbimaticusa.com/f-series-as/"}
+    ]
+  },
+  {
+    "brand": "Forenta",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Dry-cleaning utility presses","category":"garment-presses","kind":"product_line","title":"Forenta dry-cleaning utility press product guide","url":"https://forentausa.com/dry-cleaning-utility-presses.html"}
+    ]
+  },
+  {
+    "brand": "GE Appliances",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial top-load washers","category":"commercial-washers","kind":"product_line","title":"GE commercial laundry equipment catalog","url":"https://www.geappliances.com/content/pro/downloads/2025-Q4_GE-Appliances-Contract-PRO_Builder-Appliance-Selection-Guide.pdf#page=51"},
+      {"name":"Commercial dryers","category":"tumble-dryers","kind":"product_line","title":"GE commercial laundry equipment catalog","url":"https://www.geappliances.com/content/pro/downloads/2025-Q4_GE-Appliances-Contract-PRO_Builder-Appliance-Selection-Guide.pdf#page=51"}
+    ]
+  },
+  {
+    "brand": "Girbau",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Genius","category":"washer-extractors","kind":"series","title":"Girbau commercial washing machine catalog","url":"https://www.girbau.com/commercial-washers/"},
+      {"name":"HS","category":"washer-extractors","kind":"series","title":"Girbau commercial washing machine catalog","url":"https://www.girbau.com/commercial-washers/"},
+      {"name":"RM","category":"washer-extractors","kind":"series","title":"Girbau commercial washing machine catalog","url":"https://www.girbau.com/commercial-washers/"},
+      {"name":"ED","category":"tumble-dryers","kind":"series","title":"Girbau ED commercial dryer product guide","url":"https://www.girbau.com/en-gb/commercial-dryers/ed-commercial-dryers/"}
+    ]
+  },
+  {
+    "brand": "Girbau Industrial",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"ST","category":"tumble-dryers","kind":"series","title":"Girbau Industrial ST Series dryer brochure","url":"https://www.girbau.com/wp-content/uploads/2025/12/ST-Series_Brochure_EN.pdf#page=1"},
+      {"name":"PC","category":"flatwork-ironers","kind":"series","title":"Girbau Industrial PC ironer product guide","url":"https://www.girbau.com/ironing-lines/ironers-pc/"},
+      {"name":"TBS","category":"tunnel-washers","kind":"product_line","title":"Girbau Industrial TBS tunnel washer product guide","url":"https://www.girbau.com/tunnel-batch-system/tbs-50/"}
+    ]
+  },
+  {
+    "brand": "GMP",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"G Series","category":"flatwork-ironers","kind":"series","title":"GMP G-Series installation manual","url":"https://www.manualslib.com/manual/1798825/Gmp-G-Series.html"}
+    ]
+  },
+  {
+    "brand": "Grandimpianti",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"GWH Wavy","category":"washer-extractors","kind":"series","title":"Grandimpianti GWH Wavy washer product guide","url":"https://www.grandimpianti.com/en/high-spin-washing-machines-gwh-wavy"}
+    ]
+  },
+  {
+    "brand": "Grantham",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Industrial dryers","category":"tumble-dryers","kind":"legacy","title":"CLM manufacturer history of the Grantham Dryer Company","url":"https://clmco.com/history.html"}
+    ]
+  },
+  {
+    "brand": "Hoffman / New Yorker",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Garment presses","category":"garment-presses","kind":"product_line","title":"Hoffman New Yorker manufacturer products","url":"https://www.hoffman-ny.com/category/all-products"}
+    ]
+  },
+  {
+    "brand": "Huebsch",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Galaxy Touch washer-extractors","category":"washer-extractors","kind":"product_line","title":"Huebsch Galaxy Touch equipment brochure","url":"https://huebsch.com/wp-content/uploads/2021/10/DL_AH21-0153_Brochure_GalaxyTouch_en-US.pdf#page=4"},
+      {"name":"Galaxy Touch stacked dryers","category":"stack-dryers","kind":"product_line","title":"Huebsch Galaxy Touch equipment brochure","url":"https://huebsch.com/wp-content/uploads/2021/10/DL_AH21-0153_Brochure_GalaxyTouch_en-US.pdf#page=4"},
+      {"name":"Galaxy Touch stacked washer-extractor/dryers","category":"stack-washer-dryers","kind":"product_line","title":"Huebsch Galaxy Touch equipment brochure","url":"https://huebsch.com/wp-content/uploads/2021/10/DL_AH21-0153_Brochure_GalaxyTouch_en-US.pdf#page=4"},
+      {"name":"Galaxy with eBoost hardmount","category":"washer-extractors","kind":"product_line","title":"Huebsch on-premises hardmount product guide","url":"https://huebsch.com/product/on-premises/opl-hardmount-washer-extractors/"}
+    ]
+  },
+  {
+    "brand": "IFB",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial washer-extractors","category":"washer-extractors","kind":"product_line","title":"IFB commercial washer-extractor manufacturer catalog","url":"https://www.ifbappliances.com/products/industrial/laundry-solution/washers/washer-extractor?category_uid=OTU%3D&dir=asc&order=new_launch&sort_key=position&sort_order=desc"}
+    ]
+  },
+  {
+    "brand": "IMESA",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"LM","category":"washer-extractors","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"ES Premium","category":"tumble-dryers","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"ES Smart","category":"tumble-dryers","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"ES Easy","category":"tumble-dryers","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"FI Easy","category":"flatwork-ironers","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"FI Smart","category":"flatwork-ironers","kind":"series","title":"IMESA commercial equipment manufacturer catalog","url":"https://imesa.it/es/productos/"},
+      {"name":"TDM","category":"stack-washer-dryers","kind":"series","title":"IMESA TDM commercial washer-dryer product guide","url":"https://imesa.it/en/products/tdm-11-18-kg/"}
+    ]
+  },
+  {
+    "brand": "IPSO",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"IY","category":"washer-extractors","kind":"series","title":"IPSO softmount washer-extractors","url":"https://ipso.com/en/washer-extractors/softmount-washer-extractors/"}
+    ]
+  },
+  {
+    "brand": "JENSEN",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"UniQ","category":"tunnel-washers","kind":"series","title":"JENSEN manufacturer product overview","url":"https://www.jensen-group.com/products/"},
+      {"name":"Senking Universal CompactLine","category":"tunnel-washers","kind":"series","title":"JENSEN manufacturer product overview","url":"https://www.jensen-group.com/products/"},
+      {"name":"DT Plus","category":"tumble-dryers","kind":"series","title":"JENSEN manufacturer product overview","url":"https://www.jensen-group.com/products/"}
+    ]
+  },
+  {
+    "brand": "Kannegiesser",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"PowerTrans Vario","category":"tunnel-washers","kind":"series","title":"Kannegiesser manufacturer equipment catalog","url":"https://www.kannegiesser.com/fileadmin/user_upload/20250911_Data_Catalogue_EU_Data_Act_EN.pdf#page=5"},
+      {"name":"PowerDry","category":"tumble-dryers","kind":"series","title":"Kannegiesser manufacturer equipment catalog","url":"https://www.kannegiesser.com/fileadmin/user_upload/20250911_Data_Catalogue_EU_Data_Act_EN.pdf#page=5"}
+    ]
+  },
+  {
+    "brand": "Lavatec",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"LT","category":"tumble-dryers","kind":"series","title":"Lavatec LT industrial dryer specifications","url":"https://www.lavatec.com/en/lt-35-100-kg/"}
+    ]
+  },
+  {
+    "brand": "LG Commercial",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Giant-C","category":"commercial-washers","kind":"series","title":"LG commercial laundry technical catalog","url":"https://www.lg.com/content/dam/channelbtb/lgcom/global/business/download/resources/ct00000293/Commercial-Laundry-Product-Catalogue-20200811-182413.pdf#page=6"},
+      {"name":"Mega Capacity top-load","category":"commercial-washers","kind":"product_line","title":"LG commercial washer directory","url":"https://www.lg.com/us/business/commercial-laundry/washers/view-all"}
+    ]
+  },
+  {
+    "brand": "Maxiwash",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"MWSP","category":"washer-extractors","kind":"series","title":"Maxiwash MWSP commercial washer-extractor specifications","url":"https://maxico.com/sites/default/files/MWSP.pdf#page=1"},
+      {"name":"MWCL","category":"washer-extractors","kind":"product_line","title":"Maxiwash MWCL commercial washer specifications","url":"https://maxico.com/sites/default/files/MWCL25.30.40.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "Maytag Commercial",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"MAT20","category":"commercial-washers","kind":"series","title":"Maytag MAT20 technical literature and spec sheets","url":"https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20"},
+      {"name":"MDE20","category":"tumble-dryers","kind":"series","title":"Maytag MAT20 technical literature and spec sheets","url":"https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20"},
+      {"name":"MDG20","category":"tumble-dryers","kind":"series","title":"Maytag MAT20 technical literature and spec sheets","url":"https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20"}
+    ]
+  },
+  {
+    "brand": "Miele Professional",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Little Giants","category":"commercial-washers","kind":"series","title":"Miele professional laundry products","url":"https://www.mieleusa.com/category/1015700/professional-laundry-technology"},
+      {"name":"Little Giants","category":"tumble-dryers","kind":"series","title":"Miele professional laundry products","url":"https://www.mieleusa.com/category/1015700/professional-laundry-technology"}
+    ]
+  },
+  {
+    "brand": "OPLS by WASH",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"PYN","category":"washer-extractors","kind":"series","title":"WASH PYN softmount washer-extractor specifications","url":"https://www.wash.com/wp-content/uploads/2023/09/OPL_PYN20-Softmount-Washer-Extractor.pdf#page=1"},
+      {"name":"PYT","category":"washer-extractors","kind":"product_line","title":"WASH PYT135 softmount washer-extractor specifications","url":"https://www.wash.com/wp-content/uploads/2023/09/PYT135.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "Passat Laundry Systems",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Ultratandem","category":"tunnel-washers","kind":"legacy","title":"Passat Ultratandem industrial equipment archive listing","url":"https://www.wotol.com/product/passat-ultratandem-tunnel-washer/1871081"}
+    ]
+  },
+  {
+    "brand": "Pellerin Milnor",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"MWT-Series","category":"washer-extractors","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"MWF-Series","category":"washer-extractors","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"MWS-Series","category":"washer-extractors","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"T-Series","category":"washer-extractors","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"M-Series","category":"washer-extractors","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"Premier Series","category":"tumble-dryers","kind":"series","title":"Pellerin Milnor manufacturer brochures","url":"https://www.milnor.com/brochures/"},
+      {"name":"Rigid mount with E-P Plus","category":"washer-extractors","kind":"product_line","title":"Pellerin Milnor 30022VRJ specs and manuals","url":"https://www.milnor.com/products/30022vrj/"}
+    ]
+  },
+  {
+    "brand": "Pony",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Shirt finishers","category":"garment-presses","kind":"product_line","title":"Pony professional shirt-finishing equipment","url":"https://ponyitaly.com/shirt-finishers"}
+    ]
+  },
+  {
+    "brand": "Primer",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"LS","category":"washer-extractors","kind":"series","title":"Primer industrial washers manufacturer product list","url":"https://www.primer.es/en/industrial-washers/"}
+    ]
+  },
+  {
+    "brand": "Primus",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"FX","category":"washer-extractors","kind":"series","title":"Primus FX softmount washer-extractors","url":"https://primuslaundry.com/en/product/washers/softmount/fx-range-midsize/"},
+      {"name":"FX MOP","category":"washer-extractors","kind":"series","title":"Primus softmount washer-extractor products","url":"https://primuslaundry.com/en/product/washers/softmount/"},
+      {"name":"Industrial tumble dryers","category":"tumble-dryers","kind":"product_line","title":"Primus industrial tumble dryer products","url":"https://primuslaundry.com/en/product/tumble-dryers/industrial-tumble-dryer/"},
+      {"name":"Professional dryers","category":"tumble-dryers","kind":"product_line","title":"Primus professional dryer products","url":"https://primuslaundry.com/en/product/tumble-dryers/professional-dryers/"}
+    ]
+  },
+  {
+    "brand": "Renzacci",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Progress","category":"dry-cleaning-machines","kind":"series","title":"Renzacci Progress Series manufacturer product page","url":"https://www.renzacci.it/en/prodotti/c21-progress-series/"}
+    ]
+  },
+  {
+    "brand": "Sailstar",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"SGS green laundry system","category":"tunnel-washers","kind":"product_line","title":"Sailstar commercial equipment manufacturer catalog","url":"https://www.sailstar.com.cn/en/"}
+    ]
+  },
+  {
+    "brand": "Sankosha",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"LP shirt presses","category":"garment-presses","kind":"product_line","title":"Sankosha LP product manufacturer brochure","url":"https://www.sankosha-inc.com/brochure-2025/Sankosha-Brochure-July-25-Spreads-Final.pdf#page=4"}
+    ]
+  },
+  {
+    "brand": "Schulthess",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"proLine","category":"washer-extractors","kind":"series","title":"Schulthess proLine W220 and W300 specification","url":"https://www.schulthess.ch/wp-content/uploads/2024/10/Produkteblatt_WA_Professional_proLine_W220_W300_EN.pdf#page=2"},
+      {"name":"topLine","category":"commercial-washers","kind":"series","title":"Schulthess professional washer product information","url":"https://www.schulthess.ch/en/professional/laundry-technology/washing-machines/topline/topline"},
+      {"name":"proLite starLine","category":"commercial-washers","kind":"series","title":"Schulthess proLite starLine washer specification","url":"https://www.schulthess.ch/wp-content/uploads/2025/04/Produkteblatt_WA_Professional_proLite_starLine-EN.pdf#page=1"},
+      {"name":"proLite topLine prime","category":"tumble-dryers","kind":"series","title":"Schulthess proLite topLine prime dryer specification","url":"https://www.schulthess.ch/wp-content/uploads/2024/09/Produkteblatt_WT_Professional_proLite_topLine_prime-EN.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "Sea-Lion",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"XGQ washer-extractors","category":"washer-extractors","kind":"product_line","title":"Sea-Lion manufacturer product history","url":"https://www.chinasealion.com/en/aboutus/"},
+      {"name":"Y3300 chest ironers","category":"flatwork-ironers","kind":"product_line","title":"Sea-Lion manufacturer product history","url":"https://www.chinasealion.com/en/aboutus/"}
+    ]
+  },
+  {
+    "brand": "Speed Queen",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Quantum Gold washer-extractors","category":"washer-extractors","kind":"product_line","title":"Speed Queen commercial Quantum Gold washer-extractor brochure","url":"https://speedqueencommercial.com/wp-content/uploads/2019/10/DL_AC19-0131_Brochure_WasherExtractorQuantumGold_en-US.pdf#page=3"},
+      {"name":"SST stack washer-extractor/dryers","category":"stack-washer-dryers","kind":"product_line","title":"Speed Queen commercial Quantum stack equipment brochure","url":"https://speedqueencommercial.com/SpeedQueenCommercial/media/SpeedQueen/Product20Brochures/DL_AM19-0066_SellSheet_QT-StackWXTD_en-US.pdf#page=2"},
+      {"name":"SFN front-load","category":"commercial-washers","kind":"legacy","title":"Alliance commercial washer certification","url":"https://downloads.regulations.gov/EERE-2006-STD-0127-0059/attachment_1.pdf#page=3"}
+    ]
+  },
+  {
+    "brand": "Stefab",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Washer-extractors","category":"washer-extractors","kind":"product_line","title":"Stefab manufacturer commercial laundry brochure","url":"https://www.stefab.com/pdf/Corporate-Brochure-Stefab.pdf#page=16"}
+    ]
+  },
+  {
+    "brand": "TOLON",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"TWE","category":"washer-extractors","kind":"series","title":"TOLON industrial washer manufacturer product list","url":"https://tolon.com/en/products/washers/"},
+      {"name":"TWS","category":"washer-extractors","kind":"series","title":"TOLON TWS manufacturer series announcement","url":"https://tolon.com/en/tolon-expodetergo-2026-next-generation-tws-series/"},
+      {"name":"TTD","category":"tumble-dryers","kind":"series","title":"TOLON TTD dryer manufacturer specifications","url":"https://tolon.com/wp-content/uploads/2026/02/TTD_28_40_60_110_TR.pdf#page=1"}
+    ]
+  },
+  {
+    "brand": "TOSEI",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"SF","category":"stack-washer-dryers","kind":"series","title":"TOSEI commercial coin-operated manufacturer catalog","url":"https://www.tosei-corporation.co.jp/english/product-coin/"},
+      {"name":"CT","category":"tumble-dryers","kind":"series","title":"TOSEI commercial coin-operated manufacturer catalog","url":"https://www.tosei-corporation.co.jp/english/product-coin/"},
+      {"name":"CT","category":"stack-dryers","kind":"series","title":"TOSEI commercial coin-operated manufacturer catalog","url":"https://www.tosei-corporation.co.jp/english/product-coin/"}
+    ]
+  },
+  {
+    "brand": "UniMac",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"UW","category":"washer-extractors","kind":"series","title":"UniMac UW hardmount washer-extractors","url":"https://unimac.com/international/products/washer-extractors/high-performance-industrial-washer-extractors/high-performance-industrial-washer-extractor-100-to-400g-force/"},
+      {"name":"Softmount washer-extractors","category":"washer-extractors","kind":"product_line","title":"UniMac on-premises product catalog","url":"https://unimac.com/products/"},
+      {"name":"Tumble dryers","category":"tumble-dryers","kind":"product_line","title":"UniMac on-premises product catalog","url":"https://unimac.com/products/"},
+      {"name":"Stack washer-extractor/dryers","category":"stack-washer-dryers","kind":"product_line","title":"UniMac on-premises product catalog","url":"https://unimac.com/products/"}
+    ]
+  },
+  {
+    "brand": "Union",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"HP & HL 800 Series","category":"dry-cleaning-machines","kind":"series","title":"Union dry-cleaning manufacturer equipment catalog","url":"https://www.uniondc.com/machines/"},
+      {"name":"HXP-8000 Series","category":"dry-cleaning-machines","kind":"series","title":"Union dry-cleaning manufacturer equipment catalog","url":"https://www.uniondc.com/machines/"},
+      {"name":"HLM Series","category":"dry-cleaning-machines","kind":"series","title":"Union dry-cleaning manufacturer equipment catalog","url":"https://www.uniondc.com/machines/"},
+      {"name":"L&P 800 Series","category":"dry-cleaning-machines","kind":"series","title":"Union dry-cleaning manufacturer equipment catalog","url":"https://www.uniondc.com/machines/"},
+      {"name":"HXL8000 Tandem","category":"dry-cleaning-machines","kind":"series","title":"Union dry-cleaning manufacturer equipment catalog","url":"https://www.uniondc.com/machines/"}
+    ]
+  },
+  {
+    "brand": "Unipress",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Cyclone","category":"garment-presses","kind":"series","title":"Unipress Cyclone Series manufacturer product guide","url":"https://unipresscorp.com/c2.html"},
+      {"name":"Thunder","category":"garment-presses","kind":"series","title":"Unipress Thunder Series manufacturer product guide","url":"https://www.unipresscorp.com/thunder.html"}
+    ]
+  },
+  {
+    "brand": "UNISEC",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Alternative Solvents","category":"dry-cleaning-machines","kind":"series","title":"UNISEC alternative solvent manufacturer catalog","url":"https://www.unisecdc.com/_files/ugd/883eff_76f29f56d9474e73b2e9f166f254891e.pdf#page=8"}
+    ]
+  },
+  {
+    "brand": "UniWash",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"WE4 / WE5","category":"washer-extractors","kind":"legacy","title":"Alliance UniWash WE4 and WE5 programming manual","url":"https://parts.alliancelaundry.com/i-13099355-alliance-f230437-manual-prog-uniwash-we45.html"}
+    ]
+  },
+  {
+    "brand": "Wascator",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"FOM71","category":"washer-extractors","kind":"legacy","title":"Electrolux Wascator FOM71 CLS operator manual","url":"https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_FOM71CLS_438909401_FR.pdf?version=1734583919"}
+    ]
+  },
+  {
+    "brand": "Wascomat",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"WLD-Series","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WQD-Series","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WED-Series","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WSD-Series","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WUD-Series","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WED Touchscreen","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"WUD Touchscreen","category":"washer-extractors","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"D-Series","category":"tumble-dryers","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"D-Series","category":"stack-dryers","kind":"series","title":"Laundrylux Wascomat manufacturer spec sheets","url":"https://laundrylux.com/brochures-spec-sheets/"},
+      {"name":"W-Series 100G","category":"washer-extractors","kind":"legacy","title":"Wascomat W-Series 100G manufacturer specification","url":"https://www.tristatelaundryequipment.com/images/2014pdfs/wasco2014_100G-washer_COIN-lr.pdf#page=2"},
+      {"name":"Gen 6 W-Series","category":"washer-extractors","kind":"legacy","title":"Wascomat Gen 6 spec sheet archive","url":"https://sanperimag.com/downloads.html"}
+    ]
+  },
+  {
+    "brand": "Washex",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"Commercial washer-extractors","category":"washer-extractors","kind":"legacy","title":"Washex industrial equipment archive","url":"https://americanplantandequipment.com/inventory?brand=Washex&page=1"}
+    ]
+  },
+  {
+    "brand": "Whirlpool Commercial",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"CAE commercial top-load","category":"commercial-washers","kind":"product_line","title":"Whirlpool commercial top-load washers","url":"https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html"},
+      {"name":"Commercial top-load dryers","category":"tumble-dryers","kind":"product_line","title":"Whirlpool commercial top-load dryers","url":"https://www.whirlpool.com/laundry/commercial-laundry/dryers/top-load.html"}
+    ]
+  },
+  {
+    "brand": "White Conveyors",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"U-Pick-It","category":"garment-conveyors","kind":"product_line","title":"White Conveyors U-Pick-It installation and parts manual","url":"https://www.white-conveyors.com/literature/UPIv3-5MANUAL.pdf#page=18"}
+    ]
+  },
+  {
+    "brand": "Yamamoto",
+    "checked": "2026-12-06",
+    "entries": [
+      {"name":"WUN","category":"washer-extractors","kind":"series","title":"Yamamoto commercial and industrial laundry product catalog","url":"https://yamamoto-na.com/products/"},
+      {"name":"WUD","category":"washer-extractors","kind":"series","title":"Yamamoto commercial and industrial laundry product catalog","url":"https://yamamoto-na.com/products/"}
+    ]
+  }
+]

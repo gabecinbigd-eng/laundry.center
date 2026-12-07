@@ -86,6 +86,7 @@ export function catalog(groups, results, term, category, lookup) {
 
 function equipmentLookup({ directory, series, choices, brandId, seriesId, user }) {
   const brand = directory.find(row => row.id === brandId);
+  const selectedSeries = series.find(row => row.id === seriesId);
   return `<section class="panel equipment-lookup" id="equipment-lookup">
   <form class="lookup-fields" action="/catalog">
     <label for="lookup-brand">Brand</label>
@@ -93,20 +94,23 @@ function equipmentLookup({ directory, series, choices, brandId, seriesId, user }
     ${directory.map(row => `<option value="${row.id}" ${row.id === brandId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select>
     <label for="lookup-series">Series</label>
     <select id="lookup-series" name="series" ${series.length ? '' : 'disabled'}><option value="">Choose a series</option>
-    ${series.map(row => `<option value="${row.id}" ${row.id === seriesId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select>
+    ${series.map(row => `<option value="${row.id}" data-source="${escape(row.source_url)}" ${row.id === seriesId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select>
     <label for="lookup-model">Model number</label>
     <select id="lookup-model" name="model" ${choices.length ? '' : 'disabled'}><option value="">Choose a model</option>
     ${choices.map(row => `<option value="${escape(row.slug)}">${escape(row.model_number)}</option>`).join('')}</select>
     <button type="submit" id="lookup-submit">Browse models</button>
   </form>
-  <p id="lookup-status" role="status">${brand && !series.length ? 'No models indexed for this brand yet.' : ''}</p>
+  <p id="lookup-status" role="status">${selectedSeries && !choices.length ? 'Series documented. Individual models are pending.' :
+    brand && !series.length ? 'No series documented for this brand yet.' : ''}</p>
+  <p id="lookup-series-reference"${selectedSeries?.source_url ? '' : ' hidden'}>${selectedSeries?.source_url
+    ? source({ url: selectedSeries.source_url }, 'Series reference') : ''}</p>
   ${brand?.url ? `<p class="brand-reference">Brand reference · ${source(brand)}</p>` : ''}
   <div class="serial-lookup">
     <label for="lookup-serial">Serial number <span class="muted">(optional)</span></label>
     <input id="lookup-serial" type="search" autocomplete="off" maxlength="64" placeholder="Enter at least 5 digits" aria-describedby="serial-status">
     <p id="serial-status" role="status"></p><ul id="serial-matches" class="serial-matches"></ul>
   </div>
-  ${user ? link('/workspace/assets/new' + (brandId ? '?brand=' + brandId : ''),'Add equipment from its nameplate →','manual-equipment-link') :
+  ${user ? link('/workspace/assets/new' + (brandId ? '?brand=' + brandId + (selectedSeries ? '&series=' + selectedSeries.id : '') : ''),'Add equipment from its nameplate →','manual-equipment-link') :
     link('/login','Sign in to register equipment →')}</section>`;
 }
 
@@ -157,7 +161,7 @@ function locationSelect(locations) {
     </select></label>`;
 }
 
-export function manualEquipment(user, locations, directory, brandId) {
+export function manualEquipment(user, locations, directory, brandId, series = '') {
   if (!locations.length) return `<section class="section"><h1>Add unlisted equipment</h1><p>Save a location first.</p>
     ${link('/workspace#locations','Go to workspace locations','button')}</section>`;
   return `<section class="section narrow"><p class="crumb">${link('/catalog','Equipment catalog')}</p><h1>Add unlisted equipment</h1>
@@ -166,7 +170,7 @@ export function manualEquipment(user, locations, directory, brandId) {
   <label>Asset name<input name="name" maxlength="150" required></label>
   <label>Brand<select name="brand" required><option value="">Choose a brand</option>
   ${directory.map(row => `<option value="${row.id}" ${row.id === brandId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select></label>
-  <label>Series (optional)<input name="series" maxlength="120"></label>
+  <label>Series (optional)<input name="series" maxlength="120" value="${escape(series)}"></label>
   <label>Model number<input name="model_number" maxlength="120" required></label>
   ${equipmentIdentifier()}${locationSelect(locations)}
   <label>Equipment notes (optional)<textarea name="notes" maxlength="1000"></textarea></label>

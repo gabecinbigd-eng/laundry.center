@@ -16,6 +16,7 @@ LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.
    npm run import:catalog -- data/starter-catalog.json
    npm run import:catalog -- data/additional-models.json
    npm run import:directory
+   npm run import:series
    npm start
    ```
 
@@ -32,6 +33,12 @@ An organization owner adds and edits locations in the workspace. A location stor
 Select a brand, series, and model. Serial suggestions start after five digits and use documented ranges when available. The three starter models also carry the explicitly labeled demo range SNR123000000–SNR123700000. A demo match does not establish the equipment's identity or parts compatibility. A typed identifier stays in the current browser tab while navigating to the selected model.
 
 The brand directory includes current equipment, aftermarket service references, and historical equipment names. Sources show the evidence available for each entry. The directory is expandable and its brand coverage is broader than its verified series and model coverage. Register unlisted models privately from the nameplate, using a saved location and a serial number or other unique equipment identifier.
+
+### Series references
+
+The series import records the source for each named series, manufacturer product line, or legacy equipment group. The catalog can display a sourced series before individual model numbers have been reviewed. Use the series reference or register the machine privately from the equipment nameplate.
+
+The first series collection covers 69 of the 71 directory brands. Maidaid Halcyon and Stanbridge remain in the directory for reference. Their available [Maidaid product manuals](https://www.maidaid.co.uk/support/user-manuals/) and [Stanbridge manufacturer's catalog](https://www.stanbridge.co.uk/wp-content/uploads/2025/05/STANBRIDGE-BROCHURE-May-25.pdf#page=3) document warewashing and medical utensil washer-disinfectors, respectively.
 
 ## Catalog operations
 

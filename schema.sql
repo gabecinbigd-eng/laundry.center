@@ -144,3 +144,18 @@ ALTER TABLE assets MODIFY COLUMN model_id INT NULL,
  ADD COLUMN IF NOT EXISTS nameplate_series VARCHAR(120) NULL,
  ADD COLUMN IF NOT EXISTS nameplate_model VARCHAR(120) NULL,
  ADD COLUMN IF NOT EXISTS equipment_notes VARCHAR(1000) NULL;
+
+CREATE TABLE IF NOT EXISTS series_sources (
+ series_id INT PRIMARY KEY REFERENCES series(id),
+ source_id INT NOT NULL REFERENCES sources(id),
+ kind ENUM('series','product_line','legacy') NOT NULL
+);
+
+INSERT IGNORE INTO categories(industry_id,slug,name)
+ SELECT id,'garment-presses','Commercial garment presses and finishers' FROM industries WHERE slug='commercial-laundry';
+INSERT IGNORE INTO categories(industry_id,slug,name)
+ SELECT id,'dry-cleaning-machines','Commercial dry-cleaning machines' FROM industries WHERE slug='commercial-laundry';
+INSERT IGNORE INTO categories(industry_id,slug,name)
+ SELECT id,'garment-conveyors','Laundry and garment conveyors' FROM industries WHERE slug='commercial-laundry';
+INSERT IGNORE INTO categories(industry_id,slug,name)
+ SELECT id,'flatwork-feeders','Commercial flatwork feeders' FROM industries WHERE slug='commercial-laundry';
