@@ -128,15 +128,16 @@ export function equipment(record, user, locations = []) {
     <dl>${Object.entries(attributes).map(([key,value]) => `<dt>${escape(key)}</dt><dd>${escape(value)}</dd>`).join('')}</dl>
     <p>${source(record)} <small>Checked ${escape(record.verified_on)}</small></p></article>
     <article class="panel"><h2>Documentation</h2>
-    ${record.documents.length ? '<ul>' + record.documents.map(doc => `<li>${source(doc)} <small>${escape(doc.kind)}</small></li>`).join('') + '</ul>' : '<p>No linked documents yet.</p>'}</article></div>
+    ${record.documents.length ? '<ul>' + record.documents.map(doc => `<li>${source(doc)} <small>${escape(doc.kind)}</small></li>`).join('') + '</ul>' : '<p>No linked documents yet.</p>'}
+    ${record.maintenance?.length ? `<details class="maintenance-summary">
+      <summary><strong>Maintenance intervals</strong> <span class="muted">(${record.maintenance.length})</span></summary>
+      <ul>${record.maintenance.map(item => `<li><strong>${escape(item.cadence)}</strong> · ${escape(item.task)}
+        <small>${escape(item.guidance)} ${source(item,'Source')}</small></li>`).join('')}</ul>
+    </details>` : ''}</article></div>
   ${record.serialRanges?.length ? `<article class="panel model-ranges"><h2>Serial ranges</h2><ul>
     ${record.serialRanges.map(range => `<li>${escape(range.serial_from)} – ${escape(range.serial_to)}
     <small>${range.is_demo ? 'Demo range for testing lookup' : source(range)}</small></li>`).join('')}
   </ul></article>` : ''}
-  ${record.maintenance?.length ? `<section class="panel section"><h2>Maintenance intervals</h2>
-    <ul>${record.maintenance.map(item => `<li><strong>${escape(item.cadence)} · ${escape(item.task)}</strong>
-    <p>${escape(item.guidance)} ${source(item,'Maintenance source')}</p></li>`).join('')}</ul>
-  </section>` : ''}
   <article class="panel"><h2>Verified parts & rebuild kits</h2>
   ${record.parts.length ? partsForm(record, user) : '<p>No model-specific parts fitment has been published for this equipment yet.</p>'}</article>
   ${user ? registration(record, user, locations) : ''}</section>`;
