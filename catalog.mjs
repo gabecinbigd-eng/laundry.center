@@ -1,4 +1,5 @@
 import { query, transaction } from './db.mjs';
+import { canSuggestSerial, serialRangeMatch } from './serial-lookup.mjs';
 
 const models = `FROM models m JOIN series se ON se.id=m.series_id
  JOIN brands b ON b.id=se.brand_id JOIN categories c ON c.id=se.category_id
@@ -8,31 +9,33 @@ const modelFields = `m.id,m.slug,m.name,m.model_number,m.summary,m.attributes,
 
 export const categories = () => query('SELECT slug,name FROM categories ORDER BY name');
 
-export function search(term = '', category = '') {
+export function search(term = '', category = '', brandId = null, seriesId = null) {
   const pattern = '%' + term.trim().replace(/[!%_]/g, '!$&') + '%';
   return query(`SELECT ${modelFields} ${models} WHERE m.published=1
-    AND (?='' OR c.slug=?) AND (
+    AND (?='' OR c.slug=?) AND (? IS NULL OR b.id=?) AND (? IS NULL OR se.name=(SELECT selected.name FROM series selected WHERE selected.id=? AND selected.brand_id=se.brand_id)) AND (
     CONCAT_WS(' ',m.model_number,m.name,b.name,se.name,c.name,m.summary) LIKE ? ESCAPE '!'
     OR EXISTS (SELECT 1 FROM fitments f JOIN parts p ON p.id=f.part_id
       WHERE f.model_id=m.id AND f.verified=1 AND p.published=1
       AND CONCAT_WS(' ',p.part_number,p.name) LIKE ? ESCAPE '!'))
     ORDER BY (m.model_number=?) DESC, b.name,m.model_number LIMIT 40`,
-  [category, category, pattern, pattern, term.trim()]);
+  [category, category, brandId, brandId, seriesId, seriesId, pattern, pattern, term.trim()]);
 }
 
 export async function model(slug) {
   const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
     WHERE m.slug=? AND m.published=1`, [slug]);
   if (!record) return null;
-  const [parts, documents] = await Promise.all([
+  const [parts, documents, serialRanges] = await Promise.all([
     fitments(record.id),
     query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
       JOIN sources s ON s.id=d.source_id
       WHERE EXISTS (SELECT 1 FROM model_documents x WHERE x.document_id=d.id AND x.model_id=?)
       OR EXISTS (SELECT 1 FROM series_documents x WHERE x.document_id=d.id AND x.series_id=?)
       ORDER BY d.kind,s.title`, [record.id, record.series_id]),
+    query(`SELECT r.serial_from,r.serial_to,r.is_demo,s.title,s.url FROM model_serial_ranges r
+      LEFT JOIN sources s ON s.id=r.source_id WHERE r.model_id=? ORDER BY r.is_demo,r.serial_from`, [record.id]),
   ]);
-  return { ...record, parts, documents };
+  return { ...record, parts, documents, serialRanges };
 }
 
 function fitments(modelId, db) {
@@ -83,4 +86,39 @@ export async function modelsInQuestion(question) {
   const placeholders = identifiers.map(() => '?').join(',');
   return query(`SELECT slug FROM models WHERE published=1 AND model_number IN (${placeholders})
     ORDER BY slug LIMIT 4`, identifiers);
+}
+
+export function brands() {
+  return query(`SELECT b.id,b.name,p.coverage,s.url,s.title FROM brands b
+    LEFT JOIN brand_profiles p ON p.brand_id=b.id LEFT JOIN sources s ON s.id=p.source_id
+    ORDER BY b.name`);
+}
+
+export function seriesForBrand(brandId) {
+  return query(`SELECT MIN(se.id) AS id,se.name FROM series se
+    WHERE se.brand_id=? AND EXISTS (SELECT 1 FROM models m WHERE m.series_id=se.id AND m.published=1)
+    GROUP BY se.name ORDER BY se.name`, [brandId]);
+}
+
+export function modelChoices(brandId, seriesId) {
+  return query(`SELECT m.slug,m.model_number FROM models m JOIN series se ON se.id=m.series_id
+    WHERE se.brand_id=? AND se.name=(SELECT selected.name FROM series selected WHERE selected.id=? AND selected.brand_id=se.brand_id) AND m.published=1 ORDER BY m.model_number,m.slug`, [brandId,seriesId]);
+}
+
+export async function serialSuggestions(value, { brandId = null, seriesId = null } = {}) {
+  if (!canSuggestSerial(value)) return [];
+  const rows = await query(`SELECT m.slug,m.model_number,b.name AS brand,se.name AS series,
+    r.serial_from,r.serial_to,r.is_demo FROM model_serial_ranges r
+    JOIN models m ON m.id=r.model_id JOIN series se ON se.id=m.series_id JOIN brands b ON b.id=se.brand_id
+    WHERE m.published=1 AND (? IS NULL OR b.id=?) AND (? IS NULL OR se.name=(SELECT selected.name FROM series selected WHERE selected.id=? AND selected.brand_id=se.brand_id))
+    ORDER BY r.is_demo,b.name,se.name,m.model_number`, [brandId,brandId,seriesId,seriesId]);
+  const matches = new Map();
+  for (const row of rows) {
+    const match = serialRangeMatch(value, row.serial_from, row.serial_to);
+    if (!match.hit) continue;
+    const key = row.slug + ':' + match.serial;
+    if (!matches.has(key)) matches.set(key, { ...row, serial: match.serial, complete: match.complete });
+    if (matches.size === 12) break;
+  }
+  return [...matches.values()];
 }

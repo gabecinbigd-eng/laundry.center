@@ -22,7 +22,7 @@ export function layout({ title, body, brand, user, canonical }) {
   <title>${escape(title ? title + ' | ' + brand : brand + ' — Commercial laundry equipment intelligence')}</title>
   <meta name="description" content="Search commercial laundry equipment, check verified parts fitment, build rebuild kits and ask the catalog with manufacturer sources.">
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
-  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head><body>
+  <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script><script src="/equipment.js" defer></script></head><body>
   <a class="skip" href="#content">Skip to content</a>
   <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
   <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/#request-access','Request access')}</nav>
@@ -40,12 +40,17 @@ const searchBox = (term = '', groups = [], active = '') => `<form class="search"
   `<option value="${escape(group.slug)}" ${active === group.slug ? 'selected' : ''}>${escape(group.name)}</option>`).join('')}</select>` : ''}
   <button type="submit">Search <span aria-hidden="true">↗</span></button></form>`;
 
-export function home(groups) {
+export function home(groups, directory = []) {
   const featured = ['commercial-washers', 'washer-extractors', 'tumble-dryers', 'stack-dryers'];
   return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> Commercial laundry equipment</p>
   <h1>Know the machine.<br><em>Find the right part.</em></h1>
   <p class="intro">Look up equipment, find manufacturer documentation and build rebuild kits around verified parts fitment.</p>
-  ${searchBox()}<div class="hero-links">${link('/catalog','Browse the catalog →')}${link('/ask','✦ Ask the catalog')}</div></div>
+  <form action="/catalog" class="search hero-search">
+    <label for="hero-brand" class="sr-only">Equipment brand</label>
+    <select name="brand" id="hero-brand"><option value="">Choose equipment brand</option>
+    ${directory.map(row => `<option value="${row.id}">${escape(row.name)}</option>`).join('')}</select>
+    <button type="submit">Find equipment ↗</button>
+  </form><div class="hero-links">${link('/catalog','Browse the catalog →')}${link('/ask','✦ Ask the catalog')}</div></div>
   <div class="hero-image" aria-hidden="true"></div></section>
   <section class="section panel access-panel" id="request-access" aria-labelledby="access-heading">
     <div class="access-heading">
@@ -67,14 +72,42 @@ export function home(groups) {
   ].map(([title, description, href, label]) => `<article class="panel"><h3>${title}</h3><p>${description}</p>${link(href,label + ' →')}</article>`).join('')}</div></section>`;
 }
 
-export function catalog(groups, results, term, category) {
+export function catalog(groups, results, term, category, lookup) {
   return `<section class="section"><p class="eyebrow">Equipment reference</p><h1>Equipment catalog</h1>
-  ${searchBox(term, groups, category)}<div class="section-title results-heading"><h2>${term ? 'Results for “' + escape(term) + '”' : 'Published models'}</h2>
+  ${equipmentLookup(lookup)}
+  <details class="catalog-text-search"${term || category ? ' open' : ''}><summary>Search by keyword, part number or equipment type</summary>
+  ${searchBox(term, groups, category)}</details><div class="section-title results-heading"><h2>${term ? 'Results for “' + escape(term) + '”' : 'Published models'}</h2>
   <span>${results.length}${results.length === 40 ? '+' : ''} models</span></div>
   <div class="grid three">${results.map(record => `<article class="panel"><p class="eyebrow">${escape(record.brand)}</p>
   <h3>${link(modelPath(record.slug), record.model_number + ' · ' + record.name)}</h3>
-  <p>${escape(record.summary)}</p><span class="muted">${escape(record.category)}</span></article>`).join('')}</div>
-  ${results.length ? '' : '<p class="panel">No published models match this search. Try the exact number on the equipment plate or choose another category.</p>'}</section>`;
+  <span class="muted">${escape(record.series)} · ${escape(record.category)}</span></article>`).join('')}</div>
+  ${results.length ? '' : '<p class="panel">No published models match this selection. Try another filter or enter the equipment nameplate details in your workspace.</p>'}</section>`;
+}
+
+function equipmentLookup({ directory, series, choices, brandId, seriesId, user }) {
+  const brand = directory.find(row => row.id === brandId);
+  return `<section class="panel equipment-lookup" id="equipment-lookup">
+  <form class="lookup-fields" action="/catalog">
+    <label for="lookup-brand">Brand</label>
+    <select id="lookup-brand" name="brand"><option value="">Choose a brand</option>
+    ${directory.map(row => `<option value="${row.id}" ${row.id === brandId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select>
+    <label for="lookup-series">Series</label>
+    <select id="lookup-series" name="series" ${series.length ? '' : 'disabled'}><option value="">Choose a series</option>
+    ${series.map(row => `<option value="${row.id}" ${row.id === seriesId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select>
+    <label for="lookup-model">Model number</label>
+    <select id="lookup-model" name="model" ${choices.length ? '' : 'disabled'}><option value="">Choose a model</option>
+    ${choices.map(row => `<option value="${escape(row.slug)}">${escape(row.model_number)}</option>`).join('')}</select>
+    <button type="submit" id="lookup-submit">Browse models</button>
+  </form>
+  <p id="lookup-status" role="status">${brand && !series.length ? 'No models indexed for this brand yet.' : ''}</p>
+  ${brand?.url ? `<p class="brand-reference">Brand reference · ${source(brand)}</p>` : ''}
+  <div class="serial-lookup">
+    <label for="lookup-serial">Serial number <span class="muted">(optional)</span></label>
+    <input id="lookup-serial" type="search" autocomplete="off" maxlength="64" placeholder="Enter at least 5 digits" aria-describedby="serial-status">
+    <p id="serial-status" role="status"></p><ul id="serial-matches" class="serial-matches"></ul>
+  </div>
+  ${user ? link('/workspace/assets/new' + (brandId ? '?brand=' + brandId : ''),'Add equipment from its nameplate →','manual-equipment-link') :
+    link('/login','Sign in to register equipment →')}</section>`;
 }
 
 export function equipment(record, user, locations = []) {
@@ -89,6 +122,10 @@ export function equipment(record, user, locations = []) {
     <p>${source(record)} <small>Checked ${escape(record.verified_on)}</small></p></article>
     <article class="panel"><h2>Documentation</h2>
     ${record.documents.length ? '<ul>' + record.documents.map(doc => `<li>${source(doc)} <small>${escape(doc.kind)}</small></li>`).join('') + '</ul>' : '<p>No linked documents yet.</p>'}</article></div>
+  ${record.serialRanges?.length ? `<article class="panel model-ranges"><h2>Serial ranges</h2><ul>
+    ${record.serialRanges.map(range => `<li>${escape(range.serial_from)} – ${escape(range.serial_to)}
+    <small>${range.is_demo ? 'Demo range for testing lookup' : source(range)}</small></li>`).join('')}
+  </ul></article>` : ''}
   <article class="panel"><h2>Verified parts & rebuild kits</h2>
   ${record.parts.length ? partsForm(record, user) : '<p>No model-specific parts fitment has been published for this equipment yet.</p>'}</article>
   ${user ? registration(record, user, locations) : ''}</section>`;
@@ -99,18 +136,41 @@ function registration(record, user, locations) {
     ? `<form class="stack" method="post" action="/workspace/assets">
       ${formModel(record, user)}<label>Asset name<input name="name" maxlength="150" required></label>
       ${locationSelect(locations)}
-      <label>Serial number<input name="serial" maxlength="64" required></label><button>Add to fleet</button></form>`
+      ${equipmentIdentifier()}
+      <label>Equipment notes (optional)<textarea name="notes" maxlength="1000"></textarea></label>
+      <button>Add to fleet</button></form>`
     : `<p>Set up a location before adding equipment.</p>${user.role === 'owner'
       ? link('/workspace/locations/new','Set up a location','button')
       : '<p>Ask your workspace owner to add a location.</p>'}`;
-  return `<article class="panel section"><h2>Register this machine</h2>${content}</article>`;
+  return `<article class="panel section" id="register-equipment" data-model="${escape(record.slug)}"><h2>Register this machine</h2>${content}</article>`;
+}
+
+function equipmentIdentifier() {
+  return `<label>Serial number or unique equipment ID<input name="serial" maxlength="64" required></label>`;
 }
 
 function locationSelect(locations) {
   return `<label>Location<select name="location" required>
     <option value="">Choose a location</option>
-    ${locations.map(location => `<option value="${location.id}">${escape(location.name)} · ${escape(location.city)}</option>`).join('')}
+    ${locations.map(location => `<option value="${location.id}">${escape(
+      [location.name,location.address_line_1,location.city,location.region].filter(Boolean).join(' · '))}</option>`).join('')}
     </select></label>`;
+}
+
+export function manualEquipment(user, locations, directory, brandId) {
+  if (!locations.length) return `<section class="section"><h1>Add unlisted equipment</h1><p>Save a location first.</p>
+    ${link('/workspace#locations','Go to workspace locations','button')}</section>`;
+  return `<section class="section narrow"><p class="crumb">${link('/catalog','Equipment catalog')}</p><h1>Add unlisted equipment</h1>
+  <p>Enter the brand and model printed on the machine. These details are saved to your fleet.</p>
+  <form class="panel stack" method="post" action="/workspace/assets">${csrf(user)}
+  <label>Asset name<input name="name" maxlength="150" required></label>
+  <label>Brand<select name="brand" required><option value="">Choose a brand</option>
+  ${directory.map(row => `<option value="${row.id}" ${row.id === brandId ? 'selected' : ''}>${escape(row.name)}</option>`).join('')}</select></label>
+  <label>Series (optional)<input name="series" maxlength="120"></label>
+  <label>Model number<input name="model_number" maxlength="120" required></label>
+  ${equipmentIdentifier()}${locationSelect(locations)}
+  <label>Equipment notes (optional)<textarea name="notes" maxlength="1000"></textarea></label>
+  <button>Add to fleet</button></form></section>`;
 }
 
 function partsForm(record, user) {
@@ -137,7 +197,10 @@ export function workspace(user, assets, kits, history, locations) {
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
   ${workspaceLocations(user, locations)}
   <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
-  ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${escape(asset.model_number)} · ${escape(asset.serial_number)}</small>${legacyLocationForm(user, asset, locations)}${user.role !== 'catalog_manager' ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
+  ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>
+  ${asset.address_line_1 ? `<small>${escape([asset.address_line_1,asset.city,asset.region,asset.postal_code].filter(Boolean).join(', '))}</small>` : ''}
+  ${asset.slug ? link(modelPath(asset.slug),'Model details') : ''}
+  ${asset.equipment_notes ? `<small class="equipment-notes">${escape(asset.equipment_notes)}</small>` : ''}${legacyLocationForm(user, asset, locations)}${user.role !== 'catalog_manager' ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
   ${locations.length ? link('/catalog','Find a model to register →') : '<p>Equipment can be added after a location is saved.</p>'}</article>
   <article class="panel"><h2>Saved rebuild kits</h2>
   ${[...grouped.values()].map(rows => `<section><h3>${escape(rows[0].name)}</h3><p>${escape(rows[0].model_number)} · ${escape(rows[0].serial_number || 'No serial required')}</p>

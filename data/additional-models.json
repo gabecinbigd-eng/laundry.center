@@ -1,0 +1,362 @@
+[
+  {
+    "slug": "speed-queen-sfnccfsp111tw01",
+    "brand": "Speed Queen",
+    "series": "SFN front-load",
+    "category": "commercial-washers",
+    "number": "SFNCCFSP111TW01",
+    "name": "Legacy commercial front-load washer",
+    "summary": "This model appears on Alliance Laundry Systems’ commercial washer certification submitted to the U.S. Department of Energy.",
+    "attributes": {
+      "Reported tested capacity": "2.84 cu ft"
+    },
+    "source": {
+      "title": "Alliance 2008 commercial washer certification",
+      "url": "https://downloads.regulations.gov/EERE-2006-STD-0127-0059/attachment_1.pdf#page=3",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "speed-queen-sfncyfsp111tw01",
+    "brand": "Speed Queen",
+    "series": "SFN front-load",
+    "category": "commercial-washers",
+    "number": "SFNCYFSP111TW01",
+    "name": "Legacy commercial front-load washer",
+    "summary": "This front-load model appears in a 2008 Alliance commercial washer certification. Use the full number on the nameplate to distinguish it from other SFN models.",
+    "attributes": {
+      "Reported tested capacity": "2.84 cu ft"
+    },
+    "source": {
+      "title": "Alliance 2008 commercial washer certification",
+      "url": "https://downloads.regulations.gov/EERE-2006-STD-0127-0059/attachment_1.pdf#page=3",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "miele-pwm-908-el-dp",
+    "brand": "Miele Professional",
+    "series": "Little Giants",
+    "category": "commercial-washers",
+    "number": "PWM 908 [EL DP]",
+    "name": "Little Giants professional washer",
+    "summary": "The EL DP version is a professional washer with electric heating and a drain pump.",
+    "attributes": {
+      "Heating": "Electric",
+      "Drain": "Pump"
+    },
+    "source": {
+      "title": "Miele PWM 908 [EL DP] product page",
+      "url": "https://www.mieleusa.com/product/11204470/professional-washing-machine-little-giants-electric-heating-drain-pump-pwm-908-el-dp",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "miele-pdr-908-hp-el",
+    "brand": "Miele Professional",
+    "series": "Little Giants",
+    "category": "tumble-dryers",
+    "number": "PDR 908 HP [EL]",
+    "name": "Little Giants professional dryer",
+    "summary": "A heat-pump dryer from Miele’s Little Giants line.",
+    "attributes": {
+      "Rated load": "18 lb (8.0 kg)"
+    },
+    "source": {
+      "title": "Miele professional laundry technology",
+      "url": "https://www.mieleusa.com/category/1015700/professional-laundry-technology",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "electrolux-wh6-14",
+    "brand": "Electrolux Professional",
+    "series": "Line 6000",
+    "category": "washer-extractors",
+    "number": "WH6-14",
+    "name": "Commercial front-load washer",
+    "summary": "A 14 kg commercial front-load washer in the Electrolux Professional Line 6000 range.",
+    "attributes": {
+      "Rated capacity": "14 kg"
+    },
+    "source": {
+      "title": "Electrolux Professional WH6-14 product page",
+      "url": "https://www.electroluxprofessional.com/gb/commercial-laundry-equipment/commercial-washers/front-load-washer-14-kg-wh6-14-WH6-14/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "electrolux-td6-14",
+    "brand": "Electrolux Professional",
+    "series": "Line 6000",
+    "category": "tumble-dryers",
+    "number": "TD6-14",
+    "name": "Commercial tumble dryer",
+    "summary": "A 14 kg tumble dryer in Electrolux Professional’s Line 6000 range. Confirm configuration from the nameplate.",
+    "attributes": {
+      "Rated capacity": "14 kg"
+    },
+    "source": {
+      "title": "Electrolux Professional TD6-14 product page",
+      "url": "https://www.electroluxprofessional.com/commercial-laundry-equipment/heat-pump-dryers/tumble-dryer-14-kg-td6-14-TD6-14/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "girbau-hs-6013",
+    "brand": "Girbau",
+    "series": "HS",
+    "category": "washer-extractors",
+    "number": "HS-6013",
+    "name": "HS commercial washer",
+    "summary": "A high-extract commercial washer in Girbau’s UK HS range.",
+    "attributes": {
+      "Rated capacity": "13 kg",
+      "Extraction G-factor": "351 g"
+    },
+    "source": {
+      "title": "Girbau UK HS Commercial Washers",
+      "url": "https://www.girbau.com/en-gb/commercial-washing-machines/hs-commercial-washers/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "whirlpool-cae2795fq",
+    "brand": "Whirlpool Commercial",
+    "series": "CAE commercial top-load",
+    "category": "commercial-washers",
+    "number": "CAE2795FQ",
+    "name": "Commercial non-vended top-load washer",
+    "summary": "Whirlpool lists this as a commercial non-vended washer.",
+    "attributes": {
+      "Vend type": "Non-vended"
+    },
+    "source": {
+      "title": "Whirlpool commercial top-load washer catalog",
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "whirlpool-cae2745fq",
+    "brand": "Whirlpool Commercial",
+    "series": "CAE commercial top-load",
+    "category": "commercial-washers",
+    "number": "CAE2745FQ",
+    "name": "Commercial coin-slide top-load washer",
+    "summary": "Whirlpool lists this model with a coin slide.",
+    "attributes": {
+      "Vend type": "Coin slide"
+    },
+    "source": {
+      "title": "Whirlpool commercial top-load washer catalog",
+      "url": "https://www.whirlpool.com/laundry/commercial-laundry/washers/top-load.html",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "lg-gcwf1069cs3",
+    "brand": "LG Commercial",
+    "series": "Giant-C",
+    "category": "commercial-washers",
+    "number": "GCWF1069CS3",
+    "name": "Card-ready commercial front-load washer",
+    "summary": "LG lists a 3.7 cubic foot drum for this card-ready model.",
+    "attributes": {
+      "Drum volume": "3.7 cu ft"
+    },
+    "source": {
+      "title": "LG Business Solutions GCWF1069CS3",
+      "url": "https://solutions.lg.com/us/commercial-washers/lg-gcwf1069cs3",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "maytag-mat20",
+    "brand": "Maytag Commercial",
+    "series": "MAT20",
+    "category": "commercial-washers",
+    "number": "MAT20",
+    "name": "Commercial top-load washer family",
+    "summary": "Maytag publishes this commercial top-load washer family as MAT20. Check the full unit model on the nameplate.",
+    "attributes": {},
+    "source": {
+      "title": "Maytag Commercial MAT20",
+      "url": "https://www.maytagcommerciallaundry.com/mclstorefront/mcl/en_US/mat20",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "milnor-30022vrj",
+    "brand": "Pellerin Milnor",
+    "series": "Rigid mount with E-P Plus",
+    "category": "washer-extractors",
+    "number": "30022VRJ",
+    "name": "Rigid-mount washer-extractor",
+    "summary": "A rigid-mount Milnor machine with the E-P Plus controller.",
+    "attributes": {
+      "Rated capacity": "60 lb (27 kg)",
+      "Cylinder volume": "9 cu ft (255 L)"
+    },
+    "source": {
+      "title": "Pellerin Milnor 30022VRJ",
+      "url": "https://www.milnor.com/products/30022vrj/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "unimac-uwt065v4",
+    "brand": "UniMac",
+    "series": "UW",
+    "category": "washer-extractors",
+    "number": "UWT065V4",
+    "name": "UW hardmount washer-extractor",
+    "summary": "UniMac lists this UW-series washer-extractor at 65 lb.",
+    "attributes": {
+      "Rated capacity": "65 lb"
+    },
+    "source": {
+      "title": "UniMac UWT065V4 product page",
+      "url": "https://unimac.com/latam/product/lavadoras-extractoras/lavadora-extractor-de-montaje-rigido-de-alto-rendimiento-serie-uw/capacidad-de-65-lb/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "primus-fx105-mop",
+    "brand": "Primus",
+    "series": "FX MOP",
+    "category": "washer-extractors",
+    "number": "FX105 MOP",
+    "name": "Mop-duty softmount washer-extractor",
+    "summary": "Listed in the Primus softmount washer-extractor range.",
+    "attributes": {},
+    "source": {
+      "title": "Primus softmount washer-extractors",
+      "url": "https://primuslaundry.com/en/product/washers/softmount/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "primus-fx135-mop",
+    "brand": "Primus",
+    "series": "FX MOP",
+    "category": "washer-extractors",
+    "number": "FX135 MOP",
+    "name": "Mop-duty softmount washer-extractor",
+    "summary": "Listed in the Primus softmount washer-extractor range.",
+    "attributes": {},
+    "source": {
+      "title": "Primus softmount washer-extractors",
+      "url": "https://primuslaundry.com/en/product/washers/softmount/",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "maytag-mat20mnagw",
+    "brand": "Maytag Commercial",
+    "series": "MAT20",
+    "category": "commercial-washers",
+    "number": "MAT20MNAGW",
+    "name": "MAT20 export commercial top-load washer",
+    "summary": "The non-coin export variant in Maytag’s MAT20 line. The published specification uses mechanical controls.",
+    "attributes": {
+      "Cylinder volume": "3.27 cu ft",
+      "Electrical rating": "220–240 V / 50 Hz"
+    },
+    "source": {
+      "title": "Maytag MAT20MN export specification",
+      "url": "https://www.whirlpool.com/content/dam/global/documents/201803/Specification%20Sheet%20-%20MY180041.pdf#page=2",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-300-historical",
+    "brand": "Dexter Laundry",
+    "series": "Historical base models",
+    "category": "washer-extractors",
+    "number": "T-300",
+    "name": "Historical washer reference",
+    "summary": "Dexter’s model identification guide lists this earlier base model. Confirm the full equipment nameplate for the exact variant.",
+    "attributes": {
+      "Listed capacities": "18/20 lb",
+      "Historical base codes": "0300, 18, 20"
+    },
+    "source": {
+      "title": "Dexter model identification guide",
+      "url": "https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-400-historical",
+    "brand": "Dexter Laundry",
+    "series": "Historical base models",
+    "category": "washer-extractors",
+    "number": "T-400",
+    "name": "Historical washer reference",
+    "summary": "Dexter’s model identification guide lists this earlier base model. Confirm the full equipment nameplate for the exact variant.",
+    "attributes": {
+      "Listed capacities": "25/30 lb",
+      "Historical base codes": "0400, 25, 30"
+    },
+    "source": {
+      "title": "Dexter model identification guide",
+      "url": "https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-450-historical",
+    "brand": "Dexter Laundry",
+    "series": "Historical base models",
+    "category": "washer-extractors",
+    "number": "T-450",
+    "name": "Historical Express washer reference",
+    "summary": "Dexter’s model identification guide lists this earlier base model. Confirm the full equipment nameplate for the exact variant.",
+    "attributes": {
+      "Listed capacities": "25/30 lb",
+      "Historical base codes": "0450, 25, 30"
+    },
+    "source": {
+      "title": "Dexter model identification guide",
+      "url": "https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-650-historical",
+    "brand": "Dexter Laundry",
+    "series": "Historical base models",
+    "category": "washer-extractors",
+    "number": "T-650",
+    "name": "Historical Express washer reference",
+    "summary": "Dexter’s model identification guide lists this earlier base model. Confirm the full equipment nameplate for the exact variant.",
+    "attributes": {
+      "Listed capacities": "40 lb",
+      "Historical base codes": "0650, 40"
+    },
+    "source": {
+      "title": "Dexter model identification guide",
+      "url": "https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1",
+      "verifiedOn": "2026-12-06"
+    }
+  },
+  {
+    "slug": "dexter-t-900-historical",
+    "brand": "Dexter Laundry",
+    "series": "Historical base models",
+    "category": "washer-extractors",
+    "number": "T-900",
+    "name": "Historical washer reference",
+    "summary": "Dexter’s model identification guide lists this earlier base model. Confirm the full equipment nameplate for the exact variant.",
+    "attributes": {
+      "Listed capacities": "55/60 lb",
+      "Historical base codes": "0900, 55, 60"
+    },
+    "source": {
+      "title": "Dexter model identification guide",
+      "url": "https://dexter.com/upl/downloads/library/dexter-model-identification.pdf#page=1",
+      "verifiedOn": "2026-12-06"
+    }
+  }
+]

@@ -1,12 +1,14 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
 import { query } from './db.mjs';
-import { categories, search, model, saveKit, allSlugs } from './catalog.mjs';
+import { categories, search, model, saveKit, allSlugs, brands, seriesForBrand, modelChoices, serialSuggestions } from './catalog.mjs';
 import { currentUser, digest, random, passwordHash, safeEqual, withinLimit } from './auth.mjs';
 import { answerQuestion } from './ai.mjs';
 import { handleMcp } from './mcp.mjs';
 import { serviceHistory, reportIssue, advanceOrder } from './service.mjs';
 import { listLocations, findLocation, readLocation, saveLocation } from './locations.mjs';
+import { addDevice } from './devices.mjs';
+import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 
 const app = express();
@@ -16,7 +18,7 @@ if (production && !origin.startsWith('https://')) throw new Error('PUBLIC_URL mu
 const brand = process.env.BRAND_NAME || 'LaundroCat';
 const cookie = { httpOnly: true, secure: production, sameSite: 'lax', path: '/' };
 const input = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
-const locationId = value => typeof value === 'string' && /^[1-9]\d{0,9}$/.test(value) ? Number(value) : null;
+const positiveId = value => typeof value === 'string' && /^[1-9]\d{0,9}$/.test(value) ? Number(value) : null;
 
 app.disable('x-powered-by');
 app.use((req, res, next) => {
@@ -57,7 +59,10 @@ const protectedWrite = (req, res, next) => {
   next();
 };
 
-app.get('/', async (req, res) => res.page('', view.home(await categories()), '/'));
+app.get('/', async (req, res) => {
+  const [groups, directory] = await Promise.all([categories(), brands()]);
+  res.page('', view.home(groups, directory), '/');
+});
 app.get('/plans', (req, res) => res.page('Workspace access', view.plans(), '/plans'));
 app.post('/plans', async (req, res) => {
   if (req.headers.origin !== origin) return res.sendStatus(403);
@@ -80,11 +85,35 @@ app.get('/plans/requested', (req, res) => {
 app.get('/catalog', async (req, res) => {
   const term = input(req.query.q, 160);
   const category = input(req.query.category, 100);
-  const [groups, results] = await Promise.all([categories(), search(term, category)]);
-  if (term || category) res.set('X-Robots-Tag', 'noindex, follow');
-  res.page('Equipment catalog', view.catalog(groups, results, term, category), '/catalog');
+  const brandId = positiveId(req.query.brand);
+  const seriesId = brandId ? positiveId(req.query.series) : null;
+  const slug = input(req.query.model, 140);
+  const [groups, directory, series, choices, results] = await Promise.all([
+    categories(), brands(), brandId ? seriesForBrand(brandId) : [],
+    seriesId ? modelChoices(brandId, seriesId) : [], search(term, category, brandId, seriesId),
+  ]);
+  if (slug && choices.some(choice => choice.slug === slug)) return res.redirect(303, '/equipment/' + encodeURIComponent(slug));
+  if (term || category || brandId) res.set('X-Robots-Tag', 'noindex, follow');
+  res.page('Equipment catalog', view.catalog(groups, results, term, category, { directory, series, choices,
+    brandId, seriesId, user: req.user }), '/catalog');
 });
 app.get('/api/catalog/search', async (req, res) => res.json(await search(input(req.query.q, 160), input(req.query.category, 100))));
+app.get('/api/catalog/brands', async (req, res) => res.json(await brands()));
+app.get('/api/catalog/series', async (req, res) => {
+  const brandId = positiveId(req.query.brand);
+  res.json(brandId ? await seriesForBrand(brandId) : []);
+});
+app.get('/api/catalog/models', async (req, res) => {
+  const brandId = positiveId(req.query.brand);
+  const seriesId = positiveId(req.query.series);
+  res.json(brandId && seriesId ? await modelChoices(brandId, seriesId) : []);
+});
+app.post('/api/catalog/serial-suggestions', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json(await serialSuggestions(serialInput(req.body?.serial), {
+    brandId: positiveId(req.body?.brand), seriesId: positiveId(req.body?.series),
+  }));
+});
 app.get('/api/catalog/models/:slug', async (req, res) => {
   const data = await model(req.params.slug);
   res.status(data ? 200 : 404).json(data || { error: 'Model not found' });
@@ -126,8 +155,12 @@ app.post('/logout', protectedWrite, async (req, res) => {
 app.get('/workspace', privatePage, async (req, res) => {
   const org = req.user.org_id;
   const [assets, kits, history, locations] = await Promise.all([
-    query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.model_number
-      FROM assets a JOIN models m ON m.id=a.model_id
+    query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.slug,
+      COALESCE(m.model_number,a.nameplate_model) AS model_number,b.name AS brand,
+      COALESCE(se.name,a.nameplate_series) AS series,a.equipment_notes,
+      l.address_line_1,l.city,l.region,l.postal_code
+      FROM assets a LEFT JOIN models m ON m.id=a.model_id LEFT JOIN series se ON se.id=m.series_id
+      LEFT JOIN brands b ON b.id=COALESCE(se.brand_id,a.nameplate_brand_id)
       LEFT JOIN locations l ON l.id=a.location_id AND l.org_id=a.org_id
       WHERE a.org_id=? ORDER BY a.id DESC`, [org]),
     query(`SELECT k.id,k.name,k.serial_number,m.model_number,ki.quantity,p.name AS part,p.part_number
@@ -145,12 +178,12 @@ app.get('/workspace/locations/new', privatePage, ownerOnly, (req, res) => {
   res.page('Add location', view.locationEditor(req.user));
 });
 app.get('/workspace/locations/:id', privatePage, ownerOnly, async (req, res) => {
-  const location = await findLocation(req.user.org_id, locationId(req.params.id));
+  const location = await findLocation(req.user.org_id, positiveId(req.params.id));
   if (!location) return res.sendStatus(404);
   res.page('Edit location', view.locationEditor(req.user, location));
 });
 app.post('/workspace/locations', protectedWrite, ownerOnly, async (req, res) => {
-  const id = locationId(req.body.id);
+  const id = positiveId(req.body.id);
   if (req.body.id && (!id || !(await findLocation(req.user.org_id, id)))) return res.sendStatus(404);
   const { record, errors } = readLocation(req.body);
   if (errors.length) return res.status(422).page(id ? 'Edit location' : 'Add location',
@@ -160,8 +193,8 @@ app.post('/workspace/locations', protectedWrite, ownerOnly, async (req, res) => 
 });
 app.post('/workspace/assets/location', protectedWrite, ownerOnly, async (req, res) => {
   const org = req.user.org_id;
-  const asset = locationId(req.body.asset);
-  const location = locationId(req.body.location);
+  const asset = positiveId(req.body.asset);
+  const location = positiveId(req.body.location);
   if (!asset || !location) return res.sendStatus(422);
   const result = await query(`UPDATE assets a JOIN locations l ON l.id=? AND l.org_id=a.org_id
     SET a.location_id=?, a.location=l.name WHERE a.id=? AND a.org_id=?`, [location,location,asset,org]);
@@ -183,18 +216,31 @@ app.post('/workspace/orders', protectedWrite, async (req, res) => {
   }
   res.redirect(303, '/workspace');
 });
+app.get('/workspace/assets/new', privatePage, async (req, res) => {
+  const [locations, directory] = await Promise.all([listLocations(req.user.org_id), brands()]);
+  res.page('Add unlisted equipment', view.manualEquipment(req.user, locations, directory, positiveId(req.query.brand)));
+});
+
 app.post('/workspace/assets', protectedWrite, async (req, res) => {
-  const [name, serial] = [input(req.body.name, 150), input(req.body.serial, 64)];
-  const location = locationId(req.body.location);
-  const modelId = locationId(req.body.model);
-  if (!name || !location || !serial || !modelId) return res.status(422).page('Check asset details',
-    '<h1>Check asset details</h1><p>Select a saved location and enter the equipment name and serial number.</p>');
-  const result = await query(`INSERT INTO assets (org_id,model_id,name,location,serial_number,location_id)
-    SELECT l.org_id,m.id,?,l.name,?,l.id FROM locations l
-    JOIN models m ON m.id=? AND m.published=1 WHERE l.org_id=? AND l.id=?`,
-  [name,serial,modelId,req.user.org_id,location]);
-  if (!result.affectedRows) return res.status(422).page('Check asset details',
-    '<h1>Check asset details</h1><p>Select a published model and a location in this workspace.</p>');
+  const serial = serialInput(req.body.serial);
+  const location = positiveId(req.body.location);
+  const modelId = positiveId(req.body.model);
+  const brandId = positiveId(req.body.brand);
+  const record = {
+    serial, location, modelId, brandId, name: input(req.body.name, 150),
+    seriesName: input(req.body.series, 120), modelNumber: input(req.body.model_number, 120),
+    notes: input(req.body.notes, 1000),
+  };
+  if (!record.name || !location || !serial || serial.length > 64 || /[\u0000-\u001f\u007f]/.test(serial) ||
+      (!modelId && (!brandId || !record.modelNumber)) || (req.body.model && !modelId)) {
+    return res.status(422).page('Check asset details',
+      '<h1>Check asset details</h1><p>Choose a saved location and enter an equipment name, model and serial number or unique equipment ID.</p>');
+  }
+  const result = await addDevice(req.user.org_id, record);
+  if (result === 'duplicate') return res.status(409).page('Equipment already registered',
+    '<h1>Equipment already registered</h1><p>This brand, model and identifier already exist in your fleet.</p><a href="/workspace#fleet">View your fleet</a>');
+  if (result !== 'saved') return res.status(422).page('Check asset details',
+    '<h1>Check asset details</h1><p>Select a valid brand or catalog model and a location in this workspace.</p>');
   res.redirect(303, '/workspace#fleet');
 });
 app.post('/workspace/kits', protectedWrite, async (req, res) => {

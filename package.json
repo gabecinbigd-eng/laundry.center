@@ -13,7 +13,8 @@
     "test": "node --test",
     "build": "for file in *.mjs *.cjs public/*.js scripts/*.mjs; do node --check \"$file\" || exit 1; done",
     "check:source": "git diff --cached --check && node scripts/check-source.mjs",
-    "import:catalog": "node scripts/import-catalog.mjs"
+    "import:catalog": "node scripts/import-catalog.mjs",
+    "import:directory": "node scripts/import-equipment-directory.mjs"
   },
   "dependencies": {
     "express": "5.3.0",

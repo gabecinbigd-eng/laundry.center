@@ -1,0 +1,5 @@
+{
+  "models": ["dexter-t-600-opl-6-cycle", "girbau-hs-6017", "dexter-t-30-express-opl"],
+  "from": "SNR123000000",
+  "to": "SNR123700000"
+}

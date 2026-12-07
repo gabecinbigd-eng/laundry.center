@@ -128,3 +128,19 @@ CREATE TABLE IF NOT EXISTS locations (
  INDEX(org_id)
 );
 ALTER TABLE assets ADD COLUMN IF NOT EXISTS location_id INT NULL REFERENCES locations(id);
+
+CREATE TABLE IF NOT EXISTS brand_profiles (
+ brand_id INT PRIMARY KEY REFERENCES brands(id), source_id INT NOT NULL REFERENCES sources(id),
+ coverage ENUM('manufacturer','service','historical') NOT NULL
+);
+CREATE TABLE IF NOT EXISTS model_serial_ranges (
+ model_id INT NOT NULL REFERENCES models(id), serial_from VARCHAR(64) NOT NULL,
+ serial_to VARCHAR(64) NOT NULL, is_demo BOOLEAN NOT NULL DEFAULT FALSE,
+ source_id INT NULL REFERENCES sources(id), PRIMARY KEY(model_id,serial_from,serial_to,is_demo),
+ CHECK (is_demo = 1 OR source_id IS NOT NULL)
+);
+ALTER TABLE assets MODIFY COLUMN model_id INT NULL,
+ ADD COLUMN IF NOT EXISTS nameplate_brand_id INT NULL REFERENCES brands(id),
+ ADD COLUMN IF NOT EXISTS nameplate_series VARCHAR(120) NULL,
+ ADD COLUMN IF NOT EXISTS nameplate_model VARCHAR(120) NULL,
+ ADD COLUMN IF NOT EXISTS equipment_notes VARCHAR(1000) NULL;

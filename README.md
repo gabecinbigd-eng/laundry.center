@@ -14,6 +14,8 @@ LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.
    npm run build
    npm run migrate
    npm run import:catalog -- data/starter-catalog.json
+   npm run import:catalog -- data/additional-models.json
+   npm run import:directory
    npm start
    ```
 
@@ -24,6 +26,12 @@ The public plans page saves access requests for a deployment operator to review.
 ## Location onboarding
 
 An organization owner adds and edits locations in the workspace. A location stores its business type, address and office phone, standard laundry services, amenities, and optional custom offerings. Equipment registration requires a saved location in the same organization. If an asset already has a free-text location, the owner can assign it to a saved location from the equipment fleet.
+
+## Equipment lookup
+
+Select a brand, series, and model. Serial suggestions start after five digits and use documented ranges when available. The three starter models also carry the explicitly labeled demo range SNR123000000–SNR123700000. A demo match does not establish the equipment's identity or parts compatibility. A typed identifier stays in the current browser tab while navigating to the selected model.
+
+The brand directory includes current equipment, aftermarket service references, and historical equipment names. Sources show the evidence available for each entry. The directory is expandable and its brand coverage is broader than its verified series and model coverage. Register unlisted models privately from the nameplate, using a saved location and a serial number or other unique equipment identifier.
 
 ## Catalog operations
 
@@ -51,4 +59,4 @@ Target hostname is `laundrocat.4dfw.biz`. Use a dedicated cPanel app root such a
 
 ## Release boundaries
 
-This first release includes three source-backed equipment listings, parts for one documented configuration, a private fleet workspace, basic work orders, access-request capture, a Q&A integration, and a public-catalog MCP interface. Full maintenance scheduling, supplier inventory, procurement, paid SaaS subscriptions and commerce, broad manufacturer research and document indexing, and connected-machine telemetry are future work.
+This first release includes a source-backed brand directory and equipment listings, parts for one documented configuration, a private fleet workspace, basic work orders, access-request capture, a Q&A integration, and a public-catalog MCP interface. Full maintenance scheduling, supplier inventory, procurement, paid SaaS subscriptions and commerce, broad manufacturer research and document indexing, and connected-machine telemetry are future work.

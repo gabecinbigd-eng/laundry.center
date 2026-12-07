@@ -103,3 +103,32 @@ footer span{margin-right:auto}
 .location-editor [role=alert]{color:#ffd2ca;margin:0}
 .legacy-location{margin-top:8px}
 @media(max-width:560px){.location-fields,.location-checks{grid-template-columns:1fr}}
+
+.lookup-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:6px 12px;align-items:end}
+.lookup-fields label{grid-row:1;font-weight:650}
+.lookup-fields select,.lookup-fields button{grid-row:2}
+.equipment-lookup p:empty{display:none}
+.serial-lookup{max-width:720px;margin:18px 0 10px}
+.serial-lookup label{font-weight:650}
+.serial-lookup input{margin-top:6px}
+.serial-matches{list-style:none;padding:0}
+.serial-matches li{padding:6px 0;border-bottom:1px solid var(--line)}
+.serial-matches small{display:block}
+.catalog-text-search{margin-top:20px}
+.catalog-text-search .search{margin-top:12px}
+.model-ranges{margin-bottom:18px}
+.equipment-notes{white-space:pre-wrap}
+@media(max-width:780px){
+ .lookup-fields{grid-template-columns:1fr}
+ .lookup-fields label,.lookup-fields select,.lookup-fields button{grid-row:auto}
+ .lookup-fields button{justify-self:start;margin-top:6px}
+}
+
+.hero-search select{max-width:none}
+@media(min-width:781px){
+ .lookup-fields label:nth-of-type(1),.lookup-fields select:nth-of-type(1){grid-column:1}
+ .lookup-fields label:nth-of-type(2),.lookup-fields select:nth-of-type(2){grid-column:2}
+ .lookup-fields label:nth-of-type(3),.lookup-fields select:nth-of-type(3){grid-column:3}
+ .lookup-fields button{grid-column:4}
+}
+@media(max-width:650px){.hero-search select{flex-basis:100%}}
