@@ -73,3 +73,16 @@ footer span{margin-right:auto}
 @media(min-width:1050px){.hero h1{font-size:clamp(2.7rem,4.1vw,3.55rem)}}
 @media(max-width:650px){.hero>*{min-width:0}nav{flex-wrap:wrap;column-gap:16px;row-gap:6px;font-size:.9rem}.hero .search input{flex:1 1 100%}}
 @media(max-width:650px){nav a{white-space:nowrap}.hero h1{font-size:clamp(1.85rem,8vw,2.45rem)}.hero-copy{padding:26px 22px}.hero-links{gap:12px 18px}}
+
+.access-panel{padding:26px 30px;margin-top:22px;scroll-margin-top:20px}
+.access-heading h2{margin-bottom:6px}
+.access-heading p{margin:0 0 18px}
+.access-form{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:12px;align-items:end}
+.access-form label{min-width:0;font-size:.9rem;font-weight:650}
+.access-form input,.access-form select{display:block;margin-top:5px}
+.access-form button{white-space:nowrap}
+.access-form [role=alert]{grid-column:1/-1;margin:0;color:#ffd2ca}
+.narrow .access-form{grid-template-columns:1fr}
+.narrow .access-form button{justify-self:start}
+@media(max-width:900px){.access-form{grid-template-columns:1fr 1fr}.access-form button{justify-self:start}}
+@media(max-width:650px){.access-panel{padding:20px}.access-form{grid-template-columns:1fr}.access-form button{justify-self:stretch}}

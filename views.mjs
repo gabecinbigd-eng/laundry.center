@@ -23,7 +23,7 @@ export function layout({ title, body, brand, user, canonical }) {
   <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head><body>
   <a class="skip" href="#content">Skip to content</a>
   <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
-  <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/plans','Workspace access')}</nav>
+  <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/#request-access','Request access')}</nav>
   ${user ? link('/workspace','Workspace','button outline') : link('/login','Sign in','button outline')}</div></header>
   <main class="wrap" id="content">${body}</main>
   <footer><div class="wrap"><strong>${escape(brand)}</strong><span>Commercial laundry equipment intelligence</span>
@@ -45,6 +45,13 @@ export function home(groups) {
   <p class="intro">Look up equipment, find manufacturer documentation and build rebuild kits around verified parts fitment.</p>
   ${searchBox()}<div class="hero-links">${link('/catalog','Browse the catalog →')}${link('/ask','✦ Ask the catalog')}</div></div>
   <div class="hero-image" aria-hidden="true"></div></section>
+  <section class="section panel access-panel" id="request-access" aria-labelledby="access-heading">
+    <div class="access-heading">
+      <h2 id="access-heading">Request workspace access</h2>
+      <p>Tell us about your business and your role so we can review your request.</p>
+    </div>
+    ${accessForm()}
+  </section>
   <section class="section"><div class="section-title"><h2>Browse by equipment</h2>${link('/catalog','View all equipment →')}</div>
   <div class="grid four">${featured.map((slug, index) => groups.find(group => group.slug === slug) || {
     slug, name: ['Commercial washers','Washer-extractors','Commercial tumble dryers','Stack dryers'][index],
@@ -157,12 +164,16 @@ function serviceOrders(user, assets, history) {
 export function plans(error = '') {
   return `<section class="section narrow"><p class="eyebrow">Commercial laundry workspace</p><h1>Request access</h1>
   <p class="intro">Get workspace access for fleet records, service history, verified rebuild kits and source-backed AI Q&A.</p>
-  <form class="panel stack" method="post" action="/plans">
+  ${accessForm(error)}</section>`;
+}
+
+function accessForm(error = '') {
+  return `<form class="access-form" method="post" action="/plans">
   ${error ? `<p role="alert">${escape(error)}</p>` : ''}
   <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
   <label>Organization<input name="organization" autocomplete="organization" maxlength="150" required></label>
   <label>Role<select name="audience" required><option value="">Choose your role</option>
   <option value="owner">Laundry owner</option><option value="technician">Repair technician</option>
   <option value="engineer">Service and repair engineer</option><option value="catalog_manager">Catalog owner</option></select></label>
-  <button>Request workspace access</button></form></section>`;
+  <button type="submit">Request access</button></form>`;
 }
