@@ -339,6 +339,7 @@ export function workspace(user, assets, kits, history, locations) {
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
   <p>${link('/workspace/switch','Switch workspace')}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
+  ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')}</p>`:''}
   ${workspaceLocations(user, locations)}
   <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
   ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>
@@ -363,13 +364,13 @@ function workspaceLocations(user, locations) {
     : '';
   return `<section class="section panel location-panel" id="locations" aria-labelledby="locations-heading">
     <div class="section-title"><h2 id="locations-heading">${heading}</h2>${action}</div>
-    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit)).join('')}</div>`
+    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit, canEditPurchases(user))).join('')}</div>`
     : canEdit ? '<p>Add your address, office phone, laundromat type, and services before registering equipment.</p>'
       : '<p>Ask your workspace owner to add a location before registering equipment.</p>'}
   </section>`;
 }
 
-function locationCard(location, canEdit) {
+function locationCard(location, canEdit, canValue) {
   const business = businessTypes.find(([key]) => key === location.business_type)?.[1];
   const offerings = [...services.filter(([key]) => location.services.includes(key)),
     ...amenities.filter(([key]) => location.amenities.includes(key))];
@@ -377,7 +378,7 @@ function locationCard(location, canEdit) {
     <div class="section-title"><h3>${escape(location.name)}</h3>
     ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
     <p>${escape(business)}</p>
-    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}</p>
+    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator'):''}</p>
     <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
     ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
     ${escape(location.country)}</address>

@@ -17,6 +17,10 @@ import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
 
+import { estimateValuation, readValuation } from './valuation.mjs';
+import { valuationPage } from './valuation-views.mjs';
+import { valuationPdf } from './valuation-pdf.mjs';
+
 const app = express();
 const origin = new URL(process.env.PUBLIC_URL || 'http://localhost:3000').origin;
 const production = process.env.NODE_ENV === 'production';
@@ -38,6 +42,7 @@ app.use((req, res, next) => {
 app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
 app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,origin));
 app.use(express.json({ limit: '24kb' }));
+app.use('/workspace/valuation',express.urlencoded({extended:false,limit:'256kb'}));
 app.use(express.urlencoded({ extended: false, limit: '24kb' }));
 app.get('/healthz', async (req, res) => {
   await query('SELECT COUNT(*) FROM industries');
@@ -244,6 +249,46 @@ app.post('/workspace/assets/:id/purchase',protectedWrite,async(req,res)=>{
   await query('UPDATE assets SET price_paid=?,tax_paid=?,purchased_on=?,purchase_currency=? WHERE id=? AND org_id=?',
     [record.price_paid,record.tax_paid,record.purchased_on,record.purchase_currency,id,req.user.org_id]);
   res.redirect(303,asset.location_id?`/workspace/locations/${asset.location_id}/equipment`:'/workspace#fleet');
+});
+
+const valuationOwner=(req,res,next)=>canEditPurchases(req.user)?next():res.sendStatus(403);
+async function valuationFor(org,id) {
+  const location=id?await findLocation(org,id):null;
+  if (!location) return {};
+  const [row]=await query('SELECT scenario FROM location_valuations WHERE location_id=?',[id]);
+  const scenario=row?(typeof row.scenario==='string'?JSON.parse(row.scenario):row.scenario):null;
+  return {location,scenario};
+}
+app.get('/workspace/valuation',privatePage,valuationOwner,async(req,res)=>{
+  const locations=await listLocations(req.user.org_id);
+  const id=positiveId(req.query.location)||locations[0]?.id;
+  const {location,scenario}=await valuationFor(req.user.org_id,id);
+  if (id && !location) return res.sendStatus(404);
+  const fleet=location && !scenario ? await fleetAssets(req.user.org_id,{location:id}) : [];
+  const values=scenario||{startMonth:todayDate().slice(0,7)+'-01',equipment:fleet.slice(0,100).map(asset=>({
+    name:asset.name,
+    reference:asset.price_paid===null?'':`Recorded purchase: ${asset.purchase_currency} ${asset.price_paid}`,
+  }))};
+  res.page('Business valuator',valuationPage(req.user,locations,location,values,scenario&&estimateValuation(scenario)));
+});
+app.post('/workspace/valuation/:id',protectedWrite,valuationOwner,async(req,res)=>{
+  const id=positiveId(req.params.id);
+  const {location}=await valuationFor(req.user.org_id,id);
+  if (!location) return res.sendStatus(404);
+  const {values,errors}=readValuation(req.body);
+  if(errors.length) return res.status(422).page('Business valuator',
+    valuationPage(req.user,await listLocations(req.user.org_id),location,values,null,errors));
+  await query('INSERT INTO location_valuations(location_id,scenario) VALUES (?,?) ON DUPLICATE KEY UPDATE scenario=VALUES(scenario)',
+    [id,JSON.stringify(values)]);
+  res.redirect(303,'/workspace/valuation?location='+id+'#results');
+});
+app.get('/workspace/valuation/:id/report.pdf',privatePage,valuationOwner,async(req,res)=>{
+  const {location,scenario}=await valuationFor(req.user.org_id,positiveId(req.params.id));
+  if (!location || !scenario) return res.sendStatus(404);
+  const doc=valuationPdf({location,values:scenario,result:estimateValuation(scenario)});
+  res.attachment('LaundroCat-cash-flow-'+location.id+'.pdf');
+  doc.pipe(res);
+  doc.end();
 });
 
 app.get('/workspace/maintenance',privatePage,async(req,res)=>{

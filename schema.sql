@@ -246,3 +246,9 @@ CREATE TABLE IF NOT EXISTS asset_maintenance (
  asset_id INT NOT NULL REFERENCES assets(id), task VARCHAR(140) NOT NULL,
  completed_on DATE NULL, next_due DATE NULL, PRIMARY KEY(asset_id,task)
 );
+
+CREATE TABLE IF NOT EXISTS location_valuations (
+ location_id INT PRIMARY KEY REFERENCES locations(id),
+ scenario JSON NOT NULL,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

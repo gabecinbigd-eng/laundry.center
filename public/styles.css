@@ -166,3 +166,18 @@ footer span{margin-right:auto}
 .maintenance-grid>a,.maintenance-grid>[aria-current="date"]{background:var(--bg);outline:1px solid var(--line)}
 .maintenance-grid a span{margin-inline-start:5px;color:var(--muted);font-size:.75em}
 @media(max-width:490px){.purchase-fields{grid-template-columns:1fr}}
+
+.valuation-form{display:grid;gap:20px;margin-top:24px}
+.valuation-form>button{justify-self:start}
+.valuation-section{min-width:0}
+.valuation-section legend{padding-inline:8px;font-size:1.25rem;font-weight:700}
+.valuation-fields,.valuator-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:10px 0}
+.valuation-fields label,.valuator-row label,.valuation-notes{display:grid;align-content:end;gap:5px}
+.valuation-fields input,.valuator-row input,.valuation-notes textarea{width:100%;min-width:0}
+.valuation-fields .valuation-check{display:flex;align-items:center}
+.valuation-check input{width:auto}
+.valuator-row{border-top:1px solid var(--line);padding:10px 0;align-items:end}
+.valuator-row small{grid-column:1/-1}
+.valuation-notes{margin-top:16px}
+.valuation-results div{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:8px}
+.valuation-results dd{font-size:1.2rem;margin:4px 0 0;font-weight:700}
