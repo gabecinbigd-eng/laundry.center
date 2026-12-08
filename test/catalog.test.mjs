@@ -52,6 +52,8 @@ test('MCP validates origins and authenticates before returning tool schemas', as
   req.body.method = 'tools/call';
   req.body.params = {name:'add_edit_brand',arguments:{record:{name:'Denied'}}};
   assert.match((await handleMcp(req,res,'https://catalog.test')).error.message,/editor credential/);
+  req.body.params = {name:'add_kit_vendor',arguments:{name:'Denied',capabilities:['sells_kits']}};
+  assert.match((await handleMcp(req,res,'https://catalog.test')).error.message,/editor credential/);
   req.body.params = {name:'catalog_models',arguments:{brand_id:'1'}};
   assert.match((await handleMcp(req,res,'https://catalog.test')).error.message,/Invalid tool arguments/);
 });

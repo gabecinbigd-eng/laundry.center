@@ -198,6 +198,23 @@ function failure(error,res,back){
   if(!message) throw error;
   return res.status(422).page('Check kit details',view.errorPage(message,back));
 }
+export async function saveKitVendor(body,key=null,db) {
+  const capabilities=[...new Set([body.capability].flat())].filter(value=>Object.hasOwn(vendorTypes,value));
+  if(!capabilities.length) throw invalid('Choose at least one supplier capability.');
+  const email=string(body,'email',254);
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw invalid('Enter a valid contact email.');
+  const values=[string(body,'name',150,true),capabilities.join(','),url(body,'website'),
+    string(body,'contact_name',150),email,string(body,'phone',50),string(body,'region',120),
+    string(body,'notes',5000)||'',body.active==='1'];
+  if(key){
+    const result=await query(`UPDATE catalog_vendors SET name=?,capabilities=?,website=?,contact_name=?,email=?,phone=?,region=?,notes=?,active=? WHERE id=?`,[...values,key],db);
+    if(!result.affectedRows) throw invalid('Vendor not found.');
+    return key;
+  }
+  const result=await query(`INSERT INTO catalog_vendors(name,capabilities,website,contact_name,email,phone,region,notes,active) VALUES (?,?,?,?,?,?,?,?,?)`,values,db);
+  return result.insertId;
+}
+
 export function registerRepairKits(app,privatePage,protectedWrite){
   app.get(kitPath,privatePage,allowed,async(req,res)=>{
     const [kits,brands]=await Promise.all([
@@ -251,17 +268,7 @@ export function registerRepairKits(app,privatePage,protectedWrite){
     const key=id(req.body.id);
     const back=vendorPath+(key?'/'+key:'');
     try{
-      const capabilities=[...new Set([req.body.capability].flat())].filter(value=>Object.hasOwn(vendorTypes,value));
-      if(!capabilities.length) throw invalid('Choose at least one supplier capability.');
-      const email=string(req.body,'email',254);
-      if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw invalid('Enter a valid contact email.');
-      const values=[string(req.body,'name',150,true),capabilities.join(','),url(req.body,'website'),
-        string(req.body,'contact_name',150),email,string(req.body,'phone',50),string(req.body,'region',120),
-        string(req.body,'notes',5000)||'',req.body.active==='1'];
-      if(key){
-        const result=await query(`UPDATE catalog_vendors SET name=?,capabilities=?,website=?,contact_name=?,email=?,phone=?,region=?,notes=?,active=? WHERE id=?`,[...values,key]);
-        if(!result.affectedRows) throw invalid('Vendor not found.');
-      }else await query(`INSERT INTO catalog_vendors(name,capabilities,website,contact_name,email,phone,region,notes,active) VALUES (?,?,?,?,?,?,?,?,?)`,values);
+      await saveKitVendor(req.body,key);
       res.redirect(303,vendorPath);
     }catch(error){failure(error,res,back);}
   });

@@ -1,6 +1,7 @@
 import { query, transaction } from './db.mjs';
 import { model } from './catalog.mjs';
 import { definitions, saveCatalogRecord, updateRelated } from './catalog-admin.mjs';
+import { saveKitVendor, vendorPath, vendorTypes } from './repair-kits.mjs';
 
 const integer = (max=2147483647) => ({type:'integer',minimum:1,maximum:max});
 const text = (max=700) => ({type:'string',maxLength:max});
@@ -32,6 +33,7 @@ export const catalogInstructions = 'Use catalog_brands, catalog_series and catal
   'For a new model supply series_id, slug, model_number, name and HTTPS source, and set published true only with verified evidence. '+
   'For a new part supply model_id, part_number, name, part_type and HTTPS source, with a fitment specifying system and its exact HTTPS reference. '+
   'Use bulk_submit_models (25 max) or bulk_submit_parts (100 max) for atomic editions. dry_run validates and rolls back. '+
+  'Use add_kit_vendor to add a manufacturer, assembler, or supplier to the private kit vendor directory. Confirm the name and capabilities, omit unknown contact details, and use dry_run to validate a draft. '+
   'Use HTTPS manufacturer sources and retain serial, voltage and option distinctions. Do not mark fitment verified without exact evidence.';
 
 async function listBrands({after_id=0,limit=75}){
@@ -155,7 +157,23 @@ const once = fn => ({dry_run,...args}) => submit([args],dry_run,fn);
 const modelsInput={brand_id:integer(),series_id:integer(),record:modelFields};
 const partsInput={model_id:integer(),record:partFields};
 
+const kitVendorInput=object({
+  name:text(150),capabilities:array({type:'string',enum:Object.keys(vendorTypes)},4),
+  website:text(),contact_name:text(150),email:text(254),phone:text(50),region:text(120),notes:text(5000),active:bool,dry_run:bool,
+},['name','capabilities']);
+
+async function addKitVendor({capabilities,active=true,...record},db) {
+  try {
+    const id=await saveKitVendor({...formValues({...record,active}),capability:capabilities},null,db);
+    return {id,path:vendorPath+'/'+id};
+  } catch(error) {
+    if (error.code==='ER_DUP_ENTRY') throw invalid('A kit vendor already has this name. Review the existing entry in Kit vendors.');
+    throw error;
+  }
+}
+
 export const catalogTools=[
+  tool('add_kit_vendor','Add a private repair-kit vendor. Enter a name and known supplier capabilities. Optional fields record contact information and sourcing notes. Defaults to active. dry_run validates without adding a record.',kitVendorInput,once(addKitVendor),true),
   tool('catalog_usage','Read the catalog workflow, write requirements, and bulk limits.',object({}),async()=>({instructions:catalogInstructions,categories:await query('SELECT id,slug,name FROM categories ORDER BY name')})),
   tool('catalog_brands','List brands with manufacturer details, websites, logos, and published model counts. Follow next_after_id for every page.',object(page),listBrands),
   tool('catalog_series','List series for a brand ID with descriptions, photos, categories, and published model counts.',object({...page,brand_id:integer()},['brand_id']),listSeries),
