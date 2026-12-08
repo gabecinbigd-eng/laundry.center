@@ -132,6 +132,11 @@ export function registerMcpAccess(app,origin,privatePage,protectedWrite){
       const redirect=approvedCallback(row,req);
       return redirect?res.redirect(303,redirect):unavailable(res);
     }
+    // Chromium applies form-action to the redirect after the consent POST.
+    const redirect = callback(row.redirect_uri);
+    if (!redirect) return unavailable(res);
+    const policy = res.get('Content-Security-Policy');
+    res.set('Content-Security-Policy', policy.replace("form-action 'self'", "form-action 'self' " + redirect));
     res.page('Authorize catalog access',`<section class="section narrow"><h1>Authorize catalog access</h1>
       <p>${escape(row.label)} can read and edit LaundroCat catalog records for 30 days.</p>
       <form method="post" action="/catalog/mcp-consent/${req.params.request}">${csrf(req.user)}
