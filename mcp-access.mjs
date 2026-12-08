@@ -6,10 +6,12 @@ import { csrf, hidden } from './user-admin.mjs';
 
 const accessPath='/catalog/mcp-access';
 const scope='catalog:edit';
+const stableCallback='https://chatgpt.com/connector_platform_oauth_redirect';
 const opaque=value=>typeof value==='string' && /^[a-f0-9]{64}$/.test(value);
 const pkce=value=>typeof value==='string' && /^[A-Za-z0-9._~-]{43,128}$/.test(value);
 const admin=(req,res,next)=>req.user?.is_admin?next():res.sendStatus(403);
 const callback=value=>{
+  if (value===stableCallback) return stableCallback;
   const url=typeof value==='string' && value.length<=700?URL.parse(value):null;
   return url && ['https://chatgpt.com','https://chat.openai.com'].includes(url.origin) &&
     /^\/connector\/oauth(?:\/[a-zA-Z0-9_-]+)?\/?$/.test(url.pathname) &&
@@ -26,7 +28,7 @@ export function registerMcpAccess(app,origin,privatePage,protectedWrite){
     issuer:origin,authorization_endpoint:origin+'/oauth/authorize',token_endpoint:origin+'/oauth/token',
     response_types_supported:['code'],grant_types_supported:['authorization_code'],
     token_endpoint_auth_methods_supported:['client_secret_basic','client_secret_post'],code_challenge_methods_supported:['S256'],
-    scopes_supported:[scope],
+    scopes_supported:[scope],authorization_response_iss_parameter_supported:true,
   }));
   app.get(accessPath,privatePage,admin,async(req,res)=>{
     const [clients,tokens]=await Promise.all([
@@ -36,10 +38,10 @@ export function registerMcpAccess(app,origin,privatePage,protectedWrite){
     res.page('MCP access',`<section class="section"><h1>MCP access</h1><p><a href="/catalog">Catalog</a></p>
       <p>Server URL <code>${escape(resource)}</code></p>
       <div class="grid two"><section class="panel"><h2>ChatGPT OAuth</h2>
-        <p>Register the callback URL shown by ChatGPT. Copy the client ID and secret into the connector’s OAuth settings, then sign in as a LaundroCat Admin to approve catalog access.</p>
+        <p>Use the prefilled ChatGPT callback URL unless your connector supplies a different one. Copy the client ID and secret into the connector’s OAuth settings, then sign in as a LaundroCat Admin to approve catalog access.</p>
         <form class="stack" method="post" action="${accessPath}">${csrf(req.user)}${hidden('action','client')}
         <label>Connection name<input name="label" maxlength="100" required></label>
-        <label>ChatGPT callback URL<input type="url" name="redirect" maxlength="700" required></label><button>Register connection</button></form>
+        <label>ChatGPT callback URL<input type="url" name="redirect" maxlength="700" value="${stableCallback}" required></label><button>Register connection</button></form>
         ${clients.length?`<ul>${clients.map(client=>`<li>${escape(client.label)}<small>${escape(client.redirect_uri)}</small>
           <form method="post" action="${accessPath}">${csrf(req.user)}${hidden('action','revoke-client')}${hidden('key',client.client_id)}<button>Revoke connection</button></form></li>`).join('')}</ul>`:''}
       </section><section class="panel"><h2>Bearer-token clients</h2><p>Create a 30-day catalog editor token for Codex or the Responses API.</p>
@@ -120,6 +122,7 @@ export function registerMcpAccess(app,origin,privatePage,protectedWrite){
         WHERE a.request_hash=? AND a.code_hash IS NULL AND a.expires_at>UTC_TIMESTAMP() FOR UPDATE`,[requestHash],db);
       if (!row) return null;
       const uri=new URL(row.redirect_uri);
+      uri.searchParams.set('iss',origin);
       if (row.state) uri.searchParams.set('state',row.state);
       if (req.body.decision==='deny'){
         await query('DELETE FROM catalog_mcp_authorizations WHERE request_hash=?',[requestHash],db);
