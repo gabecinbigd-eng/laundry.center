@@ -7,7 +7,7 @@ export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => (
 
 const link = (href, label, classes = '') => `<a class="${classes}" href="${escape(href)}">${escape(label)}</a>`;
 const modelPath = slug => '/equipment/' + encodeURIComponent(slug);
-const nextPage = path => typeof path === 'string' && /^\/(?:ask(?:\?model=[a-z0-9-]+)?|equipment\/[a-z0-9-]+|catalog\/parts\/[1-9]\d{0,9}|workspace\/invite\/[a-f0-9]{64}|workspace)$/.test(path) ? path : '/workspace';
+const nextPage = path => typeof path === 'string' && /^\/(?:ask(?:\?model=[a-z0-9-]+)?|equipment\/[a-z0-9-]+|catalog\/mcp-consent\/[a-f0-9]{64}|catalog\/parts\/[1-9]\d{0,9}|workspace\/invite\/[a-f0-9]{64}|workspace)$/.test(path) ? path : '/workspace';
 export { nextPage };
 const csrf = user => `<input type="hidden" name="csrf" value="${escape(user.csrf)}">`;
 const formModel = (record, user) => csrf(user) + `<input type="hidden" name="model" value="${record.id}">`;
@@ -77,7 +77,14 @@ export function catalog(groups, results, term, category, lookup) {
   const selectedBrand = lookup.directory.find(row=>row.id===lookup.brandId);
   const selectedSeries = lookup.series.find(row=>row.id===lookup.seriesId);
   return `<section class="section"><p class="eyebrow">Equipment reference</p><h1>Equipment catalog</h1>
-  ${lookup.user?.is_admin ? `<p>${link('/catalog/admin','Catalog administration','button')}</p>` : ''}
+  ${lookup.user?.is_admin ? `<div class="section-title catalog-admin-actions">
+    ${link('/catalog/admin/brands/new','+ Add brand','button outline')}
+    ${link('/catalog/admin/series/new'+(selectedBrand?'?brand='+selectedBrand.id:''),'+ Add series','button outline')}
+    ${link('/catalog/admin/models/new'+(selectedSeries?'?series='+selectedSeries.id:''),'+ Add model','button outline')}
+    ${link('/catalog/admin','Catalog administration')} ${link('/catalog/mcp-access','MCP access')}
+  </div>` : ''}
+  ${selectedBrand?.logo_url ? `<img class="catalog-identity-image" src="${escape(selectedBrand.logo_url)}" alt="${escape(selectedBrand.name)} logo" referrerpolicy="no-referrer">` : ''}
+  ${selectedSeries?.picture_url ? `<img class="catalog-identity-image" src="${escape(selectedSeries.picture_url)}" alt="${escape(selectedSeries.name)}" referrerpolicy="no-referrer">` : ''}
   ${canViewParts(lookup.user) ? `<p>${link('/catalog/parts','Browse parts and kits')}</p>` : ''}
   ${selectedBrand?.description ? `<p>${escape(selectedBrand.description)} ${source({url:selectedBrand.website},'Manufacturer website')}</p>` : ''}
   ${selectedSeries?.description ? `<p>${escape(selectedSeries.description)} ${source({url:selectedSeries.website},'Series website')}</p>` : ''}

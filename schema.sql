@@ -215,3 +215,23 @@ CREATE TABLE IF NOT EXISTS workspace_invites (
  email VARCHAR(254) NOT NULL, role ENUM('guest','staff','accountant','manager','owner') NOT NULL,
  created_by INT NOT NULL REFERENCES users(id), expires_at DATETIME NOT NULL, INDEX(expires_at)
 );
+ALTER TABLE brands ADD COLUMN IF NOT EXISTS logo_url VARCHAR(700) NULL,
+ ADD COLUMN IF NOT EXISTS manufacturer VARCHAR(160) NULL;
+ALTER TABLE series ADD COLUMN IF NOT EXISTS picture_url VARCHAR(700) NULL;
+CREATE TABLE IF NOT EXISTS catalog_mcp_tokens (
+ token_hash CHAR(64) PRIMARY KEY, label VARCHAR(100) NOT NULL,
+ user_id INT NOT NULL REFERENCES users(id), expires_at DATETIME NOT NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX(user_id)
+);
+CREATE TABLE IF NOT EXISTS catalog_mcp_clients (
+ client_id CHAR(64) PRIMARY KEY, secret_hash CHAR(64) NOT NULL,
+ label VARCHAR(100) NOT NULL, redirect_uri VARCHAR(700) NOT NULL,
+ created_by INT NOT NULL REFERENCES users(id)
+);
+ALTER TABLE catalog_mcp_tokens ADD COLUMN IF NOT EXISTS client_id CHAR(64) NULL REFERENCES catalog_mcp_clients(client_id);
+CREATE TABLE IF NOT EXISTS catalog_mcp_authorizations (
+ request_hash CHAR(64) PRIMARY KEY, client_id CHAR(64) NOT NULL REFERENCES catalog_mcp_clients(client_id),
+ challenge CHAR(43) NOT NULL, state VARCHAR(512) NOT NULL,
+ user_id INT NULL REFERENCES users(id), code_hash CHAR(64) NULL UNIQUE, expires_at DATETIME NOT NULL,
+ INDEX(expires_at)
+);

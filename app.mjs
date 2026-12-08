@@ -12,6 +12,7 @@ import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts } from './permissions.mjs';
 import { registerUserAdmin } from './user-admin.mjs';
+import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
 
 const app = express();
@@ -33,9 +34,9 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
+app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,origin));
 app.use(express.json({ limit: '24kb' }));
 app.use(express.urlencoded({ extended: false, limit: '24kb' }));
-app.all('/mcp', (req, res) => handleMcp(req, res, origin));
 app.get('/healthz', async (req, res) => {
   await query('SELECT COUNT(*) FROM industries');
   res.json({ status: 'ok', service: 'laundrocat' });
@@ -64,6 +65,7 @@ const protectedWrite = (req, res, next) => {
 
 registerUserAdmin(app, privatePage, protectedWrite);
 registerCatalogAdmin(app, privatePage, protectedWrite);
+registerMcpAccess(app, origin, privatePage, protectedWrite);
 
 const startSession = async (res, user, org, next) => {
   const token = random();

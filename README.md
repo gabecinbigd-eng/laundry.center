@@ -1,6 +1,6 @@
 # LaundroCat
 
-LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.2, Express and MariaDB 10.11 or later. The catalog serves HTML with canonical URLs, product markup and a sitemap. Customers can register equipment, track basic work orders, and save rebuild kits from documented parts. The private Q&A uses published catalog evidence. The read-only MCP endpoint exposes that same public catalog to authorized clients.
+LaundroCat is a commercial laundry catalog and workspace. It runs on Node 24.22.2, Express and MariaDB 10.11 or later. The catalog serves HTML with canonical URLs, product markup and a sitemap. Customers can register equipment, track basic work orders, and save rebuild kits from documented parts. The private Q&A uses published catalog evidence. The MCP endpoint exposes published catalog records and accepts catalog edits from an authorized Admin connection.
 
 ## Local setup
 
@@ -56,9 +56,14 @@ Model pages display OEM image links, model attributes, technical documents and p
 
 Set `OPENAI_API_KEY` and `OPENAI_MODEL` to enable signed-in Q&A. Users can choose a model from its model page or include an exact model number in a question. The provider receives the question and public catalog evidence. Questions should exclude private data. Document links identify available documents. The app does not fetch or index manufacturer documents. The Q&A limit is ten questions per user per hour.
 
-Set a random `MCP_TOKEN` of at least 32 characters for the stateless Streamable HTTP endpoint at `/mcp`. Configure the client to send `Authorization: Bearer <token>` and accept JSON and event streams. It exposes `search_catalog` and `get_model` and returns JSON. This endpoint supports private bearer-token clients. OAuth discovery and public integration approval are future work. See the [MCP Streamable HTTP specification](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) and [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create).
+The stateless Streamable HTTP server is at `/mcp`. The existing `MCP_TOKEN` grants read access. In **Catalog → MCP access**, an Admin can create or revoke a 30-day editor token for a bearer-token client. For ChatGPT, create a custom MCP plugin with OAuth, register the callback URL shown by ChatGPT in the LaundroCat MCP access page, and enter the generated client ID and secret in the plugin settings. Follow the browser sign-in to authorize the individual connection. OAuth access expires after 30 days and can be reauthorized. The server publishes OAuth discovery, uses PKCE, and restricts editing credentials to current Admin accounts. See the [OpenAI custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
-Public API endpoints are `GET /api/catalog/search?q=&category=` and `GET /api/catalog/models/:slug`. Search returns at most 40 models. Use `/sitemap.xml` to discover published canonical pages.
+- `catalog_usage` gives the tool workflow and equipment category IDs.
+- `catalog_brands`, `catalog_series`, `catalog_models`, and `catalog_model_parts` return published data. For exhaustive lists, pass the result’s `next_after_id` as the next request’s `after_id` until it is null. Unresearched images and manufacturer fields may be null.
+- `add_edit_brand`, `add_edit_series`, `add_edit_model`, and `add_edit_part` create when no record ID is supplied and patch existing records when an ID is supplied. Resolve the parent IDs from the catalog first. A new model needs a model number, name, slug, and HTTPS source. A new part needs an OEM number, name, type, HTTPS source, and fitment evidence for its specified model. Specify `published: true` and `fitment.verified: true` only when appropriate.
+- `bulk_submit_models` takes up to 25 models and `bulk_submit_parts` takes up to 100 parts per request. One failed row rolls back the batch. Use `dry_run: true` to validate first. Requests may be up to 256 KiB. The tool schemas describe the fields and related records allowed for each edit.
+
+For bearer-token API clients, set `server_url` to the LaundroCat MCP URL and provide the editor token in the client’s authorization setting. Keep the token out of chat messages and source control. See the [OpenAI Responses API MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp).
 
 ## cPanel deployment
 

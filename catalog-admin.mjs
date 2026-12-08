@@ -6,10 +6,10 @@ import { canViewParts } from './permissions.mjs';
 const field = (label, max, type = 'text') => ({label,max,type});
 const brand = field('Brand',0,'brands');
 const series = field('Series',0,'series');
-const definitions = {
-  brands: {name:field('Brand name',120),description:field('Description (optional)',4000,'textarea'),website:field('Website (optional)',700,'url')},
+export const definitions = {
+  brands: {name:field('Brand name',120),description:field('Description (optional)',4000,'textarea'),website:field('Website (optional)',700,'url'),manufacturer:field('Manufacturer (optional)',160,'optional'),logo_url:field('Logo URL (optional)',700,'url')},
   series: {brand_id:brand,category_id:field('Equipment category',0,'categories'),name:field('Series name',120),
-    description:field('Description (optional)',4000,'textarea'),website:field('Website (optional)',700,'url')},
+    description:field('Description (optional)',4000,'textarea'),website:field('Website (optional)',700,'url'),picture_url:field('Picture URL (optional)',700,'url')},
   models: {series_id:series,slug:field('Page slug',140),model_number:field('Model number',120),name:field('Model name',160),
     summary:field('Description',5000,'textarea'),attributes:field('Specifications (JSON object with text values)',8000,'json'),published:field('Published',0,'boolean')},
   parts: {brand_id:brand,part_number:field('Part number',120),name:field('Part name',160),description:field('Description',5000,'textarea'),
@@ -28,7 +28,7 @@ const safeUrl = value => {
 };
 const href = (url,label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" rel="noopener noreferrer">${esc(label)}</a>` : '';
 const partLink = (partId,label) => `<a href="/catalog/parts/${partId}">${esc(label)}</a>`;
-const menu = () => `<p><a href="/catalog">Catalog</a> · ${Object.entries(labels).map(([key,label]) =>
+const menu = () => `<p><a href="/catalog">Catalog</a> · <a href="/catalog/mcp-access">MCP access</a> · ${Object.entries(labels).map(([key,label]) =>
   `<a href="/catalog/admin/${key}">${label}</a>`).join(' · ')}</p>`;
 const helpers = {
   brands: 'SELECT id,name FROM brands ORDER BY name',
@@ -55,7 +55,7 @@ function renderField(name, config, value, options) {
     : type==='boolean' ? checkbox(name,value)
     : type==='url' ? `<input name="${name}" type="url" maxlength="${max}" value="${esc(value)}">`
     : ['textarea','json'].includes(type) ? `<textarea name="${name}" maxlength="${max}">${esc(type==='json' && typeof value==='object' ? JSON.stringify(value,null,2) : value)}</textarea>`
-    : `<input name="${name}" maxlength="${max}" value="${esc(value)}" required>`;
+    : `<input name="${name}" maxlength="${max}" value="${esc(value)}" ${type==='optional'?'':'required'}>`;
   return `<label>${label}${control}</label>`;
 }
 function fieldValue(body,name,config) {
@@ -65,6 +65,7 @@ function fieldValue(body,name,config) {
     return value;
   }
   if (config.type==='boolean') return body[name]==='1';
+  if (typeof body[name]==='string' && body[name].trim().length>config.max) throw reject(config.label+' exceeds the maximum length.');
   const value = read(body,name,config.max);
   if (config.type==='url') {
     if (value && !safeUrl(value)) throw reject('Use an HTTPS website URL.');
@@ -179,7 +180,7 @@ async function partRelations(key, publishedOnly=false) {
   return {manufacturers,prices,components,kits};
 }
 
-async function updateRelated(type,key,body,db) {
+export async function updateRelated(type,key,body,db) {
   const item=id(body.key);
   const model=type==='models';
   const part=type==='parts';
@@ -292,6 +293,30 @@ async function updateRelated(type,key,body,db) {
   } else throw reject('This action is unavailable on the selected record.');
 }
 
+export async function saveCatalogRecord(type,key,body,db) {
+  const columns=Object.keys(definitions[type]);
+  const values=columns.map(name=>fieldValue(body,name,definitions[type][name]));
+  if (key) {
+    const [row]=await query(`SELECT id FROM ${type} WHERE id=? FOR UPDATE`,[key],db);
+    if (!row) throw reject('Catalog record not found.');
+  }
+  if (type==='parts' && key) {
+    const isKit=values[columns.indexOf('is_kit')];
+    const [conflict]=await query(`SELECT kit_id FROM catalog_kit_components WHERE ${isKit?'part_id':'kit_id'}=? LIMIT 1`,[key],db);
+    if (conflict) throw reject('This change conflicts with an existing kit component.');
+  }
+  if (['models','parts'].includes(type)) {
+    columns.push('source_id');
+    values.push(await sourceId(body.source,db));
+  }
+  if (key) {
+    await query(`UPDATE ${type} SET ${columns.map(name=>name+'=?').join(',')} WHERE id=?`,[...values,key],db);
+    return key;
+  }
+  const result=await query(`INSERT INTO ${type} (${columns.join(',')}) VALUES (${values.map(()=>'?').join(',')})`,values,db);
+  return result.insertId;
+}
+
 const failure = (error,res,back) => {
   const message=error.validation?error.message
     : error.code==='ER_DUP_ENTRY'?'A record already uses that name or identifier.'
@@ -370,7 +395,7 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
     const key=id(entry);
     if (!key && entry!=='new') return res.sendStatus(404);
     const sourced=['models','parts'].includes(type);
-    const [record]=key?await query(`SELECT t.*${sourced?',s.url':''} FROM ${type} t ${sourced?'JOIN sources s ON s.id=t.source_id':''} WHERE t.id=?`,[key]):[{}];
+    const [record]=key?await query(`SELECT t.*${sourced?',s.url':''} FROM ${type} t ${sourced?'JOIN sources s ON s.id=t.source_id':''} WHERE t.id=?`,[key]):[{brand_id:id(req.query.brand),series_id:id(req.query.series)}];
     if (!record) return res.sendStatus(404);
     const options=Object.fromEntries(await Promise.all([...new Set(Object.values(definitions[type]).map(item=>item.type).filter(value=>helpers[value]))]
       .map(async value=>[value,await query(helpers[value])])));
@@ -390,29 +415,7 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
     if (!key && entry!=='new') return res.sendStatus(404);
     const path='/catalog/admin/'+type+'/';
     try {
-      const saved=await transaction(async db=>{
-        const columns=Object.keys(definitions[type]);
-        const values=columns.map(name=>fieldValue(req.body,name,definitions[type][name]));
-        if (key) {
-          const [row]=await query(`SELECT id FROM ${type} WHERE id=? FOR UPDATE`,[key],db);
-          if (!row) throw reject('Catalog record not found.');
-        }
-        if (type==='parts' && key) {
-          const isKit=values[columns.indexOf('is_kit')];
-          const [conflict]=await query(`SELECT kit_id FROM catalog_kit_components WHERE ${isKit?'part_id':'kit_id'}=? LIMIT 1`,[key],db);
-          if (conflict) throw reject('This change conflicts with an existing kit component.');
-        }
-        if (['models','parts'].includes(type)) {
-          columns.push('source_id');
-          values.push(await sourceId(req.body.source,db));
-        }
-        if (key) {
-          await query(`UPDATE ${type} SET ${columns.map(name=>name+'=?').join(',')} WHERE id=?`,[...values,key],db);
-          return key;
-        }
-        const result=await query(`INSERT INTO ${type} (${columns.join(',')}) VALUES (${values.map(()=>'?').join(',')})`,values,db);
-        return result.insertId;
-      });
+      const saved=await transaction(db=>saveCatalogRecord(type,key,req.body,db));
       res.redirect(303,path+saved);
     } catch(error) { failure(error,res,path+entry); }
   });

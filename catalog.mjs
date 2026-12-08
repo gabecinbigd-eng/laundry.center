@@ -21,12 +21,12 @@ export function search(term = '', category = '', brandId = null, seriesId = null
   [category, category, brandId, brandId, seriesId, seriesId, pattern, pattern, term.trim()]);
 }
 
-export async function model(slug) {
+export async function model(slug, {includeParts = true} = {}) {
   const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
     WHERE m.slug=? AND m.published=1`, [slug]);
   if (!record) return null;
   const [parts, documents, serialRanges, photos, maintenance, risks] = await Promise.all([
-    fitments(record.id),
+    includeParts ? fitments(record.id) : [],
     query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
       JOIN sources s ON s.id=d.source_id
       WHERE EXISTS (SELECT 1 FROM model_documents x WHERE x.document_id=d.id AND x.model_id=?)
@@ -98,19 +98,19 @@ export async function modelsInQuestion(question) {
 }
 
 export function brands() {
-  return query(`SELECT b.id,b.name,b.description,b.website,p.coverage,s.url,s.title FROM brands b
+  return query(`SELECT b.id,b.name,b.description,b.website,b.logo_url,b.manufacturer,p.coverage,s.url,s.title FROM brands b
     LEFT JOIN brand_profiles p ON p.brand_id=b.id LEFT JOIN sources s ON s.id=p.source_id
     ORDER BY b.name`);
 }
 
 export function seriesForBrand(brandId) {
-  return query(`SELECT MIN(se.id) AS id,se.name,MAX(se.description) AS description,MAX(se.website) AS website,COUNT(DISTINCT m.id) AS model_count,
+  return query(`SELECT MIN(se.id) AS id,se.name,MAX(se.description) AS description,MAX(se.website) AS website,MAX(se.picture_url) AS picture_url,COUNT(DISTINCT m.id) AS model_count,
     MAX(s.url) AS source_url,MAX(ss.kind) AS source_kind
     FROM series se
     LEFT JOIN models m ON m.series_id=se.id AND m.published=1
     LEFT JOIN series_sources ss ON ss.series_id=se.id LEFT JOIN sources s ON s.id=ss.source_id
     WHERE se.brand_id=?
-    GROUP BY se.name HAVING COUNT(DISTINCT m.id)>0 OR COUNT(ss.source_id)>0
+    GROUP BY se.name HAVING COUNT(DISTINCT m.id)>0 OR COUNT(ss.source_id)>0 OR MAX(se.website) IS NOT NULL OR MAX(se.description) IS NOT NULL
     ORDER BY se.name`, [brandId]);
 }
 

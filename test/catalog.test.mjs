@@ -46,5 +46,12 @@ test('MCP validates origins and authenticates before returning tool schemas', as
   assert.equal(await handleMcp(req, res, 'https://catalog.test'), 401);
   req.headers.authorization = 'Bearer ' + process.env.MCP_TOKEN;
   const response = await handleMcp(req, res, 'https://catalog.test');
-  assert.deepEqual(response.result.tools.map(tool => tool.name), ['search_catalog', 'get_model']);
+  assert.deepEqual(response.result.tools.map(tool => tool.name), [
+    'search_catalog','get_model','catalog_usage','catalog_brands','catalog_series','catalog_models','catalog_model_parts',
+  ]);
+  req.body.method = 'tools/call';
+  req.body.params = {name:'add_edit_brand',arguments:{record:{name:'Denied'}}};
+  assert.match((await handleMcp(req,res,'https://catalog.test')).error.message,/editor credential/);
+  req.body.params = {name:'catalog_models',arguments:{brand_id:'1'}};
+  assert.match((await handleMcp(req,res,'https://catalog.test')).error.message,/Invalid tool arguments/);
 });
