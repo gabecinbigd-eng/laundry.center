@@ -25,7 +25,7 @@ export async function model(slug) {
   const [record] = await query(`SELECT ${modelFields},m.series_id ${models}
     WHERE m.slug=? AND m.published=1`, [slug]);
   if (!record) return null;
-  const [parts, documents, serialRanges, photos, maintenance] = await Promise.all([
+  const [parts, documents, serialRanges, photos, maintenance, risks] = await Promise.all([
     fitments(record.id),
     query(`SELECT DISTINCT d.id,d.kind,s.title,s.url,s.verified_on FROM documents d
       JOIN sources s ON s.id=d.source_id
@@ -38,14 +38,16 @@ export async function model(slug) {
       JOIN sources s ON s.id=media.source_id WHERE media.model_id=?`, [record.id]),
     query(`SELECT x.task,x.cadence,x.guidance,s.url,s.title FROM model_maintenance x
       JOIN sources s ON s.id=x.source_id WHERE x.model_id=? ORDER BY x.sort_order,x.task`, [record.id]),
+    query(`SELECT r.title,r.details,s.url FROM catalog_risks r JOIN sources s ON s.id=r.source_id
+      WHERE r.model_id=? ORDER BY r.id`,[record.id]),
   ]);
-  return { ...record, parts, documents, serialRanges, maintenance, image: photos[0] || null };
+  return { ...record, parts, documents, serialRanges, maintenance, risks, image: photos[0] || null };
 }
 
 function fitments(modelId, db) {
   return query(`SELECT f.id,f.part_id,p.part_number,p.name,p.description,p.part_type,
     f.quantity,f.serial_from,f.serial_to,f.part_system,f.application_note,f.kit_eligible,
-    s.title,s.url,s.verified_on,pm.asset_path AS image_asset,ms.url AS image_url,COALESCE(pm.label,ms.title) AS image_title,ds.url AS diagram_url FROM fitments f JOIN parts p ON p.id=f.part_id
+    s.title,s.url,s.verified_on,COALESCE(pm.asset_path,pm.preview_url) AS image_asset,ms.url AS image_url,COALESCE(pm.label,ms.title) AS image_title,ds.url AS diagram_url FROM fitments f JOIN parts p ON p.id=f.part_id
     JOIN sources s ON s.id=f.source_id
     LEFT JOIN part_media pm ON pm.part_id=p.id LEFT JOIN sources ms ON ms.id=pm.source_id
     LEFT JOIN sources ds ON ds.id=f.diagram_source_id
@@ -96,13 +98,13 @@ export async function modelsInQuestion(question) {
 }
 
 export function brands() {
-  return query(`SELECT b.id,b.name,p.coverage,s.url,s.title FROM brands b
+  return query(`SELECT b.id,b.name,b.description,b.website,p.coverage,s.url,s.title FROM brands b
     LEFT JOIN brand_profiles p ON p.brand_id=b.id LEFT JOIN sources s ON s.id=p.source_id
     ORDER BY b.name`);
 }
 
 export function seriesForBrand(brandId) {
-  return query(`SELECT MIN(se.id) AS id,se.name,COUNT(DISTINCT m.id) AS model_count,
+  return query(`SELECT MIN(se.id) AS id,se.name,MAX(se.description) AS description,MAX(se.website) AS website,COUNT(DISTINCT m.id) AS model_count,
     MAX(s.url) AS source_url,MAX(ss.kind) AS source_kind
     FROM series se
     LEFT JOIN models m ON m.series_id=se.id AND m.published=1

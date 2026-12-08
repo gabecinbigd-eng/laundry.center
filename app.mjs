@@ -1,6 +1,6 @@
 import express from 'express';
 import { fileURLToPath } from 'node:url';
-import { query } from './db.mjs';
+import { query, transaction } from './db.mjs';
 import { categories, search, model, saveKit, allSlugs, brands, seriesForBrand, modelChoices, serialSuggestions } from './catalog.mjs';
 import { currentUser, digest, random, passwordHash, safeEqual, withinLimit } from './auth.mjs';
 import { answerQuestion } from './ai.mjs';
@@ -10,6 +10,9 @@ import { listLocations, findLocation, readLocation, saveLocation } from './locat
 import { addDevice } from './devices.mjs';
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
+import { canOperate, canManageLocations, canViewParts } from './permissions.mjs';
+import { registerUserAdmin } from './user-admin.mjs';
+import { registerCatalogAdmin } from './catalog-admin.mjs';
 
 const app = express();
 const origin = new URL(process.env.PUBLIC_URL || 'http://localhost:3000').origin;
@@ -23,7 +26,7 @@ const positiveId = value => typeof value === 'string' && /^[1-9]\d{0,9}$/.test(v
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.set({
-    'Content-Security-Policy': "default-src 'self'; img-src 'self' https://media.us.lg.com https://images.thdstatic.com https://continental-laundry.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    'Content-Security-Policy': "default-src 'self'; img-src 'self' https:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
   });
@@ -58,6 +61,47 @@ const protectedWrite = (req, res, next) => {
   if (!req.user || !safeEqual(req.body?.csrf, req.user.csrf)) return res.sendStatus(403);
   next();
 };
+
+registerUserAdmin(app, privatePage, protectedWrite);
+registerCatalogAdmin(app, privatePage, protectedWrite);
+
+const startSession = async (res, user, org, next) => {
+  const token = random();
+  await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',
+    [digest(token), user, org, random()]);
+  res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
+};
+
+app.get('/signup', (req,res) => {
+  res.set({ 'Cache-Control':'no-store','X-Robots-Tag':'noindex' });
+  res.page('Create a guest account',view.signup('',view.nextPage(req.query.next)));
+});
+app.post('/signup', async (req,res) => {
+  if (req.headers.origin !== origin) return res.sendStatus(403);
+  res.set('Cache-Control','no-store');
+  const email = input(req.body?.email,254).toLowerCase();
+  const organization = input(req.body?.organization,150);
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  const next = view.nextPage(req.body.next);
+  const fail = (status,message) => res.status(status).page('Create a guest account',view.signup(message,next));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !organization || password.length < 12 || password.length > 512) {
+    return fail(422,'Enter an email, workspace name, and a password of at least 12 characters.');
+  }
+  if (!(await withinLimit('signup:ip:'+req.ip,20,3600))) return fail(429,'Try again later.');
+  try {
+    const hash = passwordHash(password);
+    const created = await transaction(async db => {
+      const user = await query('INSERT INTO users(email,password_hash) VALUES (?,?)',[email,hash],db);
+      const org = await query('INSERT INTO organizations(name) VALUES (?)',[organization],db);
+      await query("INSERT INTO memberships (user_id,org_id,role) VALUES (?,?,'guest')",[user.insertId,org.insertId],db);
+      return {user:user.insertId,org:org.insertId};
+    });
+    await startSession(res,created.user,created.org,next);
+  } catch(error) {
+    if (error.code!=='ER_DUP_ENTRY') throw error;
+    return fail(409,'This email already has an account. Sign in to continue.');
+  }
+});
 
 app.get('/', async (req, res) => {
   const [groups, directory] = await Promise.all([categories(), brands()]);
@@ -143,16 +187,14 @@ app.post('/login', async (req, res) => {
     JOIN memberships m ON m.user_id=u.id WHERE u.email=? ORDER BY m.org_id LIMIT 1`, [email]);
   const hash = passwordHash(password, user?.password_hash.split(':')[0] || 'unused');
   if (!safeEqual(hash, user?.password_hash)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next));
-  const token = random();
-  await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',
-    [digest(token), user.id, user.org_id, random()]);
-  res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
+  await startSession(res,user.id,user.org_id,next);
 });
 app.post('/logout', protectedWrite, async (req, res) => {
   await query('DELETE FROM sessions WHERE token_hash=?', [req.user.tokenHash]);
   res.clearCookie('lc_session', cookie).redirect(303, '/');
 });
 app.get('/workspace', privatePage, async (req, res) => {
+  if (!canViewParts(req.user)) return res.page('Guest workspace',view.workspace(req.user,[],[],[],[]));
   const org = req.user.org_id;
   const [assets, kits, history, locations] = await Promise.all([
     query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.slug,
@@ -172,7 +214,7 @@ app.get('/workspace', privatePage, async (req, res) => {
   ]);
   res.page('Workspace', view.workspace(req.user, assets, kits, history, locations));
 });
-const ownerOnly = (req, res, next) => req.user?.role === 'owner' ? next() : res.sendStatus(403);
+const ownerOnly = (req, res, next) => canManageLocations(req.user) ? next() : res.sendStatus(403);
 
 app.get('/workspace/locations/new', privatePage, ownerOnly, (req, res) => {
   res.page('Add location', view.locationEditor(req.user));
@@ -202,14 +244,14 @@ app.post('/workspace/assets/location', protectedWrite, ownerOnly, async (req, re
   res.redirect(303, '/workspace#fleet');
 });
 app.post('/workspace/issues', protectedWrite, async (req, res) => {
-  if (req.user.role === 'catalog_manager') return res.sendStatus(403);
+  if (!canOperate(req.user)) return res.sendStatus(403);
   const asset = input(req.body.asset, 12);
   const summary = input(req.body.summary, 200);
   if (!summary || !/^\d+$/.test(asset) || !(await reportIssue(req.user, asset, summary))) return res.sendStatus(422);
   res.redirect(303, '/workspace');
 });
 app.post('/workspace/orders', protectedWrite, async (req, res) => {
-  if (req.user.role === 'catalog_manager') return res.sendStatus(403);
+  if (!canOperate(req.user)) return res.sendStatus(403);
   const id = input(req.body.order, 12);
   if (!/^\d+$/.test(id) || !(await advanceOrder(req.user, id, input(req.body.status, 20), input(req.body.note, 1000)))) {
     return res.sendStatus(422);
@@ -217,6 +259,7 @@ app.post('/workspace/orders', protectedWrite, async (req, res) => {
   res.redirect(303, '/workspace');
 });
 app.get('/workspace/assets/new', privatePage, async (req, res) => {
+  if (!canOperate(req.user)) return res.sendStatus(403);
   const brandId = positiveId(req.query.brand);
   const seriesId = positiveId(req.query.series);
   const [locations, directory, availableSeries] = await Promise.all([
@@ -227,6 +270,7 @@ app.get('/workspace/assets/new', privatePage, async (req, res) => {
 });
 
 app.post('/workspace/assets', protectedWrite, async (req, res) => {
+  if (!canOperate(req.user)) return res.sendStatus(403);
   const serial = serialInput(req.body.serial);
   const location = positiveId(req.body.location);
   const modelId = positiveId(req.body.model);
@@ -249,7 +293,7 @@ app.post('/workspace/assets', protectedWrite, async (req, res) => {
   res.redirect(303, '/workspace#fleet');
 });
 app.post('/workspace/kits', protectedWrite, async (req, res) => {
-  if (req.user.role === 'catalog_manager') return res.sendStatus(403);
+  if (!canOperate(req.user)) return res.sendStatus(403);
   const name = input(req.body.name, 150);
   const serial = input(req.body.serial, 64);
   const modelId = Number(req.body.model);
@@ -268,6 +312,7 @@ app.get('/ask', async (req, res) => {
   res.page('Ask the catalog', view.ask(req.user, record));
 });
 app.post('/api/questions', protectedWrite, async (req, res) => {
+  if (!canViewParts(req.user)) return res.sendStatus(403);
   res.set('Cache-Control', 'no-store');
   const question = input(req.body.question, 600);
   if (!question) return res.status(422).json({ error: 'Enter a question.' });

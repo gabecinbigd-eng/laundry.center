@@ -182,3 +182,36 @@ CREATE TABLE IF NOT EXISTS model_maintenance (
  guidance VARCHAR(500) NOT NULL, source_id INT NOT NULL REFERENCES sources(id), sort_order INT NOT NULL,
  PRIMARY KEY(model_id,task)
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE memberships MODIFY role ENUM('owner','technician','engineer','catalog_manager','guest','staff','accountant','manager') NOT NULL;
+ALTER TABLE brands ADD COLUMN IF NOT EXISTS description TEXT NULL,
+ ADD COLUMN IF NOT EXISTS website VARCHAR(700) NULL;
+ALTER TABLE series ADD COLUMN IF NOT EXISTS description TEXT NULL,
+ ADD COLUMN IF NOT EXISTS website VARCHAR(700) NULL;
+ALTER TABLE parts ADD COLUMN IF NOT EXISTS is_kit BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE part_media ADD COLUMN IF NOT EXISTS preview_url VARCHAR(700) NULL;
+CREATE TABLE IF NOT EXISTS catalog_risks (
+ id INT PRIMARY KEY AUTO_INCREMENT, model_id INT NOT NULL REFERENCES models(id),
+ title VARCHAR(140) NOT NULL, details TEXT NOT NULL, source_id INT NOT NULL REFERENCES sources(id)
+);
+CREATE TABLE IF NOT EXISTS part_manufacturers (
+ part_id INT NOT NULL REFERENCES parts(id), brand_id INT NOT NULL REFERENCES brands(id),
+ manufacturer_number VARCHAR(120) NOT NULL, PRIMARY KEY(part_id,brand_id)
+);
+CREATE TABLE IF NOT EXISTS catalog_kit_components (
+ kit_id INT NOT NULL REFERENCES parts(id), part_id INT NOT NULL REFERENCES parts(id),
+ quantity SMALLINT UNSIGNED NOT NULL, PRIMARY KEY(kit_id,part_id),
+ CHECK (kit_id <> part_id), CHECK (quantity > 0)
+);
+CREATE TABLE IF NOT EXISTS part_prices (
+ id INT PRIMARY KEY AUTO_INCREMENT, part_id INT NOT NULL REFERENCES parts(id),
+ supplier VARCHAR(150) NOT NULL, amount DECIMAL(13,2) UNSIGNED NOT NULL,
+ currency CHAR(3) NOT NULL, observed_on DATE NOT NULL, source_id INT NULL REFERENCES sources(id),
+ INDEX(part_id,observed_on)
+);
+CREATE TABLE IF NOT EXISTS workspace_invites (
+ token_hash CHAR(64) PRIMARY KEY, org_id INT NOT NULL REFERENCES organizations(id),
+ email VARCHAR(254) NOT NULL, role ENUM('guest','staff','accountant','manager','owner') NOT NULL,
+ created_by INT NOT NULL REFERENCES users(id), expires_at DATETIME NOT NULL, INDEX(expires_at)
+);

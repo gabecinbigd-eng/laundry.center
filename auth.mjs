@@ -16,10 +16,10 @@ export function safeEqual(a, b) {
 export async function currentUser(req) {
   const token = req.headers.cookie?.match(/(?:^|;\s*)lc_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   if (!token) return null;
-  const [user] = await query(`SELECT u.id,u.email,s.org_id,s.csrf,m.role,o.name
+  const [user] = await query(`SELECT u.id,u.email,u.is_admin,s.org_id,s.csrf,m.role,o.name,EXISTS (SELECT 1 FROM memberships paid WHERE paid.org_id=s.org_id AND paid.role='owner') AS paid_workspace
     FROM sessions s JOIN users u ON u.id=s.user_id JOIN organizations o ON o.id=s.org_id
-    JOIN memberships m ON m.user_id=u.id AND m.org_id=s.org_id
-    WHERE s.token_hash=? AND s.expires_at>UTC_TIMESTAMP()`, [digest(token)]);
+    LEFT JOIN memberships m ON m.user_id=u.id AND m.org_id=s.org_id
+    WHERE (m.user_id IS NOT NULL OR u.is_admin=1) AND s.token_hash=? AND s.expires_at>UTC_TIMESTAMP()`, [digest(token)]);
   return user ? { ...user, tokenHash: digest(token) } : null;
 }
 
