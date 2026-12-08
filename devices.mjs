@@ -26,10 +26,12 @@ export function addDevice(orgId, record) {
     if (duplicate) return 'duplicate';
 
     await query(`INSERT INTO assets (org_id,model_id,name,location,serial_number,location_id,
-      nameplate_brand_id,nameplate_series,nameplate_model,equipment_notes) VALUES (?,?,?,?,?,?,?,?,?,?)`,
+      nameplate_brand_id,nameplate_series,nameplate_model,equipment_notes,price_paid,tax_paid,purchased_on,purchase_currency,maintenance_start)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_DATE())`,
     [orgId,record.modelId,record.name,location.name,record.serial,location.id,
       record.modelId ? null : brandId,record.modelId ? null : record.seriesName,record.modelId ? null : modelNumber,
-      record.notes || null], db);
+      record.notes || null,record.purchase?.price_paid ?? null,record.purchase?.tax_paid ?? null,
+      record.purchase?.purchased_on ?? null,record.purchase?.purchase_currency ?? 'USD'], db);
     return 'saved';
   });
 }

@@ -1,4 +1,5 @@
-import { canManageUsers, canManageLocations, canOperate, canViewParts } from './permissions.mjs';
+import { purchaseFields } from './fleet-views.mjs';
+import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases } from './permissions.mjs';
 import { businessTypes, services, amenities, locationFields } from './locations.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -17,7 +18,7 @@ const source = (record, label = record.title) => {
   return `<a href="${escape(url.href)}" rel="noopener noreferrer">${escape(label)} ↗</a>`;
 };
 
-export function layout({ title, body, brand, user, canonical }) {
+export function layout({ title, body, brand, user, canonical, maintenance }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escape(title ? title + ' | ' + brand : brand + ' — Commercial laundry equipment intelligence')}</title>
@@ -28,7 +29,10 @@ export function layout({ title, body, brand, user, canonical }) {
   <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
   <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/#request-access','Request access')}</nav>
   ${user ? link('/workspace','Workspace','button outline') : link('/login','Sign in','button outline')}</div></header>
-  <main class="wrap" id="content">${body}</main>
+  <main class="wrap" id="content">${maintenance ? `<aside class="maintenance-notice" aria-label="Maintenance notice">
+    <a href="/workspace/maintenance">Maintenance calendar</a>
+    <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
+  </aside>` : ''}${body}</main>
   <footer><div class="wrap"><strong>${escape(brand)}</strong><span>Commercial laundry equipment intelligence</span>
   ${link('/catalog','Catalog')}${link('/ask','Ask AI')}</div></footer></body></html>`;
 }
@@ -169,6 +173,7 @@ function registration(record, user, locations) {
       ${formModel(record, user)}<label>Asset name<input name="name" maxlength="150" required></label>
       ${locationSelect(locations)}
       ${equipmentIdentifier()}
+      ${canEditPurchases(user)?purchaseFields():''}
       <label>Equipment notes (optional)<textarea name="notes" maxlength="1000"></textarea></label>
       <button>Add to fleet</button></form>`
     : `<p>Set up a location before adding equipment.</p>${canManageLocations(user)
@@ -201,6 +206,7 @@ export function manualEquipment(user, locations, directory, brandId, series = ''
   <label>Series (optional)<input name="series" maxlength="120" value="${escape(series)}"></label>
   <label>Model number<input name="model_number" maxlength="120" required></label>
   ${equipmentIdentifier()}${locationSelect(locations)}
+  ${canEditPurchases(user)?purchaseFields():''}
   <label>Equipment notes (optional)<textarea name="notes" maxlength="1000"></textarea></label>
   <button>Add to fleet</button></form></section>`;
 }
@@ -338,6 +344,7 @@ export function workspace(user, assets, kits, history, locations) {
   ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>
   ${asset.address_line_1 ? `<small>${escape([asset.address_line_1,asset.city,asset.region,asset.postal_code].filter(Boolean).join(', '))}</small>` : ''}
   ${asset.slug ? link(modelPath(asset.slug),'Model details') : ''}
+  ${canEditPurchases(user)?link('/workspace/assets/'+asset.id+'/purchase','Edit purchase details','purchase-link'):''}
   ${asset.equipment_notes ? `<small class="equipment-notes">${escape(asset.equipment_notes)}</small>` : ''}${legacyLocationForm(user, asset, locations)}${canOperate(user) ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
   ${locations.length ? link('/catalog','Find a model to register →') : '<p>Equipment can be added after a location is saved.</p>'}</article>
   <article class="panel"><h2>Saved rebuild kits</h2>
@@ -370,6 +377,7 @@ function locationCard(location, canEdit) {
     <div class="section-title"><h3>${escape(location.name)}</h3>
     ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
     <p>${escape(business)}</p>
+    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}</p>
     <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
     ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
     ${escape(location.country)}</address>

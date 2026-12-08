@@ -235,3 +235,14 @@ CREATE TABLE IF NOT EXISTS catalog_mcp_authorizations (
  user_id INT NULL REFERENCES users(id), code_hash CHAR(64) NULL UNIQUE, expires_at DATETIME NOT NULL,
  INDEX(expires_at)
 );
+
+ALTER TABLE assets ADD COLUMN IF NOT EXISTS price_paid DECIMAL(13,2) UNSIGNED NULL,
+ ADD COLUMN IF NOT EXISTS tax_paid DECIMAL(13,2) UNSIGNED NULL,
+ ADD COLUMN IF NOT EXISTS purchased_on DATE NULL,
+ ADD COLUMN IF NOT EXISTS purchase_currency CHAR(3) NOT NULL DEFAULT 'USD',
+ ADD COLUMN IF NOT EXISTS maintenance_start DATE NULL;
+UPDATE assets SET maintenance_start=UTC_DATE() WHERE maintenance_start IS NULL;
+CREATE TABLE IF NOT EXISTS asset_maintenance (
+ asset_id INT NOT NULL REFERENCES assets(id), task VARCHAR(140) NOT NULL,
+ completed_on DATE NULL, next_due DATE NULL, PRIMARY KEY(asset_id,task)
+);

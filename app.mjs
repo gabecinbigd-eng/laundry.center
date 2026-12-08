@@ -8,9 +8,11 @@ import { handleMcp } from './mcp.mjs';
 import { serviceHistory, reportIssue, advanceOrder } from './service.mjs';
 import { listLocations, findLocation, readLocation, saveLocation } from './locations.mjs';
 import { addDevice } from './devices.mjs';
+import { dateOnly, fleetAssets, fleetMaintenance, maintenanceAlert, readPurchase, todayDate } from './fleet.mjs';
+import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './fleet-views.mjs';
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
-import { canOperate, canManageLocations, canViewParts } from './permissions.mjs';
+import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
 import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
@@ -50,7 +52,11 @@ app.get('/robots.txt', (req, res) => res.type('text').send('User-agent: *\nDisal
 app.use(async (req, res, next) => {
   req.user = await currentUser(req);
   if (req.user) res.set('Cache-Control', 'private, no-store');
-  res.page = (title, body, path = '') => res.send(view.layout({ title, body, brand, user: req.user, canonical: path && origin + path }));
+  const eligible = canViewParts(req.user) && !req.path.startsWith('/api/');
+  if (eligible) {
+    req.maintenance = await fleetMaintenance(req.user.org_id);
+  }
+  res.page = (title, body, path = '') => res.send(view.layout({ title, body, brand, user: req.user, canonical: path && origin + path, maintenance: req.maintenance && maintenanceAlert(req.maintenance) }));
   next();
 });
 const privatePage = (req, res, next) => {
@@ -199,14 +205,7 @@ app.get('/workspace', privatePage, async (req, res) => {
   if (!canViewParts(req.user)) return res.page('Guest workspace',view.workspace(req.user,[],[],[],[]));
   const org = req.user.org_id;
   const [assets, kits, history, locations] = await Promise.all([
-    query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.slug,
-      COALESCE(m.model_number,a.nameplate_model) AS model_number,b.name AS brand,
-      COALESCE(se.name,a.nameplate_series) AS series,a.equipment_notes,
-      l.address_line_1,l.city,l.region,l.postal_code
-      FROM assets a LEFT JOIN models m ON m.id=a.model_id LEFT JOIN series se ON se.id=m.series_id
-      LEFT JOIN brands b ON b.id=COALESCE(se.brand_id,a.nameplate_brand_id)
-      LEFT JOIN locations l ON l.id=a.location_id AND l.org_id=a.org_id
-      WHERE a.org_id=? ORDER BY a.id DESC`, [org]),
+    fleetAssets(org),
     query(`SELECT k.id,k.name,k.serial_number,m.model_number,ki.quantity,p.name AS part,p.part_number
       FROM kits k JOIN models m ON m.id=k.model_id JOIN kit_items ki ON ki.kit_id=k.id
       JOIN fitments f ON f.id=ki.fitment_id JOIN parts p ON p.id=f.part_id
@@ -221,6 +220,64 @@ const ownerOnly = (req, res, next) => canManageLocations(req.user) ? next() : re
 app.get('/workspace/locations/new', privatePage, ownerOnly, (req, res) => {
   res.page('Add location', view.locationEditor(req.user));
 });
+app.get('/workspace/locations/:id/equipment', privatePage, async (req,res)=>{
+  if (!canViewParts(req.user)) return res.sendStatus(403);
+  const id=positiveId(req.params.id);
+  const location=id?await findLocation(req.user.org_id,id):null;
+  if (!location) return res.sendStatus(404);
+  res.page('Equipment report',locationEquipmentReport(req.user,location,await fleetAssets(req.user.org_id,{location:id})));
+});
+app.get('/workspace/assets/:id/purchase',privatePage,async(req,res)=>{
+  if (!canEditPurchases(req.user)) return res.sendStatus(403);
+  const id=positiveId(req.params.id);
+  const [asset]=id?await fleetAssets(req.user.org_id,{asset:id}):[];
+  if (!asset) return res.sendStatus(404);
+  res.page('Purchase details',purchaseEditor(req.user,asset));
+});
+app.post('/workspace/assets/:id/purchase',protectedWrite,async(req,res)=>{
+  if (!canEditPurchases(req.user)) return res.sendStatus(403);
+  const id=positiveId(req.params.id);
+  const [asset]=id?await fleetAssets(req.user.org_id,{asset:id}):[];
+  if (!asset) return res.sendStatus(404);
+  const {record,errors}=readPurchase(req.body);
+  if (errors.length) return res.status(422).page('Purchase details',purchaseEditor(req.user,{...asset,...record},errors.join(' ')));
+  await query('UPDATE assets SET price_paid=?,tax_paid=?,purchased_on=?,purchase_currency=? WHERE id=? AND org_id=?',
+    [record.price_paid,record.tax_paid,record.purchased_on,record.purchase_currency,id,req.user.org_id]);
+  res.redirect(303,asset.location_id?`/workspace/locations/${asset.location_id}/equipment`:'/workspace#fleet');
+});
+
+app.get('/workspace/maintenance',privatePage,async(req,res)=>{
+  if (!canViewParts(req.user)) return res.sendStatus(403);
+  const today=todayDate();
+  const month=dateOnly(typeof req.query.month==='string'?req.query.month+'-01':null);
+  const location=positiveId(req.query.location);
+  const locations=await listLocations(req.user.org_id);
+  if (location && !locations.some(row=>row.id===location)) return res.sendStatus(404);
+  const tasks=req.maintenance.filter(task=>!location || task.location_id===location);
+  res.page('Maintenance calendar',maintenanceCalendar(req.user,tasks,locations,location,today,month && month>='1900-01-01' && month<'9999-01-01'?month:today.slice(0,7)+'-01'));
+});
+app.post('/workspace/maintenance',protectedWrite,async(req,res)=>{
+  if (!canOperate(req.user)) return res.sendStatus(403);
+  const asset=positiveId(req.body.asset);
+  const task=input(req.body.task,140);
+  const action=req.body.action;
+  const value=action==='complete'?dateOnly(req.body.completed_on):dateOnly(req.body.next_due);
+  if (!asset || !task || !['schedule','complete','clear'].includes(action) ||
+      (action!=='clear' && !value) || (action==='complete' && value>todayDate())) return res.sendStatus(422);
+  const update=action==='complete'
+    ? 'next_due=IF(completed_on IS NULL OR VALUES(completed_on)>=completed_on,NULL,next_due),completed_on=GREATEST(COALESCE(completed_on,VALUES(completed_on)),VALUES(completed_on))'
+    : 'next_due=VALUES(next_due)';
+  const result=await query(`INSERT INTO asset_maintenance (asset_id,task,completed_on,next_due)
+    SELECT a.id,t.task,?,? FROM assets a JOIN model_maintenance t ON t.model_id=a.model_id
+    WHERE a.org_id=? AND a.id=? AND t.task=? ON DUPLICATE KEY UPDATE ${update}`,
+    [action==='complete'?value:null,action==='schedule'?value:null,req.user.org_id,asset,task]);
+  if (!result.affectedRows && !req.maintenance.some(row=>row.asset_id===asset && row.task===task)) return res.sendStatus(404);
+  const search=new URLSearchParams();
+  if (dateOnly(req.body.month+'-01')) search.set('month',req.body.month);
+  if (positiveId(req.body.location)) search.set('location',req.body.location);
+  res.redirect(303,'/workspace/maintenance'+(search.size?'?'+search:''));
+});
+
 app.get('/workspace/locations/:id', privatePage, ownerOnly, async (req, res) => {
   const location = await findLocation(req.user.org_id, positiveId(req.params.id));
   if (!location) return res.sendStatus(404);
@@ -286,6 +343,12 @@ app.post('/workspace/assets', protectedWrite, async (req, res) => {
       (!modelId && (!brandId || !record.modelNumber)) || (req.body.model && !modelId)) {
     return res.status(422).page('Check asset details',
       '<h1>Check asset details</h1><p>Choose a saved location and enter an equipment name, model and serial number or unique equipment ID.</p>');
+  }
+  if (canEditPurchases(req.user)) {
+    const purchase=readPurchase(req.body);
+    if (purchase.errors.length) return res.status(422).page('Check purchase details',
+      '<h1>Check purchase details</h1><p>'+view.escape(purchase.errors.join(' '))+'</p>');
+    record.purchase=purchase.record;
   }
   const result = await addDevice(req.user.org_id, record);
   if (result === 'duplicate') return res.status(409).page('Equipment already registered',
