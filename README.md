@@ -79,3 +79,11 @@ Target hostname is `laundrocat.4dfw.biz`. Use a dedicated cPanel app root such a
 ## Release boundaries
 
 This first release includes a source-backed brand directory and equipment listings, parts for one documented configuration, a private fleet workspace, basic work orders, access-request capture, a Q&A integration, and a public-catalog MCP interface. Full maintenance scheduling, supplier inventory, procurement, paid SaaS subscriptions and commerce, broad manufacturer research and document indexing, and connected-machine telemetry are future work.
+
+## Supplier drop-ship
+
+Catalog admins manage supplier profiles, warehouse evidence, offers, freight quotes, and quote requests at `/catalog/suppliers`. The pilot seed creates an unpublished Alliance 70372702P record with reference-only offers. The sandbox order on that page uses a local fixture and never contacts a supplier.
+
+For scheduled feeds, run `node scripts/import-supplier-feed.mjs VENDOR_ID /private/feed.json` with the vendor's normalized feed file. Use the same importer for EDI after translation to the input contract in `supplier-import.mjs`. Store feed files and authentication material outside the app's document root and Git. Keep marketing fields and customer sale prices under catalog admin control.
+
+The Encompass REST adapter targets its documented sandbox. After secure provisioning, run `node scripts/check-encompass-sandbox.mjs SECRET_REFERENCE 70372702P` to verify read access. The check does not order parts. Vendor-specific feed mappings and account capabilities must be verified before relying on their data. Production order dispatch is disabled.

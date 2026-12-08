@@ -86,7 +86,7 @@ export function catalog(groups, results, term, category, lookup) {
     ${link('/catalog/admin/series/new'+(selectedBrand?'?brand='+selectedBrand.id:''),'+ Add series','button outline')}
     ${link('/catalog/admin/models/new'+(selectedSeries?'?series='+selectedSeries.id:''),'+ Add model','button outline')}
     ${link('/catalog/admin','Catalog administration')} ${link('/catalog/repair-kits','Repair Kit Builder','button outline')}
-    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/mcp-access','MCP access')}
+    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/suppliers','Supplier drop-ship')} ${link('/catalog/mcp-access','MCP access')}
   </div>` : ''}
   ${selectedBrand?.logo_url ? `<img class="catalog-identity-image" src="${escape(selectedBrand.logo_url)}" alt="${escape(selectedBrand.name)} logo" referrerpolicy="no-referrer">` : ''}
   ${selectedSeries?.picture_url ? `<img class="catalog-identity-image" src="${escape(selectedSeries.picture_url)}" alt="${escape(selectedSeries.name)}" referrerpolicy="no-referrer">` : ''}
@@ -343,6 +343,7 @@ export function workspace(user, assets, kits, history, locations) {
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
   <p>${link('/workspace/switch','Switch workspace')}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')}</p>`:''}
+  ${link('/workspace/supplier-cart','Supplier cart and quotes','button outline')}
   ${workspaceLocations(user, locations)}
   <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
   ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>

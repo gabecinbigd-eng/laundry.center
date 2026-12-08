@@ -289,3 +289,77 @@ ALTER TABLE repair_kit_targets ADD COLUMN IF NOT EXISTS warranty_low DECIMAL(5,2
 CREATE TABLE IF NOT EXISTS repair_kit_plans (
  kit_id INT PRIMARY KEY REFERENCES parts(id), batch_size INT UNSIGNED NOT NULL, CHECK (batch_size > 0)
 );
+
+ALTER TABLE parts ADD COLUMN IF NOT EXISTS marketing_sku VARCHAR(120) NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS parts_marketing_sku ON parts(marketing_sku);
+CREATE TABLE IF NOT EXISTS supplier_connections (
+ vendor_id INT PRIMARY KEY REFERENCES catalog_vendors(id),
+ transport ENUM('manual','feed','edi','api') NOT NULL DEFAULT 'manual',
+ customer_name VARCHAR(150) NULL, provisioning_status VARCHAR(500) NOT NULL,
+ docs_url VARCHAR(700) NULL, secret_ref VARCHAR(120) NULL
+);
+CREATE TABLE IF NOT EXISTS dropship_products (
+ part_id INT PRIMARY KEY REFERENCES parts(id), enabled BOOLEAN NOT NULL DEFAULT FALSE,
+ category ENUM('drum','motor','heating_element','blower_assembly') NOT NULL
+);
+CREATE TABLE IF NOT EXISTS supplier_warehouses (
+ id INT PRIMARY KEY AUTO_INCREMENT, vendor_id INT NOT NULL REFERENCES catalog_vendors(id),
+ warehouse_code VARCHAR(100) NOT NULL, postal_code CHAR(5) NULL,
+ latitude DECIMAL(9,6) NULL, longitude DECIMAL(9,6) NULL, evidence_url VARCHAR(700) NOT NULL,
+ UNIQUE(vendor_id,warehouse_code)
+);
+CREATE TABLE IF NOT EXISTS dropship_zip_centroids (
+ postal_code CHAR(5) PRIMARY KEY, locality VARCHAR(120) NOT NULL,
+ latitude DECIMAL(9,6) NOT NULL, longitude DECIMAL(9,6) NOT NULL, evidence_url VARCHAR(700) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS supplier_offers (
+ id INT PRIMARY KEY AUTO_INCREMENT, part_id INT NOT NULL REFERENCES dropship_products(part_id),
+ vendor_id INT NOT NULL REFERENCES supplier_connections(vendor_id), supplier_sku VARCHAR(120) NOT NULL,
+ warehouse_id INT NULL REFERENCES supplier_warehouses(id),
+ reference_price DECIMAL(13,2) UNSIGNED NULL, reference_url VARCHAR(700) NULL,
+ dealer_cost DECIMAL(13,2) UNSIGNED NULL, customer_price DECIMAL(13,2) UNSIGNED NULL,
+ stock_qty INT UNSIGNED NULL, handling_days SMALLINT UNSIGNED NULL, checked_at DATETIME NULL,
+ service ENUM('parcel','pallet','unknown') NOT NULL DEFAULT 'unknown',
+ fulfillment ENUM('supplier_dropship') NOT NULL DEFAULT 'supplier_dropship',
+ enabled BOOLEAN NOT NULL DEFAULT FALSE, UNIQUE(part_id,vendor_id,supplier_sku)
+);
+CREATE TABLE IF NOT EXISTS supplier_fitment_claims (
+ offer_id INT NOT NULL REFERENCES supplier_offers(id), model_id INT NOT NULL REFERENCES models(id),
+ reference VARCHAR(700) NOT NULL, recorded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(offer_id,model_id)
+);
+CREATE TABLE IF NOT EXISTS supplier_freight_quotes (
+ id INT PRIMARY KEY AUTO_INCREMENT, offer_id INT NOT NULL REFERENCES supplier_offers(id),
+ warehouse_id INT NOT NULL REFERENCES supplier_warehouses(id),
+ postal_code CHAR(5) NOT NULL, quantity SMALLINT UNSIGNED NOT NULL,
+ service ENUM('parcel','pallet') NOT NULL, accessorials CHAR(3) NOT NULL,
+ freight DECIMAL(13,2) UNSIGNED NULL, arrival_from DATE NULL, arrival_to DATE NULL,
+ checked_at DATETIME NOT NULL, expires_at DATETIME NOT NULL, quotation_ref VARCHAR(150) NOT NULL,
+ INDEX(offer_id,postal_code,quantity,accessorials,checked_at)
+);
+CREATE TABLE IF NOT EXISTS supplier_quote_requests (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ user_id INT NOT NULL REFERENCES users(id), part_id INT NOT NULL REFERENCES dropship_products(part_id),
+ offer_id INT NULL REFERENCES supplier_offers(id), model_id INT NULL REFERENCES models(id),
+ serial_number VARCHAR(64) NULL, postal_code CHAR(5) NOT NULL, quantity SMALLINT UNSIGNED NOT NULL,
+ service ENUM('parcel','pallet') NOT NULL, accessorials CHAR(3) NOT NULL, notes VARCHAR(1000) NOT NULL,
+ status ENUM('requested','reviewing','quoted','closed') NOT NULL DEFAULT 'requested',
+ response VARCHAR(1500) NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS dropship_cart_lines (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ offer_id INT NOT NULL REFERENCES supplier_offers(id), model_id INT NOT NULL REFERENCES models(id),
+ serial_number VARCHAR(64) NOT NULL, postal_code CHAR(5) NOT NULL, quantity SMALLINT UNSIGNED NOT NULL,
+ service ENUM('parcel','pallet') NOT NULL, accessorials CHAR(3) NOT NULL,
+ UNIQUE(org_id,offer_id,model_id,serial_number,postal_code,service,accessorials)
+);
+CREATE TABLE IF NOT EXISTS supplier_orders (
+ id INT PRIMARY KEY AUTO_INCREMENT, vendor_id INT NOT NULL REFERENCES supplier_connections(vendor_id),
+ request_key CHAR(64) NOT NULL UNIQUE, request_hash CHAR(64) NOT NULL,
+ mode ENUM('sandbox') NOT NULL DEFAULT 'sandbox',
+ status ENUM('submitting','acknowledged','needs_reconcile','shipped','return_requested','returned') NOT NULL,
+ snapshot JSON NOT NULL, vendor_reference VARCHAR(150) NULL, tracking VARCHAR(150) NULL,
+ return_reference VARCHAR(150) NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+ALTER TABLE supplier_offers MODIFY reference_url VARCHAR(1500) NULL,
+ ADD COLUMN IF NOT EXISTS reference_checked_on DATE NULL;

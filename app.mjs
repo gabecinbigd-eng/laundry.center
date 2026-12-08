@@ -17,6 +17,7 @@ import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
 import { registerRepairKits } from './repair-kits.mjs';
+import { registerSupplierRoutes } from './supplier-routes.mjs';
 
 import { estimateValuation, readValuation } from './valuation.mjs';
 import { valuationPage } from './valuation-views.mjs';
@@ -43,7 +44,7 @@ app.use((req, res, next) => {
 app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
 app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,origin));
 app.use(express.json({ limit: '24kb' }));
-app.use('/workspace/valuation',express.urlencoded({extended:false,limit:'256kb'}));
+app.use(['/workspace/valuation','/catalog/suppliers'],express.urlencoded({extended:false,limit:'256kb'}));
 app.use(express.urlencoded({ extended: false, limit: '24kb' }));
 app.get('/healthz', async (req, res) => {
   await query('SELECT COUNT(*) FROM industries');
@@ -78,6 +79,7 @@ const protectedWrite = (req, res, next) => {
 registerUserAdmin(app, privatePage, protectedWrite);
 registerCatalogAdmin(app, privatePage, protectedWrite);
 registerRepairKits(app, privatePage, protectedWrite);
+registerSupplierRoutes(app, privatePage, protectedWrite);
 registerMcpAccess(app, origin, privatePage, protectedWrite);
 
 const startSession = async (res, user, org, next) => {

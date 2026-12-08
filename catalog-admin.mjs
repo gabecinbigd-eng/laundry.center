@@ -348,8 +348,8 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
     if (!canViewParts(req.user)) return res.status(403).page('Workspace access required','<h1>Workspace access required</h1><p>Part details are available to paid workspaces and their team members.</p>');
     const key=id(req.params.id);
     if (!key) return res.sendStatus(404);
-    const [part]=await query(`SELECT p.*,b.name AS brand,b.website,s.url AS source,pm.preview_url,pm.asset_path,ms.url AS image_source,pm.label
-      FROM parts p JOIN brands b ON b.id=p.brand_id JOIN sources s ON s.id=p.source_id
+    const [part]=await query(`SELECT p.*,d.enabled AS dropship_enabled,b.name AS brand,b.website,s.url AS source,pm.preview_url,pm.asset_path,ms.url AS image_source,pm.label
+      FROM parts p JOIN brands b ON b.id=p.brand_id JOIN sources s ON s.id=p.source_id LEFT JOIN dropship_products d ON d.part_id=p.id
       LEFT JOIN part_media pm ON pm.part_id=p.id LEFT JOIN sources ms ON ms.id=pm.source_id
       WHERE p.id=? AND (p.published=1 OR ?=1)`,[key,Boolean(req.user.is_admin)]);
     if (!part) return res.sendStatus(404);
@@ -361,7 +361,8 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
       <p class="intro">${esc(part.brand)} · ${esc(part.part_number)}${part.is_kit?' · Kit':''}</p><p>${esc(part.description)}</p>
       ${img ? `<figure class="catalog-image"><img src="${esc(img)}" alt="${esc(part.name)}" referrerpolicy="no-referrer"><figcaption>${esc(part.label)}</figcaption></figure>` : ''}
       <p>${href(part.image_source,'Part picture source')} ${href(part.source,'Part reference')}</p>
-      ${req.user.is_admin?`<p><a class="button" href="/catalog/admin/parts/${key}">Edit part</a></p>`:''}
+      ${part.dropship_enabled?`<p><a href="/catalog/parts/${key}/offers">Compare supplier offers by ZIP</a></p>`:''}
+      ${req.user.is_admin?`<p><a class="button" href="/catalog/admin/parts/${key}">Edit part</a> · <a href="/catalog/suppliers/parts/${key}">Manage supplier offers</a></p>`:''}
       <div class="grid two"><section class="panel"><h2>Manufacturers</h2>
         <p>${href(part.website,part.brand)||esc(part.brand)} · ${esc(part.part_number)}</p>${list(relations.manufacturers,row=>`${href(row.website,row.name)||esc(row.name)} · ${esc(row.manufacturer_number)}`)}</section>
       <section class="panel"><h2>Price history</h2>${list(relations.prices,row=>`${esc(row.currency)} ${esc(row.amount)} · ${esc(row.supplier)} · ${esc(row.observed_on)} ${href(row.url,'Source')}`)}</section>
@@ -402,7 +403,7 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
     const path='/catalog/admin/'+type+'/'+entry;
     const title=key?'Edit '+record.name:'Add '+{brands:'brand',series:'series',models:'model',parts:'part or kit'}[type];
     res.page(title,`<section class="section"><h1>${esc(title)}</h1>${menu()}
-      ${key?`<p>ID ${key} ${type==='parts'?partLink(key,'View part')+(record.is_kit?` · <a href="/catalog/repair-kits/${key}">Repair Kit Builder</a>`:''):type==='models'?`<a href="/equipment/${esc(record.slug)}">View model</a> · <a href="/catalog/model-sales/${key}">Worldwide sales volume</a> · <a href="/catalog/repair-kits?model=${key}">Repair Kit Builder</a>`:''}</p>`:''}
+      ${key?`<p>ID ${key} ${type==='parts'?partLink(key,'View part')+` · <a href="/catalog/suppliers/parts/${key}">Manage supplier offers</a>`+(record.is_kit?` · <a href="/catalog/repair-kits/${key}">Repair Kit Builder</a>`:''):type==='models'?`<a href="/equipment/${esc(record.slug)}">View model</a> · <a href="/catalog/model-sales/${key}">Worldwide sales volume</a> · <a href="/catalog/repair-kits?model=${key}">Repair Kit Builder</a>`:''}</p>`:''}
       <form class="panel stack" method="post" action="${path}">${csrf(req.user)}
       ${Object.entries(definitions[type]).map(([name,config])=>renderField(name,config,record[name],options)).join('')}
       ${sourced?sourceInput(record.url,true):''}<button>Save</button></form>
