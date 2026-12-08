@@ -181,3 +181,8 @@ footer span{margin-right:auto}
 .valuation-notes{margin-top:16px}
 .valuation-results div{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:8px}
 .valuation-results dd{font-size:1.2rem;margin:4px 0 0;font-weight:700}
+
+.kit-inline{display:flex;align-items:end;gap:8px}
+.kit-inline input{width:84px}
+.kit-inline label,.kit-form label{display:grid;gap:5px}
+.kit-form{margin-top:16px}

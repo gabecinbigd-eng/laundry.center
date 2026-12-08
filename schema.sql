@@ -252,3 +252,40 @@ CREATE TABLE IF NOT EXISTS location_valuations (
  scenario JSON NOT NULL,
  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS catalog_vendors (
+ id INT PRIMARY KEY AUTO_INCREMENT, name VARCHAR(150) NOT NULL UNIQUE,
+ capabilities SET('manufactures_parts','assembles_kits','sells_parts','sells_kits') NOT NULL,
+ website VARCHAR(700) NULL, contact_name VARCHAR(150) NULL, email VARCHAR(254) NULL,
+ phone VARCHAR(50) NULL, region VARCHAR(120) NULL, notes TEXT NOT NULL, active BOOLEAN NOT NULL DEFAULT TRUE
+);
+CREATE TABLE IF NOT EXISTS model_sales_volume (
+ model_id INT PRIMARY KEY REFERENCES models(id), units_sold INT UNSIGNED NOT NULL,
+ region VARCHAR(120) NOT NULL, period_from DATE NOT NULL, period_to DATE NOT NULL,
+ evidence VARCHAR(700) NOT NULL, estimated BOOLEAN NOT NULL DEFAULT FALSE,
+ CHECK (period_to >= period_from)
+);
+CREATE TABLE IF NOT EXISTS repair_kit_targets (
+ kit_id INT NOT NULL REFERENCES parts(id), model_id INT NOT NULL REFERENCES models(id),
+ market VARCHAR(120) NULL, as_of DATE NULL, units_low INT UNSIGNED NULL, units_high INT UNSIGNED NULL,
+ coverage_low DECIMAL(5,2) UNSIGNED NULL, coverage_high DECIMAL(5,2) UNSIGNED NULL,
+ basis ENUM('installed','sales') NOT NULL DEFAULT 'installed', evidence VARCHAR(700) NULL,
+ PRIMARY KEY(kit_id,model_id)
+);
+CREATE TABLE IF NOT EXISTS repair_kit_quotes (
+ id INT PRIMARY KEY AUTO_INCREMENT, kit_id INT NOT NULL REFERENCES parts(id),
+ part_id INT NULL REFERENCES parts(id), vendor_id INT NOT NULL REFERENCES catalog_vendors(id),
+ unit_cost DECIMAL(13,2) UNSIGNED NOT NULL, min_order INT UNSIGNED NULL,
+ lead_days SMALLINT UNSIGNED NULL, observed_on DATE NOT NULL, evidence VARCHAR(700) NULL,
+ INDEX(kit_id,part_id)
+);
+CREATE TABLE IF NOT EXISTS repair_kit_competitors (
+ id INT PRIMARY KEY AUTO_INCREMENT, kit_id INT NOT NULL REFERENCES parts(id),
+ seller VARCHAR(150) NOT NULL, product VARCHAR(150) NOT NULL,
+ amount DECIMAL(13,2) UNSIGNED NOT NULL, observed_on DATE NOT NULL, url VARCHAR(700) NOT NULL, INDEX(kit_id)
+);
+ALTER TABLE repair_kit_targets ADD COLUMN IF NOT EXISTS warranty_low DECIMAL(5,2) UNSIGNED NULL,
+ ADD COLUMN IF NOT EXISTS warranty_high DECIMAL(5,2) UNSIGNED NULL;
+CREATE TABLE IF NOT EXISTS repair_kit_plans (
+ kit_id INT PRIMARY KEY REFERENCES parts(id), batch_size INT UNSIGNED NOT NULL, CHECK (batch_size > 0)
+);

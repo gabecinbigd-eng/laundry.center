@@ -28,7 +28,7 @@ const safeUrl = value => {
 };
 const href = (url,label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" rel="noopener noreferrer">${esc(label)}</a>` : '';
 const partLink = (partId,label) => `<a href="/catalog/parts/${partId}">${esc(label)}</a>`;
-const menu = () => `<p><a href="/catalog">Catalog</a> · <a href="/catalog/mcp-access">MCP access</a> · ${Object.entries(labels).map(([key,label]) =>
+const menu = () => `<p><a href="/catalog">Catalog</a> · <a href="/catalog/repair-kits">Repair Kit Builder</a> · <a href="/catalog/vendors">Kit vendors</a> · <a href="/catalog/mcp-access">MCP access</a> · ${Object.entries(labels).map(([key,label]) =>
   `<a href="/catalog/admin/${key}">${label}</a>`).join(' · ')}</p>`;
 const helpers = {
   brands: 'SELECT id,name FROM brands ORDER BY name',
@@ -402,7 +402,7 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
     const path='/catalog/admin/'+type+'/'+entry;
     const title=key?'Edit '+record.name:'Add '+{brands:'brand',series:'series',models:'model',parts:'part or kit'}[type];
     res.page(title,`<section class="section"><h1>${esc(title)}</h1>${menu()}
-      ${key?`<p>ID ${key} ${type==='parts'?partLink(key,'View part'):type==='models'?`<a href="/equipment/${esc(record.slug)}">View model</a>`:''}</p>`:''}
+      ${key?`<p>ID ${key} ${type==='parts'?partLink(key,'View part')+(record.is_kit?` · <a href="/catalog/repair-kits/${key}">Repair Kit Builder</a>`:''):type==='models'?`<a href="/equipment/${esc(record.slug)}">View model</a> · <a href="/catalog/model-sales/${key}">Worldwide sales volume</a> · <a href="/catalog/repair-kits?model=${key}">Repair Kit Builder</a>`:''}</p>`:''}
       <form class="panel stack" method="post" action="${path}">${csrf(req.user)}
       ${Object.entries(definitions[type]).map(([name,config])=>renderField(name,config,record[name],options)).join('')}
       ${sourced?sourceInput(record.url,true):''}<button>Save</button></form>

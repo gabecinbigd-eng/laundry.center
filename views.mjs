@@ -85,7 +85,8 @@ export function catalog(groups, results, term, category, lookup) {
     ${link('/catalog/admin/brands/new','+ Add brand','button outline')}
     ${link('/catalog/admin/series/new'+(selectedBrand?'?brand='+selectedBrand.id:''),'+ Add series','button outline')}
     ${link('/catalog/admin/models/new'+(selectedSeries?'?series='+selectedSeries.id:''),'+ Add model','button outline')}
-    ${link('/catalog/admin','Catalog administration')} ${link('/catalog/mcp-access','MCP access')}
+    ${link('/catalog/admin','Catalog administration')} ${link('/catalog/repair-kits','Repair Kit Builder','button outline')}
+    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/mcp-access','MCP access')}
   </div>` : ''}
   ${selectedBrand?.logo_url ? `<img class="catalog-identity-image" src="${escape(selectedBrand.logo_url)}" alt="${escape(selectedBrand.name)} logo" referrerpolicy="no-referrer">` : ''}
   ${selectedSeries?.picture_url ? `<img class="catalog-identity-image" src="${escape(selectedSeries.picture_url)}" alt="${escape(selectedSeries.name)}" referrerpolicy="no-referrer">` : ''}
@@ -138,7 +139,9 @@ export function equipment(record, user, locations = []) {
   const attributes = typeof record.attributes === 'string' ? JSON.parse(record.attributes) : record.attributes;
   return `<section class="section" itemscope itemtype="https://schema.org/Product"><p class="crumb">${link('/catalog','Equipment catalog')} / ${escape(record.category)}</p>
   <p class="eyebrow">${escape(record.brand)} · ${escape(record.series)}</p><h1 itemprop="name">${escape(record.brand)} ${escape(record.model_number)}</h1>
-  ${user?.is_admin ? link('/catalog/admin/models/'+record.id,'Edit model','button outline') : ''}
+  ${user?.is_admin ? `<p>${link('/catalog/admin/models/'+record.id,'Edit model','button outline')}
+    ${link('/catalog/repair-kits?model='+record.id,'Repair Kit Builder','button outline')}
+    ${link('/catalog/model-sales/'+record.id,'Worldwide sales volume')}</p>` : ''}
   <meta itemprop="model" content="${escape(record.model_number)}">
   <p class="intro" itemprop="description">${escape(record.summary)}</p>
   ${record.image ? `<figure class="catalog-image">${(record.image.asset_path || record.image.preview_url) ?

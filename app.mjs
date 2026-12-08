@@ -16,6 +16,7 @@ import { canOperate, canManageLocations, canViewParts, canEditPurchases } from '
 import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
+import { registerRepairKits } from './repair-kits.mjs';
 
 import { estimateValuation, readValuation } from './valuation.mjs';
 import { valuationPage } from './valuation-views.mjs';
@@ -76,6 +77,7 @@ const protectedWrite = (req, res, next) => {
 
 registerUserAdmin(app, privatePage, protectedWrite);
 registerCatalogAdmin(app, privatePage, protectedWrite);
+registerRepairKits(app, privatePage, protectedWrite);
 registerMcpAccess(app, origin, privatePage, protectedWrite);
 
 const startSession = async (res, user, org, next) => {
