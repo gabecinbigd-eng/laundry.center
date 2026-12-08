@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { query, transaction } from './db.mjs';
 import { digest, random, safeEqual, withinLimit } from './auth.mjs';
 import { escape } from './views.mjs';
@@ -104,37 +104,56 @@ export function registerMcpAccess(app,origin,privatePage,protectedWrite){
     const path='/catalog/mcp-consent/'+request;
     res.redirect(303,req.user?path:'/login?next='+encodeURIComponent(path));
   });
+  const unavailable=res=>res.status(410).page('Authorization request ended',
+    '<section class="section narrow"><h1>Authorization request ended</h1><p>Return to ChatGPT and reconnect LaundroCat to start a fresh authorization.</p></section>');
+  const authorizationQuery=`SELECT a.state,a.code_hash,a.user_id,c.redirect_uri,c.secret_hash,c.label
+    FROM catalog_mcp_authorizations a JOIN catalog_mcp_clients c ON c.client_id=a.client_id
+    WHERE a.request_hash=? AND a.expires_at>UTC_TIMESTAMP()`;
+  const codeFor=(request,user,secret)=>createHmac('sha256',secret).update('laundrocat-oauth:'+request+':'+user).digest('hex');
+  const callbackFor=(row,code)=>{
+    const uri=new URL(row.redirect_uri);
+    if (row.state) uri.searchParams.set('state',row.state);
+    uri.searchParams.set('iss',origin);
+    if (code) uri.searchParams.set('code',code);
+    else uri.searchParams.set('error','access_denied');
+    return uri.href;
+  };
+  const approvedCallback=(row,req)=>{
+    if (row.user_id!==req.user.id) return null;
+    const code=codeFor(req.params.request,req.user.id,row.secret_hash);
+    return safeEqual(row.code_hash,digest(code))?callbackFor(row,code):null;
+  };
   app.get('/catalog/mcp-consent/:request',privatePage,admin,async(req,res)=>{
-    if (!opaque(req.params.request)) return res.sendStatus(404);
-    const [authorization]=await query(`SELECT c.label FROM catalog_mcp_authorizations a JOIN catalog_mcp_clients c ON c.client_id=a.client_id
-      WHERE a.request_hash=? AND a.code_hash IS NULL AND a.expires_at>UTC_TIMESTAMP()`,[digest(req.params.request)]);
-    if (!authorization) return res.sendStatus(404);
+    res.set('Referrer-Policy','no-referrer');
+    if (!opaque(req.params.request)) return unavailable(res);
+    const [row]=await query(authorizationQuery,[digest(req.params.request)]);
+    if (!row) return unavailable(res);
+    if (row.code_hash) {
+      const redirect=approvedCallback(row,req);
+      return redirect?res.redirect(303,redirect):unavailable(res);
+    }
     res.page('Authorize catalog access',`<section class="section narrow"><h1>Authorize catalog access</h1>
-      <p>${escape(authorization.label)} can read and edit LaundroCat catalog records for 30 days.</p>
+      <p>${escape(row.label)} can read and edit LaundroCat catalog records for 30 days.</p>
       <form method="post" action="/catalog/mcp-consent/${req.params.request}">${csrf(req.user)}
         <button name="decision" value="allow">Allow catalog access</button> <button class="outline" name="decision" value="deny">Deny</button></form></section>`);
   });
   app.post('/catalog/mcp-consent/:request',protectedWrite,admin,async(req,res)=>{
     if (!opaque(req.params.request) || !['allow','deny'].includes(req.body.decision)) return res.sendStatus(400);
-    const requestHash=digest(req.params.request),code=random();
+    const requestHash=digest(req.params.request);
     const uri=await transaction(async db=>{
-      const [row]=await query(`SELECT a.state,c.redirect_uri FROM catalog_mcp_authorizations a JOIN catalog_mcp_clients c ON c.client_id=a.client_id
-        WHERE a.request_hash=? AND a.code_hash IS NULL AND a.expires_at>UTC_TIMESTAMP() FOR UPDATE`,[requestHash],db);
+      const [row]=await query(authorizationQuery+' FOR UPDATE',[requestHash],db);
       if (!row) return null;
-      const uri=new URL(row.redirect_uri);
-      uri.searchParams.set('iss',origin);
-      if (row.state) uri.searchParams.set('state',row.state);
+      if (row.code_hash) return req.body.decision==='allow'?approvedCallback(row,req):null;
       if (req.body.decision==='deny'){
         await query('DELETE FROM catalog_mcp_authorizations WHERE request_hash=?',[requestHash],db);
-        uri.searchParams.set('error','access_denied');
-      } else {
-        await query('UPDATE catalog_mcp_authorizations SET user_id=?,code_hash=?,expires_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 2 MINUTE) WHERE request_hash=?',
-          [req.user.id,digest(code),requestHash],db);
-        uri.searchParams.set('code',code);
+        return callbackFor(row,null);
       }
-      return uri.href;
+      const code=codeFor(req.params.request,req.user.id,row.secret_hash);
+      await query('UPDATE catalog_mcp_authorizations SET user_id=?,code_hash=?,expires_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 2 MINUTE) WHERE request_hash=?',
+        [req.user.id,digest(code),requestHash],db);
+      return callbackFor(row,code);
     });
-    if (!uri) return res.sendStatus(404);
+    if (!uri) return unavailable(res);
     res.set('Referrer-Policy','no-referrer').redirect(303,uri);
   });
 
