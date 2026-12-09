@@ -16,7 +16,11 @@ export function safeEqual(a, b) {
 export async function currentUser(req) {
   const token = req.headers.cookie?.match(/(?:^|;\s*)lc_session=([a-f0-9]{64})(?:;|$)/)?.[1];
   if (!token) return null;
-  const [user] = await query(`SELECT u.id,u.email,u.is_admin,s.org_id,s.csrf,m.role,o.name,EXISTS (SELECT 1 FROM memberships paid WHERE paid.org_id=s.org_id AND paid.role='owner') AS paid_workspace
+  const [user] = await query(`SELECT u.id,u.email,u.is_admin,u.email_verified_at,s.org_id,s.csrf,m.role,o.name,(CASE WHEN o.plan_status='legacy' THEN EXISTS (SELECT 1 FROM memberships paid WHERE paid.org_id=s.org_id AND paid.role='owner') ELSE o.plan_status='active' AND o.setup_paid=1 AND (
+      m.role NOT IN ('staff','manager','technician','engineer','catalog_manager') OR
+      (SELECT COUNT(*) FROM memberships seat WHERE seat.org_id=o.id AND seat.user_id<=u.id
+        AND seat.role IN ('staff','manager','technician','engineer','catalog_manager'))<=o.staff_seats
+    ) END) AS paid_workspace
     FROM sessions s JOIN users u ON u.id=s.user_id JOIN organizations o ON o.id=s.org_id
     LEFT JOIN memberships m ON m.user_id=u.id AND m.org_id=s.org_id
     WHERE (m.user_id IS NOT NULL OR u.is_admin=1) AND s.token_hash=? AND s.expires_at>UTC_TIMESTAMP()`, [digest(token)]);

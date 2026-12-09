@@ -8,7 +8,7 @@ export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => (
 
 const link = (href, label, classes = '') => `<a class="${classes}" href="${escape(href)}">${escape(label)}</a>`;
 const modelPath = slug => '/equipment/' + encodeURIComponent(slug);
-const nextPage = path => typeof path === 'string' && /^\/(?:ask(?:\?model=[a-z0-9-]+)?|equipment\/[a-z0-9-]+|catalog\/mcp-consent\/[a-f0-9]{64}|catalog\/parts\/[1-9]\d{0,9}|workspace\/invite\/[a-f0-9]{64}|workspace)$/.test(path) ? path : '/workspace';
+const nextPage = path => typeof path === 'string' && /^\/(?:ask(?:\?model=[a-z0-9-]+)?|equipment\/[a-z0-9-]+|catalog\/mcp-consent\/[a-f0-9]{64}|catalog\/parts\/[1-9]\d{0,9}|workspace\/invite\/[a-f0-9]{64}|account\/verify\/[a-f0-9]{64}|workspace)$/.test(path) ? path : '/workspace';
 export { nextPage };
 const csrf = user => `<input type="hidden" name="csrf" value="${escape(user.csrf)}">`;
 const formModel = (record, user) => csrf(user) + `<input type="hidden" name="model" value="${record.id}">`;
@@ -319,29 +319,29 @@ export function login(error = '', next = '/workspace') {
   <form class="panel stack" method="post" action="/login"><input type="hidden" name="next" value="${nextPage(next)}">${error ? `<p role="alert">${escape(error)}</p>` : ''}
   <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
   <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-  <button>Sign in</button></form><p>${link('/signup?next='+encodeURIComponent(nextPage(next)),'Create a guest account')}</p></section>`;
+  <button>Sign in</button></form><p>${link('/signup?next='+encodeURIComponent(nextPage(next)),'Create an account')} · ${link('/account/reset','Forgot password?')}</p></section>`;
 }
 
 export function signup(error='',next='/workspace') {
-  return `<section class="section narrow"><h1>Create a guest account</h1>
+  return `<section class="section narrow"><h1>Create an account</h1>
     <form class="panel stack" method="post" action="/signup"><input type="hidden" name="next" value="${nextPage(next)}">
       ${error?`<p role="alert">${escape(error)}</p>`:''}
       <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-      <label>Workspace name<input name="organization" maxlength="150" required></label>
+      ${nextPage(next).startsWith('/workspace/invite/') ? '<p>Use the email address that received the invitation.</p>' : '<label>Workspace name<input name="organization" maxlength="150" required></label>'}
       <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="512" required></label>
-      <button>Create guest account</button>
+      <button>Create account</button>
     </form><p>${link('/login?next='+encodeURIComponent(next),'Sign in')}</p></section>`;
 }
 
 export function workspace(user, assets, kits, history, locations) {
   if (!canViewParts(user)) {
-    return `<section class="section"><h1>${escape(user.name)}</h1><p>Guest access</p>
-    <p>${link('/catalog','Browse equipment')} · ${link('/plans','Request workspace access')} · ${link('/workspace/switch','Switch workspace')}</p>
+    return `<section class="section"><h1>${escape(user.name)}</h1><p>${user.role==='owner'?'Activate your subscription for workspace access.':'Guest access'}</p>
+    <p>${link('/catalog','Browse equipment')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
     <form method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
   }
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
-  <p>${link('/workspace/switch','Switch workspace')}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
+  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')}</p>`:''}
   ${link('/workspace/supplier-cart','Supplier cart and quotes','button outline')}
   ${workspaceLocations(user, locations)}
@@ -466,6 +466,8 @@ function serviceOrders(user, assets, history) {
 export function plans(error = '') {
   return `<section class="section narrow"><p class="eyebrow">Commercial laundry workspace</p><h1>Request access</h1>
   <p class="intro">Get workspace access for fleet records, service history, verified rebuild kits and source-backed AI Q&A.</p>
+  <p>One-time setup $100. One owner seat $72/month. Accounting seats are free. Staff seats are $2.50/month each.</p>
+  <p>${link('/signup','Create an account','button')} · ${link('/workspace/billing','Manage subscription')}</p>
   ${accessForm(error)}</section>`;
 }
 

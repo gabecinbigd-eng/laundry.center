@@ -184,7 +184,7 @@ CREATE TABLE IF NOT EXISTS model_maintenance (
 );
 
 ALTER TABLE users ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT FALSE;
-ALTER TABLE memberships MODIFY role ENUM('owner','technician','engineer','catalog_manager','guest','staff','accountant','manager') NOT NULL;
+ALTER TABLE memberships MODIFY role ENUM('owner','technician','engineer','catalog_manager','guest','staff','accountant','manager','accounting') NOT NULL;
 ALTER TABLE brands ADD COLUMN IF NOT EXISTS description TEXT NULL,
  ADD COLUMN IF NOT EXISTS website VARCHAR(700) NULL;
 ALTER TABLE series ADD COLUMN IF NOT EXISTS description TEXT NULL,
@@ -212,7 +212,7 @@ CREATE TABLE IF NOT EXISTS part_prices (
 );
 CREATE TABLE IF NOT EXISTS workspace_invites (
  token_hash CHAR(64) PRIMARY KEY, org_id INT NOT NULL REFERENCES organizations(id),
- email VARCHAR(254) NOT NULL, role ENUM('guest','staff','accountant','manager','owner') NOT NULL,
+ email VARCHAR(254) NOT NULL, role ENUM('guest','staff','accountant','manager','owner','accounting') NOT NULL,
  created_by INT NOT NULL REFERENCES users(id), expires_at DATETIME NOT NULL, INDEX(expires_at)
 );
 ALTER TABLE brands ADD COLUMN IF NOT EXISTS logo_url VARCHAR(700) NULL,
@@ -363,3 +363,29 @@ CREATE TABLE IF NOT EXISTS supplier_orders (
 );
 ALTER TABLE supplier_offers MODIFY reference_url VARCHAR(1500) NULL,
  ADD COLUMN IF NOT EXISTS reference_checked_on DATE NULL;
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at DATETIME NULL,
+ ADD COLUMN IF NOT EXISTS totp_secret VARCHAR(180) NULL,
+ ADD COLUMN IF NOT EXISTS totp_pending VARCHAR(180) NULL,
+ ADD COLUMN IF NOT EXISTS totp_counter BIGINT UNSIGNED NULL;
+ALTER TABLE organizations ADD COLUMN IF NOT EXISTS plan_status VARCHAR(32) NOT NULL DEFAULT 'legacy',
+ ADD COLUMN IF NOT EXISTS stripe_customer VARCHAR(100) NULL UNIQUE,
+ ADD COLUMN IF NOT EXISTS stripe_subscription VARCHAR(100) NULL UNIQUE,
+ ADD COLUMN IF NOT EXISTS stripe_checkout VARCHAR(100) NULL,
+ ADD COLUMN IF NOT EXISTS stripe_checkout_attempt CHAR(64) NULL,
+ ADD COLUMN IF NOT EXISTS stripe_attempt_seats SMALLINT UNSIGNED NULL,
+ ADD COLUMN IF NOT EXISTS stripe_attempt_at DATETIME NULL,
+ ADD COLUMN IF NOT EXISTS setup_paid TINYINT NOT NULL DEFAULT 0,
+ ADD COLUMN IF NOT EXISTS staff_seats SMALLINT UNSIGNED NOT NULL DEFAULT 0;
+ALTER TABLE memberships MODIFY role ENUM('owner','technician','engineer','catalog_manager','guest','staff','accountant','manager','accounting') NOT NULL;
+ALTER TABLE workspace_invites MODIFY role ENUM('guest','staff','accountant','manager','owner','accounting') NOT NULL;
+UPDATE memberships SET role='accounting' WHERE role='accountant';
+UPDATE workspace_invites SET role='accounting' WHERE role='accountant';
+CREATE TABLE IF NOT EXISTS account_tokens (
+ token_hash CHAR(64) PRIMARY KEY, user_id INT NOT NULL REFERENCES users(id),
+ purpose ENUM('verify','reset','mfa') NOT NULL, expires_at DATETIME NOT NULL,
+ context VARCHAR(400) NULL, INDEX(user_id,purpose), INDEX(expires_at)
+);
+CREATE TABLE IF NOT EXISTS stripe_events (
+ id VARCHAR(100) PRIMARY KEY, received_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,6 +1,8 @@
 import { random, digest } from './auth.mjs';
 import { query, transaction } from './db.mjs';
-import { accountRoles, teamRoles, canManageUsers } from './permissions.mjs';
+import { accountRoles, teamRoles, canManageUsers, permitsStaffSeat } from './permissions.mjs';
+import { occupiedStaff } from './billing.mjs';
+import { sendAccountMail, validEmail } from './account-security.mjs';
 import { escape } from './views.mjs';
 
 export const hidden = (name, value) => `<input type="hidden" name="${escape(name)}" value="${escape(value)}">`;
@@ -53,7 +55,7 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
       <form class="panel stack" action="/workspace/users" method="post">${csrf(user)}
       <label>Account email<input name="email" type="email" maxlength="254" required></label>${hidden('invite','1')}
       ${user.is_admin ? `<label>Workspace<select name="org" required>${(await workspaceList(user)).map(org => `<option value="${org.id}" ${org.id===user.org_id?'selected':''}>${escape(org.name)}</option>`).join('')}</select></label>` : hidden('org',user.org_id)}
-      <label>Role ${rolePicker(roles,user.is_admin?'guest':'staff')}</label><button>Create invitation</button></form></section>`);
+      <label>Role ${rolePicker(teamRoles,'staff')}</label><button>Create invitation</button></form></section>`);
   });
 
   app.get('/workspace/invite/:code', async (req,res) => {
@@ -62,6 +64,7 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
     const path='/workspace/invite/'+code;
     res.set({'Cache-Control':'no-store','X-Robots-Tag':'noindex','Referrer-Policy':'no-referrer'});
     if (!req.user) return res.redirect(303,'/login?next='+encodeURIComponent(path));
+    if (!req.user.email_verified_at) return res.redirect(303,'/account/security?next='+encodeURIComponent(path));
     const [invite]=await query(`SELECT o.name,i.role FROM workspace_invites i JOIN organizations o ON o.id=i.org_id
       WHERE i.token_hash=? AND i.email=? AND i.expires_at>UTC_TIMESTAMP()`,[digest(code),req.user.email]);
     if (!invite) return res.status(404).page('Invitation unavailable','<h1>Invitation unavailable</h1><p>Use the account invited by the workspace owner.</p>');
@@ -70,17 +73,21 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
   });
   app.post('/workspace/invite/:code',protectedWrite,async (req,res) => {
     if (!/^[a-f0-9]{64}$/.test(req.params.code)) return res.sendStatus(404);
+    if (!req.user.email_verified_at) return res.sendStatus(403);
     const token=digest(req.params.code);
     const accepted=await transaction(async db=>{
       const [record]=await query('SELECT org_id FROM workspace_invites WHERE token_hash=?',[token],db);
       if (!record) return false;
-      await query('SELECT id FROM organizations WHERE id=? FOR UPDATE',[record.org_id],db);
+      const [workspace]=await query('SELECT * FROM organizations WHERE id=? FOR UPDATE',[record.org_id],db);
       const [invite]=await query(`SELECT i.*,u.is_admin,m.role AS inviter_role FROM workspace_invites i
         JOIN users u ON u.id=i.created_by LEFT JOIN memberships m ON m.user_id=u.id AND m.org_id=i.org_id
         WHERE i.token_hash=? AND i.email=? AND i.expires_at>UTC_TIMESTAMP() FOR UPDATE`,[token,req.user.email],db);
-      if (!invite || (!invite.is_admin && invite.inviter_role!=='owner')) return false;
+      if (!workspace || !invite || invite.role==='owner' || (!invite.is_admin &&
+          (invite.inviter_role!=='owner' || (workspace.plan_status!=='legacy' &&
+            (workspace.plan_status!=='active' || !workspace.setup_paid))))) return false;
       const [existing]=await query('SELECT role FROM memberships WHERE user_id=? AND org_id=?',[req.user.id,invite.org_id],db);
       if (existing && existing.role!=='guest') return false;
+      if (!permitsStaffSeat(workspace,await occupiedStaff(invite.org_id,db),existing?.role,invite.role)) return false;
       await query(`INSERT INTO memberships(user_id,org_id,role) VALUES (?,?,?) ON DUPLICATE KEY UPDATE role=VALUES(role)`,
         [req.user.id,invite.org_id,invite.role],db);
       await query('DELETE FROM workspace_invites WHERE token_hash=?',[token],db);
@@ -97,18 +104,21 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
     const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const role = req.body.role;
     if (!canManageUsers(user) || (!user.is_admin && org !== user.org_id)) return res.sendStatus(403);
-    if (!org || !email || email.length > 254 || !(user.is_admin ? accountRoles : ['guest',...teamRoles]).includes(role)) return res.sendStatus(422);
+    if (!org || !validEmail(email) || !(user.is_admin ? accountRoles : ['guest',...teamRoles]).includes(role)) return res.sendStatus(422);
     const inviteCode = req.body.invite === '1' ? random() : null;
+    if (inviteCode && !teamRoles.includes(role)) return res.sendStatus(422);
     const result = await transaction(async db => {
-      const [workspace] = await query('SELECT id FROM organizations WHERE id=? FOR UPDATE',[org],db);
+      const [workspace] = await query('SELECT * FROM organizations WHERE id=? FOR UPDATE',[org],db);
       if (!workspace) return 404;
       const [actor] = await query(`SELECT u.is_admin,m.role FROM users u LEFT JOIN memberships m
         ON m.user_id=u.id AND m.org_id=? WHERE u.id=?`,[org,user.id],db);
-      if (!actor?.is_admin && actor?.role !== 'owner') return 403;
+      if (!actor?.is_admin && (actor?.role!=='owner' || (workspace.plan_status!=='legacy' &&
+        (workspace.plan_status!=='active' || !workspace.setup_paid)))) return 403;
       if (!actor.is_admin && role === 'owner') return 403;
       const [target] = await query('SELECT id,is_admin FROM users WHERE email=?',[email],db);
       if (target?.is_admin) return 403;
       if (inviteCode) {
+        if (!permitsStaffSeat(workspace,await occupiedStaff(org,db),null,role)) return 409;
         await query('DELETE FROM workspace_invites WHERE org_id=? AND email=?',[org,email],db);
         await query(`INSERT INTO workspace_invites(token_hash,org_id,email,role,created_by,expires_at)
           VALUES (?,?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 7 DAY))`,[digest(inviteCode),org,email,role,user.id],db);
@@ -118,6 +128,8 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
       const [existing] = await query('SELECT role FROM memberships WHERE user_id=? AND org_id=?',[target.id,org],db);
       if (!existing || !actor.is_admin && existing.role==='owner') return 403;
       if (!actor.is_admin && existing.role==='guest' && role!=='guest') return 403;
+      if (workspace.plan_status!=='legacy' && (role==='owner' || existing.role==='owner') && existing.role!==role) return 403;
+      if (!permitsStaffSeat(workspace,await occupiedStaff(org,db),existing.role,role)) return 409;
       await query(`INSERT INTO memberships (user_id,org_id,role) VALUES (?,?,?)
         ON DUPLICATE KEY UPDATE role=VALUES(role)`,[target.id,org,role],db);
       await query('DELETE FROM workspace_invites WHERE org_id=? AND email=?',[org,email],db);
@@ -126,11 +138,14 @@ export function registerUserAdmin(app, privatePage, protectedWrite) {
     if (result === 404) return res.status(404).page('Account or workspace missing','<h1>Account or workspace missing</h1><p>Check the email address. The user must create an account before you can grant access.</p><a href="/workspace/users">Back to users</a>');
     if (result === 201) {
       const link = new URL('/workspace/invite/'+inviteCode,process.env.PUBLIC_URL || 'http://localhost:3000').href;
+      const sent = await sendAccountMail(email,'LaundroCat workspace invitation',
+        'Sign in or create an account with this email address, then accept your invitation within seven days:\n'+link);
       res.set('Referrer-Policy','no-referrer');
       return res.status(201).page('Invitation ready',`<section class="section narrow"><h1>Invitation ready</h1>
-        <p>Share this one-time link with ${escape(email)}. It expires in seven days.</p>
+        <p>${sent?'Invitation emailed to':'Share this one-time link with'} ${escape(email)}. It expires in seven days.</p>
         <label>Invitation link<input readonly value="${escape(link)}"></label><p><a href="/workspace/users">Back to users</a></p></section>`);
     }
+    if (result === 409) return res.status(409).page('Staff seats required','<h1>Staff seats required</h1><p>Add a paid seat or free an existing seat.</p><a href="/workspace/billing">Subscription billing</a>');
     if (result !== 303) return res.sendStatus(result);
     res.redirect(303,'/workspace/users');
   });

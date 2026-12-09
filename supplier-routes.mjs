@@ -1,5 +1,5 @@
 import { query,transaction } from './db.mjs';
-import { canViewParts } from './permissions.mjs';
+import { canViewParts, canOperate } from './permissions.mjs';
 import { categories,compare,destination,fixtureAdapter,https,idOf,orderStore,sandboxFixture,submitSandboxOrder,text,validation } from './dropship.mjs';
 import { ingestSupplier,saveFreight,saveOffer,saveWarehouse } from './supplier-import.mjs';
 import * as view from './supplier-views.mjs';
@@ -7,6 +7,7 @@ import * as view from './supplier-views.mjs';
 const root='/catalog/suppliers';
 const partOffers=id=>'/catalog/parts/'+id+'/offers';
 const admin=(req,res,next)=>req.user?.is_admin?next():res.sendStatus(403);
+const buyerWrite=(req,res,next)=>canOperate(req.user)?next():res.sendStatus(403);
 const buyer=(req,res,next)=>canViewParts(req.user)?next():res.sendStatus(403);
 const sample={postal:'75860',service:'pallet',quantity:'1'};
 const sandbox=fixtureAdapter();
@@ -150,7 +151,7 @@ export function registerSupplierRoutes(app,privatePage,protectedWrite){
       res.page('Offer comparison · '+part.part_number,view.offerPage(req.user,part,form,models,comparison));
     } catch(error){handled(error,res,partOffers(id));}
   });
-  app.post('/catalog/parts/:id/offers',protectedWrite,buyer,async(req,res)=>{
+  app.post('/catalog/parts/:id/offers',protectedWrite,buyerWrite,async(req,res)=>{
     const id=idOf(req.params.id), part=await partRecord(id,Boolean(req.user.is_admin));
     if(!part?.category) return res.sendStatus(404);
     try {
@@ -192,7 +193,7 @@ export function registerSupplierRoutes(app,privatePage,protectedWrite){
     }));
     res.page('Supplier cart',view.cartPage(req.user,cart,requests));
   });
-  app.post('/workspace/supplier-cart',protectedWrite,buyer,async(req,res)=>{
+  app.post('/workspace/supplier-cart',protectedWrite,buyerWrite,async(req,res)=>{
     const line=idOf(req.body.line);
     if(!line) return res.sendStatus(422);
     await query('DELETE FROM dropship_cart_lines WHERE org_id=? AND id=?',[req.user.org_id,line]);

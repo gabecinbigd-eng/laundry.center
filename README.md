@@ -87,3 +87,13 @@ Catalog admins manage supplier profiles, warehouse evidence, offers, freight quo
 For scheduled feeds, run `node scripts/import-supplier-feed.mjs VENDOR_ID /private/feed.json` with the vendor's normalized feed file. Use the same importer for EDI after translation to the input contract in `supplier-import.mjs`. Store feed files and authentication material outside the app's document root and Git. Keep marketing fields and customer sale prices under catalog admin control.
 
 The Encompass REST adapter targets its documented sandbox. After secure provisioning, run `node scripts/check-encompass-sandbox.mjs SECRET_REFERENCE 70372702P` to verify read access. The check does not order parts. Vendor-specific feed mappings and account capabilities must be verified before relying on their data. Production order dispatch is disabled.
+
+## Self-service accounts and billing
+
+Apply the schema migration before starting the new code. Existing workspaces keep their prior access until they choose Stripe billing. The legacy `accountant` role is migrated to `accounting`.
+
+Set a verified Resend sender and API key for verification, reset, and workspace invitation emails. Owners can copy a one-time invitation link if email delivery is unavailable. Set a stable, private 32-byte hex `ACCOUNT_TOTP_KEY` for authenticator enrollment and login. Password reset revokes sessions and keeps an enrolled authenticator in effect. Losing the authenticator requires a verified support recovery process.
+
+Create three Stripe prices in USD: $100 one-time setup, $72 monthly owner, and $2.50 monthly staff. Configure a Stripe customer portal for invoice history, payment methods, and cancellation. Disable subscription changes in that portal so staff quantities are managed in LaundroCat, where they are checked against current memberships. Free accounting seats do not appear on invoices. Staff increases are prorated and Stripe may charge immediately.
+
+Configure Stripe to deliver `checkout.session.completed` and `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted` to `/billing/stripe/webhook` on the app host. Set the signing secret for that destination. Use the server environment or a deployment secret store for all keys. Verify signup, email delivery, Checkout, seat changes, cancellation, and retry behavior with Stripe test credentials before enabling live billing.

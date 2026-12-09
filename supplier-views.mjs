@@ -1,3 +1,4 @@
+import { canOperate } from './permissions.mjs';
 import { escape } from './views.mjs';
 import { random } from './auth.mjs';
 import { categories, supplierCapabilities } from './dropship.mjs';
@@ -110,10 +111,10 @@ export function offerPage(user,part,fields,models,{offers,fitment}){
         <small>Reference price ${usd(o.reference)} ${o.referenceChecked?'· '+e(o.referenceChecked):''} ${o.referenceUrl?link(o.referenceUrl,'Source ↗'):''}</small>`:''),
       usd(o.price),e(o.stock),checked(o),o.distance==null?'Unknown':e(o.distance+' mi straight line'),
       o.handling==null?'Unknown':e(o.handling+' days'),o.arrival?e(o.arrival.join(' to ')):'Unknown',
-      usd(o.shipping),usd(o.total),form(user,path,o.canCart?'cart':'quote',copy+hidden('offer',o.id),o.canCart?'Add to cart':'Request a Quote'),
+      usd(o.shipping),usd(o.total),canOperate(user)?form(user,path,o.canCart?'cart':'quote',copy+hidden('offer',o.id),o.canCart?'Add to cart':'Request a Quote'):'',
     ]))}
     <p>Delivered totals are before tax. Availability and freight are checked for the selected ZIP, shipment options and quantity.</p>
-    ${details('Request a part or freight quote',form(user,path,'quote',copy+area('notes','Equipment configuration or receiving details'),'Request a Quote'))}
+    ${canOperate(user)?details('Request a part or freight quote',form(user,path,'quote',copy+area('notes','Equipment configuration or receiving details'),'Request a Quote')):''}
   </section>`;
 }
 export function cartPage(user,items,requests){
@@ -122,7 +123,7 @@ export function cartPage(user,items,requests){
     ${table(['Part','Quantity','Destination','Unit price','Freight','Delivered total',''],items.map(row=>[
       link('/catalog/parts/'+row.part_id+'/offers',row.part_number+' · '+row.name),e(row.quantity),e(row.postal_code),
       usd(row.offer?.price),usd(row.offer?.shipping),row.offer?.canCart?usd(row.offer.total):'Needs a fresh quote',
-      form(user,'/workspace/supplier-cart','remove',hidden('line',row.id),'Remove'),
+      canOperate(user)?form(user,'/workspace/supplier-cart','remove',hidden('line',row.id),'Remove'):'',
     ]))}
     ${total!=null?`<p>Delivered total before tax <strong>${usd(total)}</strong></p>`:''}
     <p>Supplier checkout is pending vendor approval.</p>

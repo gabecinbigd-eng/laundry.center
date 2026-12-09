@@ -13,6 +13,9 @@ import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
+import { registerAccountRoutes, emailVerification, mfaChallenge } from './account-routes.mjs';
+import { validEmail, validPassword } from './account-security.mjs';
 import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
@@ -43,6 +46,7 @@ app.use((req, res, next) => {
 });
 app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
 app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,origin));
+app.post('/billing/stripe/webhook',express.raw({type:'application/json',limit:'256kb'}),stripeWebhook);
 app.use(express.json({ limit: '24kb' }));
 app.use(['/workspace/valuation','/catalog/suppliers'],express.urlencoded({extended:false,limit:'256kb'}));
 app.use(express.urlencoded({ extended: false, limit: '24kb' }));
@@ -82,16 +86,19 @@ registerRepairKits(app, privatePage, protectedWrite);
 registerSupplierRoutes(app, privatePage, protectedWrite);
 registerMcpAccess(app, origin, privatePage, protectedWrite);
 
-const startSession = async (res, user, org, next) => {
-  const token = random();
-  await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',
+const startSession = async (res, user, org, next, existingToken) => {
+  const token = existingToken || random();
+  if (!existingToken) await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',
     [digest(token), user, org, random()]);
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerBillingRoutes(app,{origin,privatePage,protectedWrite});
+registerAccountRoutes(app,{origin,cookie,privatePage,protectedWrite,startSession});
+
 app.get('/signup', (req,res) => {
   res.set({ 'Cache-Control':'no-store','X-Robots-Tag':'noindex' });
-  res.page('Create a guest account',view.signup('',view.nextPage(req.query.next)));
+  res.page('Create an account',view.signup('',view.nextPage(req.query.next)));
 });
 app.post('/signup', async (req,res) => {
   if (req.headers.origin !== origin) return res.sendStatus(403);
@@ -100,8 +107,9 @@ app.post('/signup', async (req,res) => {
   const organization = input(req.body?.organization,150);
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   const next = view.nextPage(req.body.next);
-  const fail = (status,message) => res.status(status).page('Create a guest account',view.signup(message,next));
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !organization || password.length < 12 || password.length > 512) {
+  const fail = (status,message) => res.status(status).page('Create an account',view.signup(message,next));
+  const invitation = next.startsWith('/workspace/invite/') ? digest(next.split('/').at(-1)) : null;
+  if (!validEmail(email) || (!organization && !invitation) || !validPassword(password)) {
     return fail(422,'Enter an email, workspace name, and a password of at least 12 characters.');
   }
   if (!(await withinLimit('signup:ip:'+req.ip,20,3600))) return fail(429,'Try again later.');
@@ -109,12 +117,26 @@ app.post('/signup', async (req,res) => {
     const hash = passwordHash(password);
     const created = await transaction(async db => {
       const user = await query('INSERT INTO users(email,password_hash) VALUES (?,?)',[email,hash],db);
-      const org = await query('INSERT INTO organizations(name) VALUES (?)',[organization],db);
-      await query("INSERT INTO memberships (user_id,org_id,role) VALUES (?,?,'guest')",[user.insertId,org.insertId],db);
+      if (invitation) {
+        const [record] = await query(`SELECT org_id FROM workspace_invites
+          WHERE token_hash=? AND email=? AND expires_at>UTC_TIMESTAMP()`,[invitation,email],db);
+        if (!record) {
+          const error = new Error('Invalid invitation');
+          error.code = 'ACCOUNT_INVITE';
+          throw error;
+        }
+        await query("INSERT INTO memberships (user_id,org_id,role) VALUES (?,?,'guest')",
+          [user.insertId,record.org_id],db);
+        return {user:user.insertId,org:record.org_id};
+      }
+      const org = await query("INSERT INTO organizations(name,plan_status) VALUES (?,'unsubscribed')",[organization],db);
+      await query("INSERT INTO memberships (user_id,org_id,role) VALUES (?,?,'owner')",[user.insertId,org.insertId],db);
       return {user:user.insertId,org:org.insertId};
     });
-    await startSession(res,created.user,created.org,next);
+    await emailVerification({id:created.user,email},origin,next);
+    await startSession(res,created.user,created.org,next === '/workspace' ? '/account/security' : next);
   } catch(error) {
+    if (error.code==='ACCOUNT_INVITE') return fail(422,'Use the email address that received the invitation, or create a separate account.');
     if (error.code!=='ER_DUP_ENTRY') throw error;
     return fail(409,'This email already has an account. Sign in to continue.');
   }
@@ -204,7 +226,18 @@ app.post('/login', async (req, res) => {
     JOIN memberships m ON m.user_id=u.id WHERE u.email=? ORDER BY m.org_id LIMIT 1`, [email]);
   const hash = passwordHash(password, user?.password_hash.split(':')[0] || 'unused');
   if (!safeEqual(hash, user?.password_hash)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next));
-  await startSession(res,user.id,user.org_id,next);
+  const login = await transaction(async db => {
+    const [locked] = await query('SELECT password_hash,totp_secret FROM users WHERE id=? FOR UPDATE',[user.id],db);
+    if (locked?.password_hash!==user.password_hash) return null;
+    if (locked.totp_secret) return {challenge:await mfaChallenge(user,next,db)};
+    const token = random();
+    await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',
+      [digest(token),user.id,user.org_id,random()],db);
+    return {token};
+  });
+  if (!login) return res.status(401).page('Sign in',view.login('Sign in again.',next));
+  if (login.challenge) return res.cookie('lc_mfa',login.challenge,{...cookie,maxAge:300000}).redirect(303,'/account/mfa');
+  return startSession(res,null,null,next,login.token);
 });
 app.post('/logout', protectedWrite, async (req, res) => {
   await query('DELETE FROM sessions WHERE token_hash=?', [req.user.tokenHash]);

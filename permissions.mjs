@@ -1,10 +1,18 @@
-export const teamRoles = ['staff', 'accountant', 'manager'];
+export const teamRoles = ['staff', 'accounting'];
 export const accountRoles = ['guest', ...teamRoles, 'owner'];
-export const canManageUsers = user => Boolean(user?.is_admin || user?.role === 'owner');
-export const canViewParts = user => Boolean(user?.is_admin || (user?.role && user.role !== 'guest' && user.paid_workspace !== 0));
+export const canManageBilling = user => Boolean(user?.role === 'owner' && user.email_verified_at);
+const paid = user => user?.paid_workspace !== 0;
+export const canManageUsers = user => Boolean(user?.is_admin || (user?.role === 'owner' && paid(user)));
+export const canViewParts = user => Boolean(user?.is_admin ||
+  (paid(user) && ['owner','staff','accounting','accountant','manager','technician','engineer','catalog_manager'].includes(user?.role)));
 export const canOperate = user => Boolean(user?.is_admin ||
-  (user?.paid_workspace !== 0 && ['owner','manager','staff','technician','engineer'].includes(user?.role)));
-export const canManageLocations = user => Boolean(user?.is_admin || (user?.paid_workspace !== 0 && ['owner','manager'].includes(user?.role)));
-export const canEditPurchases = user => Boolean(user?.is_admin || user?.role === 'owner');
+  (paid(user) && ['owner','manager','staff','technician','engineer'].includes(user?.role)));
+export const canManageLocations = user => Boolean(user?.is_admin || (paid(user) && ['owner','manager'].includes(user?.role)));
+export const canEditPurchases = user => Boolean(user?.is_admin || (paid(user) && user?.role === 'owner'));
 export const canViewPurchases = user => canEditPurchases(user) ||
-  Boolean(user?.role === 'accountant' && canViewParts(user));
+  Boolean(['accounting','accountant'].includes(user?.role) && canViewParts(user));
+
+export const staffSeatRole = role => ['staff','manager','technician','engineer','catalog_manager'].includes(role);
+export const permitsStaffSeat = (workspace, occupied, previousRole, newRole) =>
+  !staffSeatRole(newRole) || staffSeatRole(previousRole) || workspace.plan_status === 'legacy' ||
+  (workspace.plan_status === 'active' && workspace.setup_paid === 1 && occupied < workspace.staff_seats);
