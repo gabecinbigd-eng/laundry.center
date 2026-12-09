@@ -86,7 +86,7 @@ export function home(groups, directory = []) {
   ];
   return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> Laundromat owner playbook &amp; portal</p>
   <h1>Build a store customers love — <em>and a life you own.</em></h1>
-  <p class="intro">Revenue struggles usually aren’t a mystery—they’re a clean-store, reliability, and service problem. LaundroCat gives you the practical self-help tools, equipment intelligence, and financing workflows to turn your laundromat into a calm, profitable business.</p>
+  <p class="intro">Revenue struggles usually aren’t a mystery—they’re a clean-store, reliability, and service problem. Laundry Center gives you the practical self-help tools, equipment intelligence, and financing workflows to turn your laundromat into a calm, profitable business.</p>
   <div class="hero-actions">${link('/signup','Start your workspace','button')}${link('/#playbook','See the 4-step playbook','button outline')}</div>
   <form action="/catalog" class="search hero-search">
     <label for="hero-brand" class="sr-only">Equipment brand</label>

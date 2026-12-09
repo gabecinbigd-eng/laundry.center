@@ -20,7 +20,7 @@ function page(res,title,body,status=200) {
 export async function emailVerification(user, origin, next) {
   if (!mailConfigured()) return false;
   const code = await issueAccountToken(user.id,'verify',86400,nextPage(next));
-  return sendAccountMail(user.email,'Verify your LaundroCat email',
+  return sendAccountMail(user.email,'Verify your Laundry Center email',
     'Verify your email using this link within 24 hours:\n'+origin+'/account/verify/'+code);
 }
 
@@ -96,7 +96,7 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
       const [user] = await query("SELECT id FROM users WHERE email=? AND account_status<>'inactive'",[email]);
       if (user) {
         const code = await issueAccountToken(user.id,'reset',1800);
-        await sendAccountMail(email,'Reset your LaundroCat password',
+        await sendAccountMail(email,'Reset your Laundry Center password',
           'Use this link within 30 minutes to reset your password:\n'+origin+'/account/reset/'+code);
       }
     }
@@ -183,7 +183,7 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
     });
     if (!result) return page(res,'Authenticator setup','<p role="alert">Check your password or enter a fresh code.</p><a href="/account/security">Account security</a>',422);
     if (result.secret) return page(res,'Add an authenticator',
-      `<p>Add a time-based account named LaundroCat in your authenticator app. Enter this setup key within ten minutes, then enter the current six-digit code.</p><p><code>${result.secret}</code></p>`+
+      `<p>Add a time-based account named Laundry Center in your authenticator app. Enter this setup key within ten minutes, then enter the current six-digit code.</p><p><code>${result.secret}</code></p>`+
       form('/account/mfa/enable',hidden('csrf',req.user.csrf)+otp,'Enable MFA'));
     return res.clearCookie('lc_session',cookie).redirect(303,'/login');
   });

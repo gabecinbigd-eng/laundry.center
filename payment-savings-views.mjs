@@ -17,7 +17,7 @@ function input(key,slider=false) {
 const grid = (keys,sliders=[])=>`<div class="savings-fields">${keys.map(key=>input(key,sliders.includes(key))).join('')}</div>`;
 
 export function calculator({embedded,origin}) {
-  const iframe=`<iframe src="${origin}${savingsPath}/embed" title="LaundroCat payment savings calculator" width="100%" height="1500" loading="lazy"></iframe>`;
+  const iframe=`<iframe src="${origin}${savingsPath}/embed" title="Laundry Center payment savings calculator" width="100%" height="1500" loading="lazy"></iframe>`;
   return `<link rel="stylesheet" href="/payment-savings.css"><script type="module" src="/payment-savings.js"></script>
   <section class="section savings" data-savings>
     <h1>Payment processing savings calculator</h1>
@@ -70,7 +70,7 @@ export function calculator({embedded,origin}) {
         <p data-pdf-status role="status"></p>
       </section>
     </div>
-    ${embedded?`<p><a href="${e(origin+savingsPath)}#better-rate" target="_blank" rel="noopener noreferrer">Request a better rate on LaundroCat</a></p>`:
+    ${embedded?`<p><a href="${e(origin+savingsPath)}#better-rate" target="_blank" rel="noopener noreferrer">Request a better rate on Laundry Center</a></p>`:
       `<section class="panel" id="better-rate"><h2>Request a better rate</h2>
       <p>Share your business details to request a review. You can also upload a redacted merchant statement for authorized fee analysis.</p>
       <a class="button" data-lead-link href="${savingsPath}/request">Request a better rate</a></section>
@@ -96,7 +96,7 @@ export function leadForm(token,configured,input={},error='') {
       <p>Upload one PDF up to 5 MB. Redact account and routing numbers, card numbers, credentials and customer details. The statement is available for authorized review for up to 30 days.</p>`:
       '<p>Statement uploads are currently unavailable. You can still request a review.</p>'}
     <label class="check-row"><input type="checkbox" name="consent" value="yes" required>
-      I authorize LaundroCat to contact me about this request and review any statement I provide for processing fees.</label>
+      I authorize Laundry Center to contact me about this request and review any statement I provide for processing fees.</label>
     <button>Submit rate request</button>
    </form></section>`;
 }
