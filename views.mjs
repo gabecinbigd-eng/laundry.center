@@ -407,13 +407,13 @@ export function signup(error='',next='/workspace') {
 
 export function workspace(user, assets, kits, history, locations, renewals=0) {
   if (!canViewParts(user)) {
-    return `<section class="section"><h1>${escape(user.name)}</h1><p>${user.role==='owner'?'Activate your subscription for workspace access.':'Guest access'}</p>
-    <p>${link('/catalog','Browse equipment')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user)?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
+    return `<section class="section"><h1>${escape(user.name)}</h1><p>${user.account_status==='demo'?'Demo access. Live workspace tools require account activation.':user.role==='owner'?'Activate your subscription for workspace access.':'Guest access'}</p>
+    <p>${link('/catalog','Browse equipment')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
     <form method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
   }
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
-  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user)?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
+  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${workspaceWide(user)?link('/workspace/supplier-cart','Supplier cart and quotes','button outline'):''}
   ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}

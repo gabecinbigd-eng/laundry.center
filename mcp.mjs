@@ -24,7 +24,7 @@ async function access(header){
   const supplied=typeof header==='string'?header.match(/^Bearer ([a-f0-9]{64})$/i)?.[1]:null;
   if (!supplied) return null;
   const [token]=await query(`SELECT t.user_id FROM catalog_mcp_tokens t JOIN users u ON u.id=t.user_id
-    WHERE t.token_hash=? AND t.expires_at>UTC_TIMESTAMP() AND u.is_admin=1`,[digest(supplied)]);
+    WHERE t.token_hash=? AND t.expires_at>UTC_TIMESTAMP() AND u.is_admin=1 AND u.account_status='active'`,[digest(supplied)]);
   return token?'write':null;
 }
 

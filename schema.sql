@@ -626,3 +626,11 @@ UPDATE memberships SET location_scope=IF(role='owner','all','selected') WHERE lo
 ALTER TABLE memberships MODIFY location_scope ENUM('all','selected') NOT NULL DEFAULT 'selected';
 UPDATE workspace_invites i SET location_ids=COALESCE((SELECT JSON_ARRAYAGG(l.id)
  FROM locations l WHERE l.org_id=i.org_id),JSON_ARRAY()) WHERE i.location_ids IS NULL;
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS account_status ENUM('demo','inactive','active') NOT NULL DEFAULT 'active';
+CREATE TABLE IF NOT EXISTS user_account_status_events (
+ id INT PRIMARY KEY AUTO_INCREMENT, user_id INT NOT NULL REFERENCES users(id),
+ changed_by INT NOT NULL REFERENCES users(id),
+ previous_status ENUM('demo','inactive','active') NOT NULL, next_status ENUM('demo','inactive','active') NOT NULL,
+ changed_at DATETIME NOT NULL, INDEX(user_id,id)
+);

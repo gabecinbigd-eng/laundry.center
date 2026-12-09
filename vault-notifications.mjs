@@ -13,7 +13,7 @@ export async function deliverRenewalReminder(job,origin,{db,send=sendAccountMail
     FROM location_document_reminders j JOIN location_documents d ON d.id=j.document_id AND d.renewal_on=j.renewal_on
     JOIN locations l ON l.id=d.location_id JOIN memberships m ON m.org_id=l.org_id AND m.user_id=j.recipient_id AND m.role='owner' AND (m.location_scope='all' OR EXISTS (
       SELECT 1 FROM membership_locations ml WHERE ml.user_id=m.user_id AND ml.org_id=m.org_id AND ml.location_id=l.id))
-    JOIN users u ON u.id=m.user_id WHERE j.document_id=? AND j.renewal_on=? AND j.recipient_id=? AND d.archived_at IS NULL
+    JOIN users u ON u.id=m.user_id AND u.account_status='active' WHERE j.document_id=? AND j.renewal_on=? AND j.recipient_id=? AND d.archived_at IS NULL
     AND d.renewal_on<=DATE_ADD(UTC_DATE(),INTERVAL d.reminder_days DAY)`,args,db);
   const sent=row && await send(row.email,'LaundroCat document renewal reminder',
     'A document at '+row.location+' needs renewal on '+row.renewal_on+'. Review the document in your workspace:\n'+origin+'/workspace/document-vault',
@@ -35,6 +35,7 @@ export async function queueRenewalReminders(origin) {
     SELECT d.id,d.renewal_on,m.user_id,UTC_TIMESTAMP() FROM location_documents d JOIN locations l ON l.id=d.location_id
     JOIN memberships m ON m.org_id=l.org_id AND m.role='owner' AND (m.location_scope='all' OR EXISTS (
       SELECT 1 FROM membership_locations ml WHERE ml.user_id=m.user_id AND ml.org_id=m.org_id AND ml.location_id=l.id))
+    JOIN users u ON u.id=m.user_id AND u.account_status='active'
     WHERE d.archived_at IS NULL AND d.renewal_on<=DATE_ADD(UTC_DATE(),INTERVAL d.reminder_days DAY)`);
   const jobs=await query(`SELECT j.document_id,j.renewal_on,j.recipient_id FROM location_document_reminders j
     JOIN location_documents d ON d.id=j.document_id AND d.renewal_on=j.renewal_on AND d.archived_at IS NULL

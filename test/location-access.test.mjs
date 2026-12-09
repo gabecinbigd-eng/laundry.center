@@ -37,7 +37,7 @@ test('admin and invitation flows keep permissions explicit across separate owner
   const original={execute:pool.execute,getConnection:pool.getConnection};
   const users=new Map([
     [1,{email:'owner@app.test',is_admin:0,display_name:'Primary'}],
-    [2,{email:'bookkeeper@app.test',is_admin:0,display_name:null}],
+    [2,{email:'bookkeeper@app.test',is_admin:0,display_name:null,account_status:'active'}],
     [3,{email:'admin@app.test',is_admin:1,display_name:'Admin'}],
     [4,{email:'partner@app.test',is_admin:0,display_name:null}],
   ]);
@@ -77,13 +77,16 @@ test('admin and invitation flows keep permissions explicit across separate owner
     if (sql.startsWith('UPDATE users SET display_name=')) {users.get(args[1]).display_name=args[0];return [{}];}
     if (sql.startsWith('DELETE FROM workspace_invites')) {emails.delete(args[0]);return [{}];}
     if (sql.startsWith('UPDATE sessions SET')) return [{}];
-    if (sql.startsWith('SELECT id,email,display_name,is_admin FROM users WHERE')) return wrap([brief(args[0])]);
+    if (sql.startsWith('SELECT id,email,display_name,is_admin,account_status FROM users WHERE')) return wrap([brief(args[0])]);
     if (sql.startsWith('SELECT m.org_id,m.role')) {
       return wrap([...people].filter(([key])=>key.endsWith(':'+args[0]))
-        .map(([key,value])=>({org_id:Number(key.split(':')[0]),name:key.startsWith('10:')?'First owner':'Second owner',...value})));
+        .map(([key,value])=>({org_id:Number(key.split(':')[0]),name:key.startsWith('10:')?'First owner':'Second owner',plan_status:key.startsWith('10:')?'active':'past_due',stripe_subscription:'sub_example',staff_seats:3,...value})));
     }
     if (sql.startsWith('SELECT id FROM users WHERE is_admin=1')) return wrap([{id:3}]);
-    if (sql.startsWith('SELECT is_admin FROM users')) return wrap([users.get(args[0])]);
+    if (sql.startsWith('SELECT account_status,is_admin FROM users')) return wrap([users.get(args[0])]);
+    if (sql.startsWith('UPDATE users SET account_status')) {users.get(args[1]).account_status=args[0];return [{}];}
+    if (sql.startsWith('INSERT INTO user_account_status_events')) return [{}];
+    if (sql.startsWith('SELECT is_admin,account_status FROM users')) return wrap([users.get(args[0])]);
     if (sql.startsWith('UPDATE users SET is_admin')) {users.get(args[1]).is_admin=Number(args[0]);return [{}];}
     if (sql.startsWith('DELETE FROM sessions')) {signouts++;return [{}];}
     if (sql.startsWith('DELETE FROM account_tokens') || sql.startsWith('DELETE FROM catalog_mcp_tokens')) return [{}];
@@ -132,14 +135,21 @@ test('admin and invitation flows keep permissions explicit across separate owner
     assert.match(detail,/South shop/);
     assert.match(detail,/Jane A\./);
     assert.match(detail,/value="admin"/);
+    assert.match(detail,/LaundroCat Workspace · Active/);
+    assert.match(detail,/LaundroCat Workspace · Past due/);
+    assert.match(detail,/value="demo"/);
     const ownerDetails=await (await api('/workspace/users/1','admin')).text();
     assert.match(ownerDetails,/North shop/);
     assert.match(ownerDetails,/West shop/);
     assert.match(ownerDetails,/South shop/);
+    assert.equal((await api('/workspace/users/2/status','owner',{status:'inactive'})).status,403);
+    assert.equal((await api('/workspace/users/2/status','admin',{status:'demo'})).status,303);
+    assert.equal((await api('/workspace/users/2/platform','admin',{platform:'admin'})).status,404);
+    assert.equal((await api('/workspace/users/2/status','admin',{status:'active'})).status,303);
     assert.equal((await api('/workspace/users/2/platform','owner',{platform:'admin'})).status,403);
     assert.equal((await api('/workspace/users/2/platform','admin',{platform:'admin'})).status,303);
     assert.equal(users.get(2).is_admin,1);
-    assert.equal(signouts,1);
+    assert.equal(signouts,3);
   } finally {
     Object.assign(pool,original);
     await new Promise(resolve=>server.close(resolve));

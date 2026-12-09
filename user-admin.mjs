@@ -5,6 +5,7 @@ import { occupiedStaff } from './billing.mjs';
 import { sendAccountMail, validEmail } from './account-security.mjs';
 import { displayName, grantableLocations, locationAllowed, memberAccess, permittedLocations, positiveId,
   replaceLocationGrants, selectedIds, workspaceWide } from './location-access.mjs';
+import { accountStatuses, activeAccount, setAccountStatus, subscriptionInfo } from './user-subscriptions.mjs';
 import { escape } from './views.mjs';
 
 export const hidden = (name,value)=>`<input type="hidden" name="${escape(name)}" value="${escape(value)}">`;
@@ -14,6 +15,11 @@ export const roleName = role => ({technician:'Technician (legacy)',engineer:'Eng
   (role ? role[0].toUpperCase()+role.slice(1) : '—');
 const inviteRoles=['owner',...teamRoles];
 const root='/workspace/users';
+const accountLabel=value=>accountStatuses[value]||'Active';
+function planText(row) {
+  const info=subscriptionInfo(row);
+  return info.plan==='None'||info.status==='Legacy'?info.plan:info.plan+' · '+info.status;
+}
 const visibleLocations=(org,db)=>query('SELECT id,name FROM locations WHERE org_id=? ORDER BY name,id',[org],db);
 
 const workspaces = user => user.is_admin
@@ -34,7 +40,7 @@ function canEditMember(actor,target) {
     (workspaceWide(actor) || (target.role!=='owner' && !workspaceWide(target) &&
       target.location_ids.some(location=>locationAllowed(actor,location)))))));
 }
-const paidOwner=(actor,workspace)=>Boolean(actor?.is_admin || (actor?.role==='owner' &&
+const paidOwner=(actor,workspace)=>Boolean(actor?.is_admin || (actor?.role==='owner' && activeAccount(actor) &&
   (workspace.plan_status==='legacy' || workspace.plan_status==='active' && workspace.setup_paid)));
 const bad=(res,status,message)=>res.status(status).page('Check user permissions',
   `<section class="section narrow"><h1>Check user permissions</h1><p role="alert">${escape(message)}</p><a href="${root}">Users and permissions</a></section>`);
@@ -100,21 +106,26 @@ export function registerUserAdmin(app,privatePage,protectedWrite) {
   app.get(root,privatePage,async(req,res)=>{
     const {user}=req;
     if (!canManageUsers(user)) return res.sendStatus(403);
-    const [users,locations]=await Promise.all([
-      user.is_admin?query('SELECT id,email,display_name,is_admin FROM users ORDER BY COALESCE(display_name,email),email'):
-        query(`SELECT u.id,u.email,u.display_name,u.is_admin,m.role,m.location_scope FROM memberships m JOIN users u ON u.id=m.user_id
+    const [users,locations,subscriptions]=await Promise.all([
+      user.is_admin?query('SELECT id,email,display_name,is_admin,account_status FROM users ORDER BY COALESCE(display_name,email),email'):
+        query(`SELECT u.id,u.email,u.display_name,u.is_admin,u.account_status,m.role,m.location_scope FROM memberships m JOIN users u ON u.id=m.user_id
           WHERE m.org_id=? ORDER BY COALESCE(u.display_name,u.email),u.email`,[user.org_id]),
       visibleLocations(user.org_id),
+      query(`SELECT m.user_id,o.name,o.plan_status,o.stripe_customer,o.stripe_subscription FROM memberships m
+        JOIN organizations o ON o.id=m.org_id WHERE (?=1 OR m.org_id=?) ORDER BY o.name`,[user.is_admin?1:0,user.org_id]),
     ]);
+    const plans=Map.groupBy(subscriptions,row=>row.user_id);
     const rows=workspaceWide(user)?users:(await Promise.all(users.map(async target=>({
       ...target,access:await memberAccess(user.org_id,target.id),
     })))).filter(row=>canEditMember(user,row.access) || row.id===user.id);
     const roles=inviteRoles;
     res.page('Users and permissions',`<section class="section"><h1>Users and permissions</h1>
       <p><a href="/workspace">Workspace</a> · <a href="/workspace/switch">Switch workspace</a></p>
-      <div class="panel part-grid"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th></tr></thead><tbody>
+      <div class="panel part-grid"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Account status</th><th scope="col">Workspace subscriptions</th></tr></thead><tbody>
       ${rows.map(row=>`<tr><th scope="row"><a href="${root}/${row.id}">${escape(row.display_name||row.email)}</a></th>
-        <td>${escape(row.email)}</td><td>${escape(row.is_admin?'Admin':roleName(row.role))}</td></tr>`).join('')}</tbody></table></div>
+        <td>${escape(row.email)}</td><td>${escape(row.is_admin?'Admin':roleName(row.role))}</td>
+        <td>${escape(accountLabel(row.account_status))}</td>
+        <td>${(plans.get(row.id)||[]).map(plan=>`<small>${escape(plan.name)} · ${escape(planText(plan))}</small>`).join('')||'No workspace subscription'}</td></tr>`).join('')}</tbody></table></div>
       <h2>Invite someone to ${escape(user.name)}</h2>
       <form class="panel stack" action="${root}/invite" method="post">${csrf(user)}
       <label>Name<input name="name" maxlength="150" autocomplete="name" required></label>
@@ -126,9 +137,9 @@ export function registerUserAdmin(app,privatePage,protectedWrite) {
   app.get(root+'/:id',privatePage,async(req,res)=>{
     const target=positiveId(req.params.id),{user}=req;
     if (!target || !canManageUsers(user)) return res.sendStatus(403);
-    const [identity]=await query('SELECT id,email,display_name,is_admin FROM users WHERE id=?',[target]);
+    const [identity]=await query('SELECT id,email,display_name,is_admin,account_status FROM users WHERE id=?',[target]);
     if (!identity) return res.sendStatus(404);
-    const rows=await query(`SELECT m.org_id,m.role,m.location_scope,o.name FROM memberships m JOIN organizations o ON o.id=m.org_id
+    const rows=await query(`SELECT m.org_id,m.role,m.location_scope,o.name,o.plan_status,o.stripe_customer,o.stripe_subscription,o.staff_seats FROM memberships m JOIN organizations o ON o.id=m.org_id
       WHERE m.user_id=? AND (?=1 OR o.id=?) ORDER BY o.name`,[target,user.is_admin?1:0,user.org_id]);
     const records=await Promise.all(rows.map(async row=>{
       const access=await memberAccess(row.org_id,target);
@@ -137,21 +148,39 @@ export function registerUserAdmin(app,privatePage,protectedWrite) {
         editable:row.location_scope!=='all' && canEditMember(user,access) && (workspaceWide(user) || row.role!=='owner')};
     }));
     if (!user.is_admin && !records.some(row=>workspaceWide(user) || row.editable || target===user.id)) return res.sendStatus(404);
-    const tiles=records.map(row=>`<article class="panel"><h2>${escape(row.name)}</h2>
+    const tiles=records.map(row=>{
+      const plan=subscriptionInfo(row);
+      return `<article class="panel"><h2>${escape(row.name)}</h2>
+      <p>Subscription · ${escape(planText(row))}${plan.seats===null?'':` · ${plan.seats} paid staff seats`}</p>
       <p>${escape(roleName(row.role))}${row.location_scope==='all'?' · All workspace locations':''}</p>
       <ul>${row.visible.map(location=>`<li>${escape(location.name)}</li>`).join('')||'<li>No assigned locations</li>'}</ul>
       ${row.editable?`<form class="stack" action="${root}/${target}/access" method="post">${csrf(user)}${hidden('org',row.org_id)}
         ${workspaceWide(user)&&target!==user.id?`<label>Role ${rolePicker(accountRoles.includes(row.role)?accountRoles:[...accountRoles,row.role],row.role)}</label>`:
         hidden('role',row.role)}
         ${locationsPicker(row.locations,row.visible.map(location=>location.id))}
-        <button>Save location access</button></form>`:''}</article>`).join('');
+        <button>Save location access</button></form>`:''}</article>`;
+    }).join('');
     res.page('User details',`<section class="section"><p><a href="${root}">Users and permissions</a></p>
-      <h1>${escape(identity.display_name||identity.email)}</h1><p>${escape(identity.email)}</p>
+      <h1>${escape(identity.display_name||identity.email)}</h1><p>${escape(identity.email)} · ${escape(accountLabel(identity.account_status))}</p>
+      ${user.is_admin && !identity.is_admin?`<form class="panel stack" action="${root}/${target}/status" method="post">${csrf(user)}
+        <label>Account status<select name="status">
+          ${Object.entries(accountStatuses).map(([value,label])=>`<option value="${value}" ${value===identity.account_status?'selected':''}>${label}</option>`).join('')}
+        </select></label>
+        <p>Demo allows preview access. Inactive blocks sign-in. Active uses the workspace subscription and assigned permissions.</p>
+        <button>Save account status</button></form>`:''}
       ${user.is_admin && target!==user.id?`<form class="panel stack" action="${root}/${target}/platform" method="post">${csrf(user)}
         <label>Platform permissions<select name="platform"><option value="member" ${identity.is_admin?'':'selected'}>Workspace member</option>
         <option value="admin" ${identity.is_admin?'selected':''}>Admin</option></select></label>
         <p>Platform Admin grants access to every workspace and location. Use the Location admin workspace role for access limited to selected locations.</p><button>Save platform permissions</button></form>`:''}
       ${tiles||'<p>No workspace memberships.</p>'}</section>`);
+  });
+
+  app.post(root+'/:id/status',protectedWrite,async(req,res)=>{
+    if (!req.user.is_admin) return res.sendStatus(403);
+    const target=positiveId(req.params.id),status=req.body.status;
+    if (typeof status!=='string' || !Object.hasOwn(accountStatuses,status)) return bad(res,422,'Choose Demo, Inactive, or Active.');
+    if (!await setAccountStatus(req.user,target,status)) return bad(res,403,'Account status can be changed for workspace members.');
+    return res.redirect(303,root+'/'+target);
   });
 
   app.post(root+'/:id/platform',protectedWrite,async(req,res)=>{
@@ -160,9 +189,10 @@ export function registerUserAdmin(app,privatePage,protectedWrite) {
     const saved=await transaction(async db=>{
       const admins=await query('SELECT id FROM users WHERE is_admin=1 ORDER BY id FOR UPDATE',[],db);
       if (!admins.some(row=>row.id===req.user.id)) return false;
-      const [existing]=await query('SELECT is_admin FROM users WHERE id=? FOR UPDATE',[target],db);
+      const [existing]=await query('SELECT is_admin,account_status FROM users WHERE id=? FOR UPDATE',[target],db);
       if (!existing) return false;
       const enabled=value==='admin';
+      if (enabled && !activeAccount(existing)) return false;
       if (Boolean(existing.is_admin)!==enabled) {
         await query('UPDATE users SET is_admin=? WHERE id=?',[enabled,target],db);
         await query('DELETE FROM sessions WHERE user_id=?',[target],db);

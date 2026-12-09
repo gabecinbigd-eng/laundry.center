@@ -26,6 +26,7 @@ import { registerStoreScorecard } from './store-scorecard-routes.mjs';
 import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
 import { registerAccountRoutes, emailVerification, mfaChallenge } from './account-routes.mjs';
 import { validEmail, validPassword } from './account-security.mjs';
+import { userMaySignIn } from './user-subscriptions.mjs';
 import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
@@ -243,13 +244,13 @@ app.post('/login', async (req, res) => {
   if (!(await withinLimit('login:ip:' + req.ip, 60, 900)) || !(await withinLimit('login:email:' + email, 8, 900))) {
     return res.status(429).page('Sign in', view.login('Too many attempts. Try again later.', next));
   }
-  const [user] = await query(`SELECT u.id,u.password_hash,m.org_id FROM users u
+  const [user] = await query(`SELECT u.id,u.password_hash,u.account_status,m.org_id FROM users u
     JOIN memberships m ON m.user_id=u.id WHERE u.email=? ORDER BY m.org_id LIMIT 1`, [email]);
   const hash = passwordHash(password, user?.password_hash.split(':')[0] || 'unused');
-  if (!safeEqual(hash, user?.password_hash)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next));
+  if (!safeEqual(hash,user?.password_hash) || !userMaySignIn(user)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next));
   const login = await transaction(async db => {
-    const [locked] = await query('SELECT password_hash,totp_secret FROM users WHERE id=? FOR UPDATE',[user.id],db);
-    if (locked?.password_hash!==user.password_hash) return null;
+    const [locked] = await query('SELECT password_hash,totp_secret,account_status FROM users WHERE id=? FOR UPDATE',[user.id],db);
+    if (!userMaySignIn(locked) || locked.password_hash!==user.password_hash) return null;
     if (locked.totp_secret) return {challenge:await mfaChallenge(user,next,db)};
     const token = random();
     await query('INSERT INTO sessions VALUES (?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 12 HOUR))',

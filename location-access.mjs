@@ -11,12 +11,12 @@ export function selectedIds(value) {
 }
 export const workspaceWide = user=>Boolean(user && (user.is_admin || !Array.isArray(user.location_ids)));
 export const locationAllowed = (user,id)=>workspaceWide(user) || Boolean(id && user?.location_ids?.includes(Number(id)));
-export const canGrantLocationAccess = user=>Boolean(user?.is_admin || user?.role==='owner' && user.paid_workspace!==0);
+export const canGrantLocationAccess = user=>Boolean(user?.is_admin || user?.role==='owner' && user.paid_workspace!==0 && (user.account_status===undefined || user.account_status==='active'));
 export const teamLocationRoles=['staff','accounting','accountant','manager','technician','engineer','catalog_manager'];
 export const permittedLocations=(user,rows)=>rows.filter(row=>locationAllowed(user,row.id));
 
 export async function memberAccess(org,id,db) {
-  const [row]=await query(`SELECT u.is_admin,m.role,m.location_scope FROM users u
+  const [row]=await query(`SELECT u.is_admin,m.role,m.location_scope,u.account_status FROM users u
     LEFT JOIN memberships m ON m.user_id=u.id AND m.org_id=? WHERE u.id=?`,[org,id],db);
   if (!row) return null;
   if (row.is_admin || row.location_scope==='all') return {...row,location_ids:null};

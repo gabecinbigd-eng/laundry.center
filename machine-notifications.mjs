@@ -15,7 +15,7 @@ export async function deliverMachineNotification(orderId,origin,{db,send=sendAcc
     LEFT JOIN locations l ON l.id=a.location_id AND l.org_id=a.org_id
     JOIN memberships m ON m.org_id=a.org_id AND m.role='owner' AND (m.location_scope='all' OR EXISTS (
       SELECT 1 FROM membership_locations ml WHERE ml.user_id=m.user_id AND ml.org_id=m.org_id AND ml.location_id=a.location_id))
-    JOIN users u ON u.id=m.user_id
+    JOIN users u ON u.id=m.user_id AND u.account_status='active'
     JOIN machine_report_notifications n ON n.order_id=w.id
     WHERE w.id=? ORDER BY u.email LIMIT 50`,[orderId],db);
   const details = owners[0];

@@ -1,3 +1,4 @@
+import { userMaySignIn } from './user-subscriptions.mjs';
 import { query, transaction } from './db.mjs';
 import { digest, passwordHash, random, safeEqual, withinLimit } from './auth.mjs';
 import { accountToken, issueAccountToken, mailConfigured, newTotpSecret, seal, sendAccountMail,
@@ -29,7 +30,7 @@ async function consume(code,purpose,work) {
   return transaction(async db => {
     const [user] = await query('SELECT * FROM users WHERE id=? FOR UPDATE',[token.user_id],db);
     const locked = await accountToken(code,purpose,db);
-    if (!user || !locked) return null;
+    if (!userMaySignIn(user) || !locked) return null;
     const result = await work(user,locked,db);
     if (result) await query('DELETE FROM account_tokens WHERE token_hash=?',[locked.token_hash],db);
     return result;
@@ -92,7 +93,7 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
     if (!await limited(req,'reset')) return res.sendStatus(429);
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     if (validEmail(email) && await withinLimit('reset:email:'+email,3,900) && mailConfigured()) {
-      const [user] = await query('SELECT id FROM users WHERE email=?',[email]);
+      const [user] = await query("SELECT id FROM users WHERE email=? AND account_status<>'inactive'",[email]);
       if (user) {
         const code = await issueAccountToken(user.id,'reset',1800);
         await sendAccountMail(email,'Reset your LaundroCat password',
