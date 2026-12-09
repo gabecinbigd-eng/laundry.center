@@ -3,7 +3,7 @@ export const mailbox='gabe@4dfw.biz';
 export const subject='US Distribution and Embedded Payments Partnership — Commercial Laundry and Vending';
 // Email entries are published sales or partnership routes. Blank entries require the linked inquiry form.
 export const targets=[
- ['payroc','Payroc',1,'','https://partners.payroc.com/contact','Payroc’s embedded merchant boarding and certified unattended device options'],
+ ['payroc','Payroc',1,'payroc-integrations@payroc.com','https://docs.payroc.com/guides/testing/funding-instructions','Payroc’s embedded merchant boarding and certified unattended device options'],
  ['nmi','NMI',1,'sales@nmi.com','https://support.nmi.com/hc/en-gb/requests/new','NMI Merchant Sign-up, Direct Connect and gateway reseller economics'],
  ['finco','FinCo Payments',1,'yourconsultant@fincopayments.com','https://fincopayments.com/contact','interchange-plus comparisons and which acquirer, processor and gateway would serve unattended laundry'],
  ['wevend','WeVend',1,'sales@wevend.com','https://www.wevend.com/resources/contact-us/','PayPro Max and the hardware/firmware matrix for MDB, pulse and RS-232 retrofits'],
@@ -16,7 +16,7 @@ export const targets=[
  ['usaepay','USAePay',1,'resellers@usaepay.com','https://help.usaepay.com/merchant/resources/points-of-access/','gateway reseller terms, processor compatibility and portability within the NMI portfolio'],
  ['payrange','PayRange',2,'sales@payrange.com','https://payrange.com/about/contact-us/','BluKey installations, licensed hardware, service plan fees and serial or pulse laundry fitment'],
  ['nayax','Nayax',2,'ussales@nayax.com','https://shop.nayax.com/usa_en/faq','US unattended hardware, MDB and pulse harnesses and settlement reporting'],
- ['cantaloupe','Cantaloupe',2,'','https://www.cantaloupe.com/contact/','Engage equipment and the laundry pilot’s certified terminal and harness fitments'],
+ ['cantaloupe','Cantaloupe',2,'info@cantaloupe.com','https://getmore.cantaloupe.com/vendor/index.html','Engage equipment and the laundry pilot’s certified terminal and harness fitments'],
  ['kiosoft','KioSoft',2,'sales@kiosoft.com','https://kiosoft.com/wp-content/uploads/2025/06/FMB-Laundry-Case-Study-Mar-10-2025.pdf#page=8','CleanPay hardware, installed costs and processor and machine compatibility'],
  ['fascard','FasCard / Card Concepts',2,'sales@laundrycard.com','https://www.laundrycard.com/wp-content/uploads/LaundryCard-Info-Card.pdf#page=2','FasCard retrofit readers, control boards, reselling and reporting'],
  ['esd','ESD',2,'sales@esdcard.com','https://esdcard.com/electronic-payment-systems/','laundry card and hybrid payment systems and machine-specific retrofit requirements'],
@@ -25,8 +25,8 @@ export const targets=[
  ['id-tech','ID TECH',3,'sales@idtechproducts.com','https://idtechproducts.com/wp-content/uploads/2025/06/VP6825_Datasheet_v06.13.25.pdf#page=2','VP6825 and unattended payment modules with certified acquirer combinations'],
  ['pax','PAX Technology',3,'sales@pax.us','https://faqs.pax.us/wp-content/uploads/2022/02/Simple_Register_UserGuide_v1.0_11-20-2020.pdf#page=58','US distribution, unattended equipment and PAXSTORE device provisioning'],
  ['ingenico','Ingenico',3,'partnerin.onboarding@ingenico.com','https://ingenico.com/sites/default/files/2025-02/PartnerIN_%20ProgramGuide_NORTH_AMERICA_%20FEB25.pdf#page=5','North American PartnerIN distribution and self-service devices'],
- ['verifone','Verifone',3,'','https://www.verifone.com/en-us/contact','North American unattended terminals, partner catalog and reprovisioning'],
- ['newland','Newland Payment Technology',3,'','https://www.newlandnpt.com/support.html/','US distribution of unattended devices, interfaces and certified payment integrations'],
+ ['verifone','Verifone',3,'','https://www.verifone.com/en-us/contact/contact-us','North American unattended terminals, partner catalog and reprovisioning'],
+ ['newland','Newland Payment Technology',3,'pos@newlandnpt.com','https://www.newlandnpt.com/support.html/','US distribution of unattended devices, interfaces and certified payment integrations'],
  ['laundroworks','Laundroworks',2,'info@laundroworks.com','https://laundroworks.com/become-distributor','US distribution for serial laundry devices, MDB vending compatibility and merchant reporting'],
  ['paycomplete','PayComplete',3,'info@paycomplete.com','https://paycomplete.com/request-a-demo/','PayConnect systems, US unattended distribution and integration for small-ticket equipment']
 ];

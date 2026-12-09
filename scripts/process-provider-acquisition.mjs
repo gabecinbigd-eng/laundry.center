@@ -40,9 +40,18 @@ async function seed() {
       const [{ id }] = await query('SELECT id FROM payment_providers WHERE slug=?', [slug], db);
       await query(`INSERT IGNORE INTO payment_research_sources(provider_id,source_key,title,url,observed_on)
         VALUES(?,'acquisition-contact','Published partnership contact',?,?)`, [id, route, observed], db);
+      const [{ source_id }] = await query(`SELECT id AS source_id FROM payment_research_sources
+        WHERE provider_id=? AND source_key='acquisition-contact'`,[id],db);
+      await query(`UPDATE payment_research_sources SET url=? WHERE id=? AND url<>?`,[route,source_id,route],db);
+      await query(`INSERT INTO payment_contacts(provider_id,source_id,role,email,contact_url)
+        VALUES(?,?,'Acquisition campaign',?,?) ON DUPLICATE KEY UPDATE email=VALUES(email),contact_url=VALUES(contact_url)`,
+      [id,source_id,recipient||null,route],db);
       await query(`INSERT IGNORE INTO payment_acquisition_pipeline(provider_id,campaign,priority,state,route,recipient,verified_on,blocked_reason)
         VALUES(?,?,?,?,?,?,?,?)`, [id, campaign, priority, 'contact_verified', route, recipient || null, observed,
         recipient ? null : 'Official inquiry form requires manual submission.'], db);
+      if (recipient) await query(`UPDATE payment_acquisition_pipeline SET recipient=?, route=?,
+        blocked_reason=IF(state='contact_verified',NULL,blocked_reason) WHERE provider_id=? AND recipient IS NULL`,
+      [recipient,route,id],db);
     });
   }
 }
