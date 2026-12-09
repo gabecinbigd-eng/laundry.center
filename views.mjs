@@ -342,7 +342,7 @@ export function workspace(user, assets, kits, history, locations) {
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
   <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
-  ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')}</p>`:''}
+  ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${link('/workspace/supplier-cart','Supplier cart and quotes','button outline')}
   ${workspaceLocations(user, locations)}
   <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
@@ -384,7 +384,7 @@ function locationCard(location, canEdit, canValue, canScore, canFinance) {
     <div class="section-title"><h3>${escape(location.name)}</h3>
     ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
     <p>${escape(business)}</p>
-    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}${canFinance?' · '+link('/workspace/locations/'+location.id+'/financials','Financials'):''}</p>
+    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator')+' · '+link('/workspace/equipment-financing?location='+location.id,'Equipment financing'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}${canFinance?' · '+link('/workspace/locations/'+location.id+'/financials','Financials'):''}</p>
     <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
     ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
     ${escape(location.country)}</address>

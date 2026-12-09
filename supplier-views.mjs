@@ -1,4 +1,4 @@
-import { canOperate } from './permissions.mjs';
+import { canOperate, canConfigureFinance } from './permissions.mjs';
 import { escape } from './views.mjs';
 import { random } from './auth.mjs';
 import { categories, supplierCapabilities } from './dropship.mjs';
@@ -52,7 +52,8 @@ export function dashboard(user,{vendors,products,requests,orders,claims}){
     <h2>Customer quote requests</h2>${requests.length?requests.map(r=>details('#'+r.id+' · '+r.part_number+' · '+r.status,
       `<p>${e(r.organization+' · '+r.email+' · '+r.postal_code+' · Qty '+r.quantity+' · '+choice(r.service))}</p>
        <p>${e(r.accessorials[0]==='1'?'Liftgate requested. ':'')}${e(r.accessorials[1]==='1'?'Appointment requested. ':'')}${e(r.accessorials[2]==='1'?'Receiving dock available.':'')}</p>
-       <p>${e(r.serial_number||'')} ${e(r.notes)}</p>`+
+       <p>${e(r.serial_number||'')} ${e(r.notes)}</p>
+       ${r.financing_id?`<p>${link('/workspace/equipment-financing/'+r.financing_id,'Financing application')} · ${e(r.financing_stage)}${r.financing_order?' · PO '+e(r.financing_order):''}${r.financing_delivery?' · Delivery '+e(r.financing_delivery):''}</p>`:''}`+
       form(user,root,'reply',hidden('request',r.id)+select('status','Status',['requested','reviewing','quoted','closed'].map(s=>[s,s]),r.status,'')+
         area('response','Customer-facing response',r.response),'Save quote response'))).join(''):'<p>No quote requests.</p>'}
     <h2>Supplier fitment claims to review</h2>${table(['OEM number','Supplier','Model','Claim reference'],claims.map(c=>[e(c.part_number),e(c.vendor),e(c.model_number),e(c.reference)]))}
@@ -128,7 +129,7 @@ export function cartPage(user,items,requests){
     ${total!=null?`<p>Delivered total before tax <strong>${usd(total)}</strong></p>`:''}
     <p>Supplier checkout is pending vendor approval.</p>
     <h2>Quote requests</h2>${table(['Part','ZIP','Quantity','Status','Supplier desk response'],requests.map(r=>[
-      e(r.part_number+' · '+r.name),e(r.postal_code),e(r.quantity),e(r.status),e(r.response||'Pending review'),
+      e(r.part_number+' · '+r.name),e(r.postal_code),e(r.quantity),e(r.status),e(r.response||'Pending review')+(r.financing_id&&canConfigureFinance(user)?' · '+link('/workspace/equipment-financing/'+r.financing_id,'Financing application'):''),
     ]))}
   </section>`;
 }

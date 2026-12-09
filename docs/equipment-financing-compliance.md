@@ -1,0 +1,10 @@
+# Equipment financing launch decisions
+
+Confirm these with financing counsel and the selected lender before enabling live submission, offering financing terms to customers, or earning or charging a fee.
+
+- [ ] Decide whether LaundroCat introduces applicants, brokers financing, packages applications, or acts as a lender. Check licensing, registration, exemptions, and permissible compensation for each product and state served. Confirm whether Texas Chapter 398 applies if any offer is tied to sales or revenue. [Texas OCCC guidance](https://occc.texas.gov/industry/regulated-lenders/commercial-sales-based-finance/)
+- [ ] Obtain signed partner terms. Identify who pays each referral or origination fee, when it is earned, whether it is financed, how it is disclosed, what triggers a clawback, and how funding is reconciled. Confirm what must be disclosed when provider compensation influences placement.
+- [ ] Confirm who provides the commercial financing offer disclosures and when. Ask the lender to approve display language for the calculator, applications, referral links, and any fees. Confirm SBA agent rules and Form 159 if using 7(a) or 504 financing. [SBA Form 159](https://legacy.sba.gov/document/sba-form-159-fee-disclosure-compensation-agreement)
+- [ ] Confirm lender responsibilities for credit inquiries, applicant consent, decision notices, and fair-lending controls. Approve the hosted application handoff and determine which application identifiers and status events LaundroCat is allowed to receive.
+- [ ] Define the handling, access, retention, and deletion policy for downloaded financing packets and partner data. Confirm applicability of the FTC Safeguards Rule to the chosen role and agree on security and incident-response responsibilities. [FTC guidance](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know)
+- [ ] Confirm when the lender allows supplier orders, delivery acknowledgment, and release of funds. Record evidence for each stage and use synthetic applications to verify approvals, attribution and reconciliation before going live.

@@ -32,8 +32,8 @@ export function registerSupplierRoutes(app,privatePage,protectedWrite){
     const [vendors,products,requests,orders,claims]=await Promise.all([
       query(`SELECT v.id,v.name,c.* FROM catalog_vendors v LEFT JOIN supplier_connections c ON c.vendor_id=v.id ORDER BY v.name`),
       query(`SELECT p.id,p.name,p.part_number,p.marketing_sku,p.published,d.* FROM dropship_products d JOIN parts p ON p.id=d.part_id ORDER BY p.name`),
-      query(`SELECT q.*,p.part_number,p.name AS part_name,o.name AS organization,u.email FROM supplier_quote_requests q
-        JOIN parts p ON p.id=q.part_id JOIN organizations o ON o.id=q.org_id JOIN users u ON u.id=q.user_id ORDER BY q.id DESC LIMIT 100`),
+      query(`SELECT q.*,p.part_number,p.name AS part_name,o.name AS organization,u.email,loan.id AS financing_id,loan.stage AS financing_stage,loan.purchase_order AS financing_order,loan.delivery_reference AS financing_delivery FROM supplier_quote_requests q
+        JOIN parts p ON p.id=q.part_id JOIN organizations o ON o.id=q.org_id JOIN users u ON u.id=q.user_id LEFT JOIN equipment_loans loan ON loan.supplier_quote_id=q.id AND loan.org_id=q.org_id ORDER BY q.id DESC LIMIT 100`),
       query(`SELECT o.*,v.name AS vendor FROM supplier_orders o JOIN catalog_vendors v ON v.id=o.vendor_id ORDER BY o.id DESC LIMIT 50`),
       query(`SELECT p.part_number,v.name AS vendor,m.model_number,c.reference,c.recorded_at FROM supplier_fitment_claims c
         JOIN supplier_offers o ON o.id=c.offer_id JOIN catalog_vendors v ON v.id=o.vendor_id JOIN parts p ON p.id=o.part_id
@@ -183,8 +183,8 @@ export function registerSupplierRoutes(app,privatePage,protectedWrite){
     const [items,requests]=await Promise.all([
       query(`SELECT c.*,o.part_id,p.part_number,p.name FROM dropship_cart_lines c JOIN supplier_offers o ON o.id=c.offer_id
         JOIN parts p ON p.id=o.part_id WHERE c.org_id=? ORDER BY c.id DESC LIMIT 100`,[req.user.org_id]),
-      query(`SELECT q.id,q.status,q.response,q.postal_code,q.quantity,p.part_number,p.name FROM supplier_quote_requests q
-        JOIN parts p ON p.id=q.part_id WHERE q.org_id=? ORDER BY q.id DESC LIMIT 100`,[req.user.org_id]),
+      query(`SELECT q.id,q.status,q.response,q.postal_code,q.quantity,p.part_number,p.name,loan.id AS financing_id,loan.stage AS financing_stage FROM supplier_quote_requests q
+        JOIN parts p ON p.id=q.part_id LEFT JOIN equipment_loans loan ON loan.supplier_quote_id=q.id AND loan.org_id=q.org_id WHERE q.org_id=? ORDER BY q.id DESC LIMIT 100`,[req.user.org_id]),
     ]);
     const cart=await Promise.all(items.map(async row=>{
       const dest={postal:row.postal_code,quantity:row.quantity,service:row.service,accessorials:row.accessorials,modelId:row.model_id,serial:row.serial_number};

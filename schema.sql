@@ -496,3 +496,30 @@ CREATE TABLE IF NOT EXISTS financing_partners (
  relationship_notes VARCHAR(1400) NOT NULL DEFAULT '',
  INDEX(relationship,partner_type,name)
 );
+
+CREATE TABLE IF NOT EXISTS equipment_loans (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL REFERENCES organizations(id),
+ location_id INT NOT NULL REFERENCES locations(id), lender_id INT NOT NULL REFERENCES financing_partners(id),
+ created_by INT NOT NULL REFERENCES users(id),
+ title VARCHAR(160) NOT NULL, currency CHAR(3) NOT NULL, scenario JSON NOT NULL,
+ stage ENUM('draft','submitted','approved','ordered','delivered','funded') NOT NULL DEFAULT 'draft',
+ lender_reference VARCHAR(150) NULL, purchase_order VARCHAR(150) NULL, delivery_reference VARCHAR(150) NULL,
+ funding_reference VARCHAR(150) NULL,
+ supplier_quote_id INT NULL REFERENCES supplier_quote_requests(id),
+ UNIQUE(supplier_quote_id), INDEX(org_id,id), INDEX(stage,id),
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS equipment_loan_events (
+ id INT PRIMARY KEY AUTO_INCREMENT, loan_id INT NOT NULL REFERENCES equipment_loans(id),
+ actor_id INT NOT NULL REFERENCES users(id),
+ stage ENUM('draft','submitted','approved','ordered','delivered','funded') NOT NULL,
+ reference VARCHAR(150) NULL, note VARCHAR(1000) NOT NULL,
+ occurred_at DATETIME NOT NULL, INDEX(loan_id,id)
+);
+CREATE TABLE IF NOT EXISTS equipment_loan_fees (
+ id INT PRIMARY KEY AUTO_INCREMENT, loan_id INT NOT NULL REFERENCES equipment_loans(id),
+ recorded_by INT NOT NULL REFERENCES users(id), kind ENUM('referral','origination') NOT NULL,
+ payer ENUM('lender','borrower','supplier','other') NOT NULL, amount_minor BIGINT UNSIGNED NOT NULL,
+ status ENUM('proposed','agreed','paid','void') NOT NULL DEFAULT 'proposed',
+ reference VARCHAR(150) NULL, recorded_at DATETIME NOT NULL, INDEX(loan_id,id)
+);

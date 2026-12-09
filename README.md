@@ -115,3 +115,9 @@ Add additional export adapters to the registry in `payment-connectors.mjs`. An a
 Catalog admins can maintain the lender and platform directory at `/catalog/financing`. After applying the schema migration, run `node scripts/seed-financing-directory.mjs` once to add the researched starting list. Running it again preserves admin edits. Provider documentation, public compensation programs, and LaundroCat's own approval are recorded separately.
 
 Use a provider-hosted or tracked referral flow as the starting integration. Confirm eligibility for commercial laundry, state coverage, fee terms, funnel attribution and access to funding-status events before onboarding. For an API integration, use test credentials in the deployment secret store and validate referral attribution plus status events with synthetic applications. Keep borrower and guarantor data with the provider during the hosted flow.
+
+## Equipment financing workflow
+
+After applying the schema and seeding financing partners, open **Equipment financing** from a workspace or location. The calculator uses the rate entered by the owner. Drafts can be assigned to any listed lender. The PDF packet combines the saved purchase scenario with the location, registered fleet, and saved business valuation available at download time.
+
+Owners record an external submission reference. The operator uses **Catalog administration → Financing pipeline** to record lender approval, physical supplier purchase order, delivery, funding, and fees. Link an existing workspace supplier quote for dropship purchases. The supplier dashboard shows the linked application and fulfillment references. Direct API submissions, live supplier ordering, and fee collection require separate integrations. See [launch decisions](docs/equipment-financing-compliance.md) before enabling them.
