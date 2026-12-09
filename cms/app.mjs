@@ -16,6 +16,8 @@ const input = (label,name,required=true) => `<label>${e(label)}<input name="${na
 const select = (label,name,options) => `<label>${label}<select name="${name}">${options.map(value=>`<option>${e(value)}</option>`).join('')}</select></label>`;
 const formStart = (action,csrf='') => `<form method="post" action="${action}"><input type="hidden" name="csrf" value="${e(csrf)}">`;
 const list = values => values.length ? '<ul>'+values.map(value=>'<li>'+value+'</li>').join('')+'</ul>' : '<p>No records yet.</p>';
+const publicSource = `EXISTS(SELECT 1 FROM sources s WHERE s.project=centers.project
+  AND s.center=centers.id AND s.source LIKE 'Overture Places %')`;
 const csrfOk = (form,session) => session && form.get('csrf')===session.csrf;
 function reply(res,status,title,body) {
   res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'});
@@ -97,7 +99,7 @@ async function main(req,res) {
     const [,project,id]=publicClaim;
     if (!db.prepare('SELECT slug FROM projects WHERE slug=?').get(project)) return notFound(res);
     if (!id && !posting) return directory(res,url,project,true);
-    const center=db.prepare('SELECT * FROM centers WHERE project=? AND id=?').get(project,id||null);
+    const center=db.prepare('SELECT name,id FROM centers WHERE project=? AND id=? AND '+publicSource).get(project,id||null);
     if (!center) return notFound(res);
     if (!posting) return reply(res,200,'Request verification for '+center.name,
       '<p>Staff review claims using independent evidence. Enter a business contact email. Do not enter a password, EIN or private documents.</p>'+
@@ -157,11 +159,13 @@ function directory(res,url,project,isPublic) {
   const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset'),10)||0));
   const path=isPublic ? '/directory/'+project : '/p/'+project+'/centers';
   const where=` FROM centers WHERE project=? AND instr(lower(name||' '||street||' '||city||' '||region||' '||postal),lower(?))>0`;
-  const result=isPublic&&!q?[]:db.prepare('SELECT id,name,street,city,region,postal'+where+' ORDER BY name,id LIMIT 51 OFFSET ?').all(project,q,offset);
+  const result=isPublic&&!q?[]:db.prepare('SELECT id,name,street,city,region,postal'+where+
+    (isPublic?' AND '+publicSource:'')+' ORDER BY name,id LIMIT 51 OFFSET ?').all(project,q,offset);
   const total=isPublic ? '' : '<p>'+db.prepare('SELECT count(*) AS total'+where).get(project,q).total+' matching centers</p>';
   return reply(res,200,'Laundry Center directory',`<form action="${path}"><label>Name, street, city, state or ZIP
     <input name="q" value="${e(q)}"></label><button>Search</button></form>${total}`+
     (isPublic?'':'<p><a href="'+path+'/new">Add center</a> · <a href="/p/'+project+'/workflows">Email workflows</a></p>')+
+    '<p><small>Directory source: <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Listings may be incomplete or out of date.</small></p>'+
     list(result.slice(0,50).map(c=>`<a href="${path}/${c.id}">${e(c.name)}</a><br><small>${e([c.street,c.city,c.region,c.postal].join(', '))}</small>`))+
     (offset>0?`<a href="${path}?q=${encodeURIComponent(q)}&amp;offset=${Math.max(0,offset-50)}">Previous page</a> `:'')+
     (result.length>50?`<a href="${path}?q=${encodeURIComponent(q)}&amp;offset=${offset+50}">Next page</a>`:''));
