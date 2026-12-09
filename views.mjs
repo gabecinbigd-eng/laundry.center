@@ -21,20 +21,20 @@ const source = (record, label = record.title) => {
 export function layout({ title, body, brand, user, canonical, maintenance }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${escape(title ? title + ' | ' + brand : brand + ' — Commercial laundry equipment intelligence')}</title>
-  <meta name="description" content="Search commercial laundry equipment, check verified parts fitment, build rebuild kits and ask the catalog with manufacturer sources.">
+  <title>${escape(title ? title + ' | ' + brand : brand + ' — Laundromat Owner Playbook & Management Portal')}</title>
+  <meta name="description" content="A practical self-help portal for laundromat owners: improve your store environment, keep machines earning, launch wash-and-fold and pickup services, and finance equipment upgrades.">
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
   <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script><script src="/equipment.js" defer></script></head><body>
   <a class="skip" href="#content">Skip to content</a>
   <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
-  <nav aria-label="Main navigation">${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/#request-access','Request access')}</nav>
-  ${user ? link('/workspace','Workspace','button outline') : link('/login','Sign in','button outline')}</div></header>
+  <nav aria-label="Main navigation">${link('/#playbook','Owner playbook')}${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}</nav>
+  <div class="nav-actions">${user ? link('/workspace','Workspace','button') : `${link('/login','Sign in','button outline')}${link('/signup','Get started','button')}`}</div></div></header>
   <main class="wrap" id="content">${maintenance ? `<aside class="maintenance-notice" aria-label="Maintenance notice">
     <a href="/workspace/maintenance">Maintenance calendar</a>
     <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
   </aside>` : ''}${body}</main>
-  <footer><div class="wrap"><strong>${escape(brand)}</strong><span>Commercial laundry equipment intelligence</span>
-  ${link('/catalog','Catalog')}${link('/ask','Ask AI')}</div></footer></body></html>`;
+  <footer><div class="wrap"><div class="footer-brand"><strong>${escape(brand)}</strong><span>Practical systems for thriving laundromat owners</span></div>
+  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}</div></div></footer></body></html>`;
 }
 
 const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">
@@ -47,34 +47,105 @@ const searchBox = (term = '', groups = [], active = '') => `<form class="search"
 
 export function home(groups, directory = []) {
   const featured = ['commercial-washers', 'washer-extractors', 'tumble-dryers', 'stack-dryers'];
-  return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> Commercial laundry equipment</p>
-  <h1>Know the machine.<br><em>Find the right part.</em></h1>
-  <p class="intro">Look up equipment, find manufacturer documentation and build rebuild kits around verified parts fitment.</p>
+  const steps = [
+    ['01', 'Elevate the store environment', 'Most revenue slumps start with a tired shop. Score your cleanliness, lighting, signage, and uptime, then run daily checklists so every customer walks into a store they trust.', '/workspace', 'Run a store audit'],
+    ['02', 'Keep every machine earning', 'Track your fleet by location, schedule preventive maintenance, put QR issue-reporting labels on each unit, and build verified rebuild kits before downtime steals turns.', '/catalog', 'Look up your machines'],
+    ['03', 'Add high-margin services', 'Grow past self-serve with wash-and-fold, pickup and delivery, outsourced dry cleaning, and vending—backed by simple pricing templates and order tracking.', '/plans', 'Explore service tools'],
+    ['04', 'Upgrade & scale with financing', 'Model replacement washers and store makeovers with the business valuator, assemble a lender-ready financing packet, and expand capacity without draining reserves.', '/plans', 'Plan your upgrade'],
+  ];
+  const stories = [
+    [
+      '/images/helping-customers.jpg',
+      'Laundromat owner warmly helping a customer at a bright wash-and-fold counter',
+      'Customer hospitality',
+      'Turn walk-ins into loyal, higher-value regulars',
+      'A spotless, welcoming counter paired with wash-and-fold, drop-off, and pickup turns everyday laundry into recurring service revenue.',
+    ],
+    [
+      '/images/guiding-employees.jpg',
+      'Laundromat owner coaching two smiling employees with a daily checklist on a tablet',
+      'Team leadership',
+      'Coach staff with simple routines that stick',
+      'Give attendants clear opening and closing checklists and role-based access at $2.50/month per staffer so standards hold even when you step away.',
+    ],
+    [
+      '/images/morning-freedom.jpg',
+      'Relaxed business owner enjoying morning coffee on a sunlit home patio with a tablet',
+      'Calm ownership',
+      'Lead from clarity instead of constant firefighting',
+      'Review machine uptime, store scorecards, and location P&L over morning coffee—while your bookkeeper logs in free.',
+    ],
+    [
+      '/images/family-time.jpg',
+      'Happy business owner enjoying a sunny weekend picnic on the lawn with family',
+      'Reclaim your time',
+      'Build a store that gives you your weekends back',
+      'When your machines stay reliable, your team knows the playbook, and services run on systems, you get to be fully present with the people who matter most.',
+    ],
+  ];
+  return `<section class="hero"><div class="hero-copy"><p class="eyebrow"><i></i> Laundromat owner playbook &amp; portal</p>
+  <h1>Build a store customers love — <em>and a life you own.</em></h1>
+  <p class="intro">Revenue struggles usually aren’t a mystery—they’re a clean-store, reliability, and service problem. LaundroCat gives you the practical self-help tools, equipment intelligence, and financing workflows to turn your laundromat into a calm, profitable business.</p>
+  <div class="hero-actions">${link('/signup','Start your workspace','button')}${link('/#playbook','See the 4-step playbook','button outline')}</div>
   <form action="/catalog" class="search hero-search">
     <label for="hero-brand" class="sr-only">Equipment brand</label>
-    <select name="brand" id="hero-brand"><option value="">Choose equipment brand</option>
+    <select name="brand" id="hero-brand"><option value="">Quick lookup: choose an equipment brand</option>
     ${directory.map(row => `<option value="${row.id}">${escape(row.name)}</option>`).join('')}</select>
-    <button type="submit">Find equipment ↗</button>
-  </form><div class="hero-links">${link('/catalog','Browse the catalog →')}${link('/ask','✦ Ask the catalog')}</div></div>
-  <div class="hero-image" aria-hidden="true"></div></section>
-  <section class="section panel access-panel" id="request-access" aria-labelledby="access-heading">
-    <div class="access-heading">
-      <h2 id="access-heading">Request workspace access</h2>
-      <p>Tell us about your business and your role so we can review your request.</p>
+    <button type="submit" class="outline">Find equipment ↗</button>
+  </form><div class="hero-links">${link('/catalog','Browse equipment catalog →')}${link('/ask','✦ Ask the catalog AI')}</div></div>
+  <figure class="hero-media"><img src="/images/owner-running-store.jpg" alt="Smiling laundromat owner welcoming a customer inside a bright, spotless modern laundromat"></figure></section>
+
+  <section class="section playbook" id="playbook">
+    <div class="section-head">
+      <p class="eyebrow">Self-help roadmap</p>
+      <h2>Four practical shifts that transform a tired store</h2>
+      <p class="intro">You don’t need guesswork or a franchise fee. Follow a clear, repeatable system built for independent owners.</p>
     </div>
-    ${accessForm()}
+    <div class="grid four">${steps.map(([num, title, description, href, label]) => `<article class="panel step-card">
+      <span class="step-num">${num}</span><h3>${title}</h3><p>${description}</p>${link(href, label + ' →')}</article>`).join('')}</div>
   </section>
-  <section class="section"><div class="section-title"><h2>Browse by equipment</h2>${link('/catalog','View all equipment →')}</div>
+
+  <section class="section stories" id="owner-life">
+    <div class="section-head">
+      <p class="eyebrow">What great systems unlock</p>
+      <h2>Run the store. Lead the team. Enjoy the life.</h2>
+      <p class="intro">A well-run laundromat serves the neighborhood with pride—and funds the freedom, stability, and family time you went into business for.</p>
+    </div>
+    <div class="grid two story-grid">${stories.map(([src, alt, tag, title, description]) => `<article class="story-card">
+      <div class="story-photo"><img src="${src}" alt="${alt}" loading="lazy"></div>
+      <div class="story-body"><p class="eyebrow">${tag}</p><h3>${title}</h3><p>${description}</p></div>
+    </article>`).join('')}</div>
+  </section>
+
+  <section class="section panel pricing-band" aria-labelledby="pricing-heading">
+    <div class="pricing-copy">
+      <p class="eyebrow">Simple owner pricing</p>
+      <h2 id="pricing-heading">Built to pay for itself in the first month</h2>
+      <p>Start with one owner workspace, invite your bookkeeper at no extra cost, and add store attendants as your team grows.</p>
+      <div class="hero-actions">${link('/signup','Create your account','button')}${link('/plans','View full plan details','button outline')}</div>
+    </div>
+    <dl class="pricing-points">
+      <div><dt>One-time setup</dt><dd>$100</dd><small>Guided onboarding &amp; fleet setup</small></div>
+      <div><dt>Owner workspace</dt><dd>$72<span>/mo</span></dd><small>All tools, scorecards &amp; financing packets</small></div>
+      <div><dt>Accounting seats</dt><dd>Free</dd><small>Read-only P&amp;L &amp; document access</small></div>
+      <div><dt>Staff seats</dt><dd>$2.50<span>/mo</span></dd><small>Per attendant for checklists &amp; orders</small></div>
+    </dl>
+  </section>
+
+  <section class="section"><div class="section-title"><h2>Browse equipment by category</h2>${link('/catalog','View all equipment →')}</div>
   <div class="grid four">${featured.map((slug, index) => groups.find(group => group.slug === slug) || {
     slug, name: ['Commercial washers','Washer-extractors','Commercial tumble dryers','Stack dryers'][index],
   }).map((group, index) => `<a class="tile" href="/catalog?category=${encodeURIComponent(group.slug)}">
     <span class="equipment-icon equipment-${index}" aria-hidden="true"></span><strong>${escape(group.name)}</strong><span class="arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>
-  <section class="section offerings"><h2>Tools for running and servicing your laundry</h2><div class="grid three">
-  ${[
-    ['Laundry owners','Track machines by location and serial number. Ask questions with links to manufacturer sources.','/workspace','Open workspace'],
-    ['Technicians & service engineers','Check part numbers and serial applicability before saving a rebuild kit.','/catalog','Find a model'],
-    ['Catalog owners','Publish source-backed equipment records and expose catalog lookup through MCP.','/catalog','Browse published records'],
-  ].map(([title, description, href, label]) => `<article class="panel"><h3>${title}</h3><p>${description}</p>${link(href,label + ' →')}</article>`).join('')}</div></section>`;
+
+  <section class="section panel access-panel" id="request-access" aria-labelledby="access-heading">
+    <div class="access-heading">
+      <p class="eyebrow">Guided onboarding</p>
+      <h2 id="access-heading">Want help setting up your store?</h2>
+      <p>Tell us about your laundromat and your role—we’ll help you map your equipment, store scorecard, and upgrade path.</p>
+    </div>
+    ${accessForm()}
+  </section>`;
 }
 
 export function catalog(groups, results, term, category, lookup) {
@@ -469,11 +540,26 @@ function serviceOrders(user, assets, history) {
 }
 
 export function plans(error = '') {
-  return `<section class="section narrow"><p class="eyebrow">Commercial laundry workspace</p><h1>Request access</h1>
-  <p class="intro">Get workspace access for fleet records, service history, verified rebuild kits and source-backed AI Q&A.</p>
-  <p>One-time setup $100. One owner seat $72/month. Accounting seats are free. Staff seats are $2.50/month each.</p>
-  <p>${link('/signup','Create an account','button')} · ${link('/workspace/billing','Manage subscription')}</p>
-  ${accessForm(error)}</section>`;
+  return `<section class="section"><div class="section-head"><p class="eyebrow">Owner workspace plans</p>
+  <h1>Everything you need to run a cleaner, more profitable laundromat</h1>
+  <p class="intro">Get the Store Scorecard, opening and closing checklists, machine QR downtime tracking, wash-and-fold and pickup tools, equipment financing packets, verified rebuild kits, and source-backed AI Q&amp;A.</p></div>
+  <div class="panel pricing-band">
+    <div class="pricing-copy">
+      <h2>Simple, transparent pricing</h2>
+      <p>Start immediately with self-service signup, or send an onboarding request below if you want guided setup for your store.</p>
+      <div class="hero-actions">${link('/signup','Create an account','button')}${link('/workspace/billing','Manage subscription','button outline')}</div>
+    </div>
+    <dl class="pricing-points">
+      <div><dt>One-time setup</dt><dd>$100</dd><small>Guided onboarding &amp; fleet setup</small></div>
+      <div><dt>Owner seat</dt><dd>$72<span>/mo</span></dd><small>Full store management workspace</small></div>
+      <div><dt>Accounting seats</dt><dd>Free</dd><small>Read-only financials &amp; documents</small></div>
+      <div><dt>Staff seats</dt><dd>$2.50<span>/mo</span></dd><small>Per attendant for checklists &amp; orders</small></div>
+    </dl>
+  </div>
+  <section class="section panel access-panel">
+    <div class="access-heading"><h2>Request guided onboarding</h2><p>Share your store details and role so we can help you get set up.</p></div>
+    ${accessForm(error)}
+  </section></section>`;
 }
 
 function accessForm(error = '') {

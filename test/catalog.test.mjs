@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { appliesToSerial } from '../catalog.mjs';
 import { passwordHash, safeEqual } from '../auth.mjs';
 import { collectEvidence } from '../ai.mjs';
-import { escape, nextPage } from '../views.mjs';
+import { escape, nextPage, home, plans } from '../views.mjs';
 import { handleMcp } from '../mcp.mjs';
 
 test('serial bounds require evidence and include their endpoints', () => {
@@ -34,6 +34,15 @@ test('views escape catalog fields and allowlist sign-in return paths', () => {
   assert.equal(escape('<script>'), '&lt;script&gt;');
   assert.equal(nextPage('//example.test'), '/workspace');
   assert.equal(nextPage('/ask?model=dexter-t-600'), '/ask?model=dexter-t-600');
+  const html = home([], [{ id: 1, name: 'Dexter <Pro>' }]);
+  assert.match(html, /\/images\/owner-running-store\.jpg/);
+  assert.match(html, /\/images\/helping-customers\.jpg/);
+  assert.match(html, /\/images\/guiding-employees\.jpg/);
+  assert.match(html, /\/images\/morning-freedom\.jpg/);
+  assert.match(html, /\/images\/family-time\.jpg/);
+  assert.match(html, /Dexter &lt;Pro&gt;/);
+  assert.match(html, /action="\/plans"/);
+  assert.match(plans('Missing email'), /Missing email/);
 });
 
 test('MCP validates origins and authenticates before returning tool schemas', async () => {
