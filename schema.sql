@@ -850,3 +850,89 @@ CREATE TRIGGER IF NOT EXISTS merchant_payment_audit_no_update
  BEFORE UPDATE ON merchant_payment_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Payment audit history is append only';
 CREATE TRIGGER IF NOT EXISTS merchant_payment_audit_no_delete
  BEFORE DELETE ON merchant_payment_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Payment audit history is append only';
+
+ALTER TABLE service_orders ADD COLUMN IF NOT EXISTS marketplace_managed BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE TABLE IF NOT EXISTS laundry_market_profiles (
+ id INT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, location_id INT NOT NULL UNIQUE,
+ slug VARCHAR(120) NOT NULL UNIQUE, name VARCHAR(150) NOT NULL, description TEXT NOT NULL,
+ coverage VARCHAR(500) NOT NULL, equipment VARCHAR(500) NOT NULL, service_types VARCHAR(500) NOT NULL,
+ capacity_lb INT UNSIGNED NOT NULL, available_lb INT UNSIGNED NOT NULL, turnaround_hours SMALLINT UNSIGNED NOT NULL,
+ certifications VARCHAR(500) NOT NULL, quality_standard VARCHAR(800) NOT NULL,
+ insurance_reference VARCHAR(180) NOT NULL, insurance_until DATE NOT NULL,
+ insurance_verified BOOLEAN NOT NULL DEFAULT FALSE, insurance_reviewed_by INT NULL, insurance_reviewed_at DATETIME NULL,
+ contracts BOOLEAN NOT NULL DEFAULT FALSE,
+ published BOOLEAN NOT NULL DEFAULT FALSE, UNIQUE(org_id,id),
+ CHECK(available_lb<=capacity_lb), FOREIGN KEY(org_id,location_id) REFERENCES locations(org_id,id),
+ FOREIGN KEY(insurance_reviewed_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_requests (
+ id INT PRIMARY KEY AUTO_INCREMENT, profile_id INT NOT NULL, template_id INT NOT NULL,
+ buyer_org_id INT NULL, buyer_user_id INT NULL, source ENUM('public','mcp','outsourcing') NOT NULL,
+ access_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE, submission_key CHAR(64) NOT NULL UNIQUE,
+ customer VARCHAR(150) NOT NULL, email VARCHAR(254) NOT NULL, phone VARCHAR(40) NOT NULL,
+ business VARCHAR(150) NOT NULL, segment VARCHAR(32) NOT NULL, address VARCHAR(300) NOT NULL,
+ units INT UNSIGNED NOT NULL, fulfillment ENUM('dropoff','pickup','delivery','both') NOT NULL,
+ pickup_date DATE NULL, delivery_date DATE NULL, notes VARCHAR(1000) NOT NULL, delivery_consent BOOLEAN NOT NULL,
+ status ENUM('requested','quoted','accepted','declined') NOT NULL DEFAULT 'requested', created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(profile_id) REFERENCES laundry_market_profiles(id), FOREIGN KEY(template_id) REFERENCES service_templates(id),
+ FOREIGN KEY(buyer_org_id) REFERENCES organizations(id), FOREIGN KEY(buyer_user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_quotes (
+ id INT PRIMARY KEY AUTO_INCREMENT, request_id INT NOT NULL UNIQUE, pricing JSON NOT NULL, expires_on DATE NOT NULL,
+ turnaround_hours SMALLINT UNSIGNED NOT NULL, terms VARCHAR(800) NOT NULL, created_by INT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(request_id) REFERENCES laundry_market_requests(id), FOREIGN KEY(created_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_contracts (
+ id INT PRIMARY KEY AUTO_INCREMENT, request_id INT NOT NULL UNIQUE, frequency_days SMALLINT UNSIGNED NOT NULL,
+ next_run DATE NOT NULL, end_on DATE NOT NULL, status ENUM('offered','active','ended') NOT NULL DEFAULT 'offered',
+ terms VARCHAR(800) NOT NULL, consent_at DATETIME NULL, FOREIGN KEY(request_id) REFERENCES laundry_market_requests(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_orders (
+ id INT PRIMARY KEY AUTO_INCREMENT, profile_id INT NOT NULL, request_id INT NOT NULL, service_order_id INT NOT NULL UNIQUE,
+ occurrence DATE NOT NULL, public_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+ stage ENUM('booked','processing','inspection','rework','packaged','delivered','closed') NOT NULL DEFAULT 'booked',
+ verified_units INT UNSIGNED NULL, estimated_weight BOOLEAN NOT NULL DEFAULT TRUE,
+ quality_result VARCHAR(600) NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(request_id,occurrence), FOREIGN KEY(profile_id) REFERENCES laundry_market_profiles(id),
+ FOREIGN KEY(request_id) REFERENCES laundry_market_requests(id), FOREIGN KEY(service_order_id) REFERENCES service_orders(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_bags (
+ id INT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL, code CHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+ state ENUM('tagged','collected','received','processing','packed','outbound','delivered') NOT NULL DEFAULT 'tagged',
+ FOREIGN KEY(order_id) REFERENCES laundry_market_orders(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_shipments (
+ id INT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL, leg ENUM('pickup','delivery') NOT NULL,
+ provider VARCHAR(40) NOT NULL, assigned_user_id INT NULL,
+ courier_name VARCHAR(150) NULL, insurance_reference VARCHAR(180) NULL, insurance_until DATE NULL,
+ collection_window DATETIME NOT NULL, delivery_window DATETIME NOT NULL,
+ expense_minor INT UNSIGNED NOT NULL, currency CHAR(3) NOT NULL DEFAULT 'USD',
+ state ENUM('scheduled','collected','completed','canceled') NOT NULL DEFAULT 'scheduled',
+ provider_reference VARCHAR(110) NULL, proof_reference VARCHAR(500) NULL,
+ UNIQUE(order_id,leg), FOREIGN KEY(order_id) REFERENCES laundry_market_orders(id), FOREIGN KEY(assigned_user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_events (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL, bag_id INT NULL, shipment_id INT NULL,
+ actor_id INT NULL, action VARCHAR(45) NOT NULL, note VARCHAR(800) NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(order_id) REFERENCES laundry_market_orders(id), FOREIGN KEY(bag_id) REFERENCES laundry_market_bags(id),
+ FOREIGN KEY(shipment_id) REFERENCES laundry_market_shipments(id), FOREIGN KEY(actor_id) REFERENCES users(id)
+);
+CREATE TRIGGER IF NOT EXISTS laundry_market_events_no_update
+ BEFORE UPDATE ON laundry_market_events FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chain of custody is append only';
+CREATE TRIGGER IF NOT EXISTS laundry_market_events_no_delete
+ BEFORE DELETE ON laundry_market_events FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chain of custody is append only';
+CREATE TABLE IF NOT EXISTS laundry_market_complaints (
+ id INT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL, details VARCHAR(800) NOT NULL,
+ status ENUM('open','investigating','rework','refund_requested','resolved') NOT NULL DEFAULT 'open',
+ resolution VARCHAR(800) NULL, refund_minor INT UNSIGNED NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(order_id) REFERENCES laundry_market_orders(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_reviews (
+ order_id INT PRIMARY KEY, score TINYINT UNSIGNED NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CHECK(score BETWEEN 1 AND 5), FOREIGN KEY(order_id) REFERENCES laundry_market_orders(id)
+);
+CREATE TABLE IF NOT EXISTS laundry_market_mcp_keys (
+ token_hash CHAR(64) PRIMARY KEY, org_id INT NOT NULL, user_id INT NOT NULL, expires_at DATETIME NOT NULL,
+ UNIQUE(org_id,user_id), FOREIGN KEY(user_id,org_id) REFERENCES memberships(user_id,org_id) ON DELETE CASCADE
+);

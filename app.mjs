@@ -17,6 +17,8 @@ import { canOperate, canManageLocations, canViewParts, canEditPurchases, canMana
 import { registerGroupPurchases } from './group-purchase-routes.mjs';
 import { registerDocumentVault } from './document-vault-routes.mjs';
 import { renewalCount } from './document-vault.mjs';
+import { registerLaundryMarket } from './laundry-market-routes.mjs';
+import { marketSlugs } from './laundry-market.mjs';
 import { registerLocationServices } from './location-services-routes.mjs';
 import { registerEquipmentFinancing } from './equipment-financing-routes.mjs';
 import { registerMerchantPayments, registerMerchantWebhook } from './merchant-payment-routes.mjs';
@@ -72,7 +74,10 @@ app.get('/healthz', async (req, res) => {
   res.json({ status: 'ok', service: 'laundrocat' });
 });
 app.get('/sitemap.xml', async (req, res) => {
-  const urls = ['/', '/catalog', '/plans', '/payment-savings', ...(await allSlugs()).map(({ slug }) => '/equipment/' + encodeURIComponent(slug))];
+  const [equipment,providers]=await Promise.all([allSlugs(),marketSlugs()]);
+  const urls = ['/', '/catalog', '/plans', '/payment-savings', '/laundry-services',
+    ...equipment.map(({slug})=>'/equipment/'+encodeURIComponent(slug)),
+    ...providers.map(({slug})=>'/laundry-services/'+encodeURIComponent(slug))];
   res.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     urls.map(path => '<url><loc>' + view.escape(origin + path) + '</loc></url>').join('') + '</urlset>');
 });
@@ -113,6 +118,7 @@ const startSession = async (res, user, org, next, existingToken) => {
 registerGroupPurchases(app,{origin,privatePage,protectedWrite});
 registerDocumentVault(app,{origin,privatePage,protectedWrite});
 registerLocationServices(app,{origin,privatePage,protectedWrite});
+registerLaundryMarket(app,{origin,privatePage,protectedWrite});
 registerEquipmentFinancing(app,{origin,privatePage,protectedWrite});
 registerFinancingDirectory(app,{origin,privatePage,protectedWrite});
 registerPaymentSavings(app,{origin,privatePage,protectedWrite});

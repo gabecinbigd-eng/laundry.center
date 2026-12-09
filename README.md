@@ -166,3 +166,7 @@ Rate requests appear under **Catalog administration → Payment partnerships →
 ## Merchant payments
 
 The sandbox uses a separate Stripe Connect adapter, signed webhook endpoint, leased worker, and merchant dashboard under **Workspace → Merchant payments**. See [Merchant payments sandbox](docs/merchant-payments.md) for setup, supported capabilities and deployment gates.
+
+## Laundry services marketplace
+
+Public discovery is at `/laundry-services`. Each participating location has a **Marketplace desk** under **Location Services** for quotes, commercial contracts, bag custody, dispatch and customer recovery. See [the single-location pilot guide](docs/laundry-marketplace.md) for insurance review, carrier evaluation and payment boundaries.

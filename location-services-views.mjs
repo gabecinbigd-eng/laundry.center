@@ -99,7 +99,7 @@ function profitability(user,path,templates,projection) {
 
 export function serviceDesk(user,loc,{orders,templates,cleaners,routes,stops,staff,day,projection}) {
   const path=base(loc), manage=canConfigureServices(user);
-  return `<section class="section"><p>${link('/workspace#locations','Locations')} · ${link('#dispatch','Dispatch')}</p>
+  return `<section class="section"><p>${link('/workspace#locations','Locations')} · ${link('#dispatch','Dispatch')} · ${link('/workspace/locations/'+loc.id+'/marketplace','Marketplace desk')}</p>
     <div class="section-title"><h1>Services</h1><a class="button" href="${path}/intake">New order</a></div>
     <p>${e(loc.name)}${loc.services_code?' · '+link('/services/location/'+loc.services_code,'Customer order page'):''}</p>
     ${manage?form(path+'/public',hidden('action',loc.services_code?'disable':'enable'),
@@ -129,6 +129,7 @@ export function serviceDesk(user,loc,{orders,templates,cleaners,routes,stops,sta
 }
 
 export function serviceOrderPage(user,loc,order,{events,stops,routes}) {
+  if (order.marketplace_managed) return `<section class="section"><h1>Marketplace service order</h1><p>Use the location’s marketplace desk for fulfillment and delivery.</p><p>${link('/workspace/locations/'+loc.id+'/marketplace','Marketplace desk')}</p></section>`;
   const path=base(loc)+'/orders/'+order.id, pricing=asRecord(order.pricing);
   const next=nextStatus[order.status], open=Boolean(next);
   const action=(value,fields,button)=>form(path+'/change',hidden('action',value)+fields,button,user);

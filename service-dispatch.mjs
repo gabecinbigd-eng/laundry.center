@@ -18,6 +18,7 @@ export async function setServiceStop(location,orderId,actor,body,run=transaction
   return run(async db=>{
     const [order]=await query('SELECT * FROM service_orders WHERE id=? AND location_id=? FOR UPDATE',[orderId,location],db);
     if (!order) return null;
+    if (order.marketplace_managed) throw serviceError('Manage this order from the marketplace desk.');
     if (!hasLeg(order.fulfillment,leg) || ['canceled','completed'].includes(order.status)) throw serviceError('This order cannot use that route stop.');
     const [existing]=await query('SELECT * FROM service_route_stops WHERE order_id=? AND kind=? FOR UPDATE',[orderId,leg],db);
     if (existing?.completed_at) throw serviceError('This stop is already completed.');

@@ -88,7 +88,7 @@ export function registerLocationServices(app,{origin,privatePage,protectedWrite,
     const loc=req.serviceLocation;
     const day=dateOnly(req.query.day)||todayDate();
     const [orders,templates,cleaners,routes,stops,staff]=await Promise.all([
-      query(`SELECT id,customer,pricing,status,fulfillment,total_minor,tags,created_at FROM service_orders WHERE location_id=?
+      query(`SELECT id,customer,pricing,status,fulfillment,total_minor,tags,created_at FROM service_orders WHERE location_id=? AND marketplace_managed=0
         ORDER BY (status IN ('completed','canceled')),id DESC LIMIT 150`,[loc.id]),
       query('SELECT * FROM service_templates WHERE location_id=? ORDER BY name',[loc.id]),
       query('SELECT * FROM service_cleaners WHERE location_id=? ORDER BY name',[loc.id]),

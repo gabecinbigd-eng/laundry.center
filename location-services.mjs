@@ -135,6 +135,7 @@ export async function changeServiceOrder(locationId,orderId,user,body,run=transa
   return run(async db=>{
     const [order]=await query('SELECT * FROM service_orders WHERE id=? AND location_id=? FOR UPDATE',[orderId,locationId],db);
     if (!order) return null;
+    if (order.marketplace_managed) throw serviceError('Manage this order from the marketplace desk.');
     const stops=await query('SELECT kind,completed_at FROM service_route_stops WHERE order_id=?',[orderId],db);
     const change=readOrderChange(order,body,stops);
     const fields=change.columns.map(key=>key+'=?');

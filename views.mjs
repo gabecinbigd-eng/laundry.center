@@ -35,7 +35,7 @@ export function layout({ title, body, brand, user, canonical, maintenance }) {
     <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
   </aside>` : ''}${body}</main>
   <footer><div class="wrap"><div class="footer-brand"><strong>${escape(brand)}</strong><span>Practical systems for thriving laundromat owners</span></div>
-  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}</div></div></footer></body></html>`;
+  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}${link('/laundry-services','Laundry services')}</div></div></footer></body></html>`;
 }
 
 const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">
@@ -158,7 +158,7 @@ export function catalog(groups, results, term, category, lookup) {
     ${link('/catalog/admin/series/new'+(selectedBrand?'?brand='+selectedBrand.id:''),'+ Add series','button outline')}
     ${link('/catalog/admin/models/new'+(selectedSeries?'?series='+selectedSeries.id:''),'+ Add model','button outline')}
     ${link('/catalog/admin','Catalog administration')} ${link('/catalog/repair-kits','Repair Kit Builder','button outline')}
-    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/financing','Financing partners')} ${link('/catalog/payments','Payment partnerships')} ${link('/catalog/suppliers','Supplier drop-ship')} ${link('/catalog/mcp-access','MCP access')}
+    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/marketplace-insurance','Marketplace insurance')} ${link('/catalog/financing','Financing partners')} ${link('/catalog/payments','Payment partnerships')} ${link('/catalog/suppliers','Supplier drop-ship')} ${link('/catalog/mcp-access','MCP access')}
   </div>` : ''}
   ${selectedBrand?.logo_url ? `<img class="catalog-identity-image" src="${escape(selectedBrand.logo_url)}" alt="${escape(selectedBrand.name)} logo" referrerpolicy="no-referrer">` : ''}
   ${selectedSeries?.picture_url ? `<img class="catalog-identity-image" src="${escape(selectedSeries.picture_url)}" alt="${escape(selectedSeries.name)}" referrerpolicy="no-referrer">` : ''}
@@ -416,6 +416,8 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
   <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${workspaceWide(user)?link('/workspace/supplier-cart','Supplier cart and quotes','button outline'):''}
+  ${canOperate(user)?link('/workspace/laundry-driver','Assigned laundry stops','button outline'):''}
+  ${user.role==='owner'&&workspaceWide(user)?link('/workspace/marketplace/outsource','Outsourcing requests','button outline')+' '+link('/workspace/marketplace/mcp','Marketplace MCP','button outline'):''}
   ${canViewMerchantPayments(user)?link('/workspace/merchant-payments','Merchant payments','button outline'):''}
   ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}
   ${canManageDocumentVault(user)?link('/workspace/document-vault',renewals?'Document vault · '+renewals+' renewal'+(renewals===1?'':'s')+' due':'Document vault','button outline'):''}
