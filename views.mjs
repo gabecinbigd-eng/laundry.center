@@ -492,6 +492,7 @@ export function locationEditor(user, record = { country: 'United States' }, erro
   </div></fieldset>`;
   return `<section class="section narrow location-editor">
     <p class="crumb">${link('/workspace#locations','Workspace locations')}</p><h1>${title}</h1>
+    ${record.id?'':'<p><a href="https://cms.4dfw.biz/directory/laundrocat">Find and request verification for an existing Laundry Center</a></p>'}
     <form class="panel stack" method="post" action="/workspace/locations">
       ${csrf(user)}${record.id ? `<input type="hidden" name="id" value="${record.id}">` : ''}
       ${errors.length ? `<p role="alert">Check these fields: ${escape(errors.join(', '))}.</p>` : ''}
