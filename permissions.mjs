@@ -25,3 +25,6 @@ export const canCompleteStoreChecklist = (user,assignment) => canViewScorecard(u
 export const canAccessFinance = user => Boolean(user?.is_admin ||
   (paid(user) && ['owner','accounting','accountant'].includes(user?.role)));
 export const canConfigureFinance = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));
+
+export const canOperateServices = canOperate;
+export const canConfigureServices = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));

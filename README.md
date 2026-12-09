@@ -121,3 +121,9 @@ Use a provider-hosted or tracked referral flow as the starting integration. Conf
 After applying the schema and seeding financing partners, open **Equipment financing** from a workspace or location. The calculator uses the rate entered by the owner. Drafts can be assigned to any listed lender. The PDF packet combines the saved purchase scenario with the location, registered fleet, and saved business valuation available at download time.
 
 Owners record an external submission reference. The operator uses **Catalog administration → Financing pipeline** to record lender approval, physical supplier purchase order, delivery, funding, and fees. Link an existing workspace supplier quote for dropship purchases. The supplier dashboard shows the linked application and fulfillment references. Direct API submissions, live supplier ordering, and fee collection require separate integrations. See [launch decisions](docs/equipment-financing-compliance.md) before enabling them.
+
+## Location Services
+
+Owners can enable the public order page and set wash-and-fold and dry-cleaning templates per location. Orders retain the price, minimum, pickup and delivery charges, cleaner, and commission terms in use at intake. Staff confirm actual pounds or item counts before accepting an order. Dry-cleaning commission applies to the service charge. Pickup and delivery fees stay with the store.
+
+Create dated routes with local time windows in the Services desk, then schedule numbered pickup and delivery stops from each order. Record partner handoff and return on outsourced orders. The profitability calculator estimates contribution after cleaner payout and entered operating costs. Customer status emails use the configured account-email sender. Schedule `node scripts/retry-service-notifications.mjs` in the app's private working directory to retry deliveries.

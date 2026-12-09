@@ -13,6 +13,7 @@ import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { registerLocationServices } from './location-services-routes.mjs';
 import { registerEquipmentFinancing } from './equipment-financing-routes.mjs';
 import { registerFinancingDirectory } from './financing-directory-routes.mjs';
 import { registerLocationFinance } from './location-finance-routes.mjs';
@@ -100,6 +101,7 @@ const startSession = async (res, user, org, next, existingToken) => {
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerLocationServices(app,{origin,privatePage,protectedWrite});
 registerEquipmentFinancing(app,{origin,privatePage,protectedWrite});
 registerFinancingDirectory(app,{origin,privatePage,protectedWrite});
 registerLocationFinance(app,{origin,privatePage,protectedWrite});

@@ -523,3 +523,52 @@ CREATE TABLE IF NOT EXISTS equipment_loan_fees (
  status ENUM('proposed','agreed','paid','void') NOT NULL DEFAULT 'proposed',
  reference VARCHAR(150) NULL, recorded_at DATETIME NOT NULL, INDEX(loan_id,id)
 );
+
+ALTER TABLE locations ADD COLUMN IF NOT EXISTS services_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL UNIQUE;
+CREATE TABLE IF NOT EXISTS service_cleaners (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ name VARCHAR(150) NOT NULL, contact VARCHAR(254) NOT NULL DEFAULT '', active BOOLEAN NOT NULL DEFAULT TRUE,
+ UNIQUE(location_id,name)
+);
+CREATE TABLE IF NOT EXISTS service_templates (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ cleaner_id INT NULL REFERENCES service_cleaners(id), kind ENUM('wash_fold','dry_cleaning') NOT NULL,
+ name VARCHAR(140) NOT NULL, currency CHAR(3) NOT NULL, unit_minor INT UNSIGNED NOT NULL,
+ minimum_minor INT UNSIGNED NOT NULL, pickup_minor INT UNSIGNED NOT NULL DEFAULT 0,
+ delivery_minor INT UNSIGNED NOT NULL DEFAULT 0, commission_bps SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+ active BOOLEAN NOT NULL DEFAULT TRUE, UNIQUE(location_id,name), CHECK(commission_bps<=10000)
+);
+CREATE TABLE IF NOT EXISTS service_orders (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ template_id INT NOT NULL REFERENCES service_templates(id), cleaner_id INT NULL REFERENCES service_cleaners(id),
+ submission_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ tracking_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+ pricing JSON NOT NULL, status ENUM('received','accepted','in_progress','ready','completed','canceled') NOT NULL DEFAULT 'received',
+ customer VARCHAR(150) NOT NULL, customer_email VARCHAR(254) NOT NULL, phone VARCHAR(40) NOT NULL,
+ fulfillment ENUM('dropoff','pickup','delivery','both') NOT NULL,
+ address VARCHAR(300) NOT NULL, requested_pickup DATE NULL, requested_delivery DATE NULL,
+ requested_items SMALLINT UNSIGNED NULL, units_hundredths INT UNSIGNED NULL, total_minor BIGINT UNSIGNED NULL,
+ commission_minor BIGINT UNSIGNED NULL, notes VARCHAR(1000) NOT NULL, tags VARCHAR(400) NOT NULL DEFAULT '',
+ cleaner_sent_at DATETIME NULL, cleaner_returned_at DATETIME NULL, cleaner_reference VARCHAR(150) NULL,
+ created_at DATETIME NOT NULL, UNIQUE(location_id,submission_code), INDEX(location_id,id)
+);
+CREATE TABLE IF NOT EXISTS service_order_events (
+ id INT PRIMARY KEY AUTO_INCREMENT, order_id INT NOT NULL REFERENCES service_orders(id),
+ actor_id INT NULL REFERENCES users(id), event_type VARCHAR(32) CHARACTER SET ascii NOT NULL,
+ note VARCHAR(500) NOT NULL DEFAULT '', occurred_at DATETIME NOT NULL, INDEX(order_id,id)
+);
+CREATE TABLE IF NOT EXISTS service_notification_jobs (
+ event_id INT PRIMARY KEY REFERENCES service_order_events(id), order_id INT NOT NULL REFERENCES service_orders(id),
+ next_attempt_at DATETIME NOT NULL, lease CHAR(64) NULL, lease_until DATETIME NULL,
+ attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0, sent_at DATETIME NULL, INDEX(sent_at,next_attempt_at)
+);
+CREATE TABLE IF NOT EXISTS service_routes (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ route_on DATE NOT NULL, label VARCHAR(150) NOT NULL, driver_id INT NULL REFERENCES users(id),
+ window_start TIME NOT NULL, window_end TIME NOT NULL, INDEX(location_id,route_on,id)
+);
+CREATE TABLE IF NOT EXISTS service_route_stops (
+ id INT PRIMARY KEY AUTO_INCREMENT, route_id INT NOT NULL REFERENCES service_routes(id),
+ order_id INT NOT NULL REFERENCES service_orders(id), kind ENUM('pickup','delivery') NOT NULL,
+ position SMALLINT UNSIGNED NOT NULL, completed_at DATETIME NULL, UNIQUE(order_id,kind), UNIQUE(route_id,position)
+);
