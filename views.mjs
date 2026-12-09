@@ -25,6 +25,7 @@ export function layout({ title, body, brand, user, canonical, maintenance }) {
   <title>${escape(title ? title + ' | ' + brand : brand + ' — Laundromat Owner Playbook & Management Portal')}</title>
   <meta name="description" content="A practical self-help portal for laundromat owners: improve your store environment, keep machines earning, launch wash-and-fold and pickup services, and finance equipment upgrades.">
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}">` : ''}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script><script src="/equipment.js" defer></script></head><body>
   <a class="skip" href="#content">Skip to content</a>
   <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
