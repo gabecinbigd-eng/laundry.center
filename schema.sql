@@ -936,3 +936,82 @@ CREATE TABLE IF NOT EXISTS laundry_market_mcp_keys (
  token_hash CHAR(64) PRIMARY KEY, org_id INT NOT NULL, user_id INT NOT NULL, expires_at DATETIME NOT NULL,
  UNIQUE(org_id,user_id), FOREIGN KEY(user_id,org_id) REFERENCES memberships(user_id,org_id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS accounting_workspaces (
+ org_id INT PRIMARY KEY, mode ENUM('csv','native','managed') NOT NULL DEFAULT 'csv',
+ managed_from DATE NULL, mapping_revision INT UNSIGNED NOT NULL DEFAULT 1,
+ approved_revision INT UNSIGNED NULL, approved_by INT NULL, approved_at DATETIME NULL,
+ FOREIGN KEY(org_id) REFERENCES organizations(id), FOREIGN KEY(approved_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_qbo_connections (
+ org_id INT PRIMARY KEY, realm_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+ environment ENUM('sandbox') NOT NULL DEFAULT 'sandbox', company VARCHAR(180) NOT NULL,
+ token_cipher VARBINARY(16000) NULL, token_iv BINARY(12) NULL, token_tag BINARY(16) NULL,
+ expires_at DATETIME NULL, status ENUM('connected','disconnected','reauthorize') NOT NULL DEFAULT 'connected',
+ FOREIGN KEY(org_id) REFERENCES organizations(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_oauth_states (
+ state_hash CHAR(64) PRIMARY KEY, org_id INT NOT NULL, actor_id INT NOT NULL,
+ session_hash CHAR(64) NOT NULL, expires_at DATETIME NOT NULL, FOREIGN KEY(org_id) REFERENCES organizations(id),
+ FOREIGN KEY(actor_id) REFERENCES users(id), INDEX(expires_at)
+);
+CREATE TABLE IF NOT EXISTS accounting_account_mappings (
+ org_id INT NOT NULL, code VARCHAR(50) NOT NULL, account_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ item_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ PRIMARY KEY(org_id,code), FOREIGN KEY(org_id) REFERENCES organizations(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_external_refs (
+ org_id INT NOT NULL, realm_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ kind VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ local_id VARCHAR(120) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ remote_type VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ remote_id VARCHAR(50) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ PRIMARY KEY(org_id,realm_id,kind,local_id), UNIQUE(org_id,realm_id,remote_type,remote_id),
+ FOREIGN KEY(org_id) REFERENCES organizations(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_documents (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL,
+ kind ENUM('invoice','sales_receipt','payment','credit_memo','refund','journal','deposit') NOT NULL,
+ source_kind VARCHAR(30) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ source_id VARCHAR(115) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ invoice_id CHAR(36) NULL, customer_key VARCHAR(120) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ book_date DATE NOT NULL, total_minor BIGINT UNSIGNED NOT NULL, currency CHAR(3) NOT NULL DEFAULT 'USD',
+ snapshot JSON NOT NULL, created_by INT NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(org_id,source_kind,source_id), UNIQUE(org_id,id), INDEX(org_id,kind,book_date),
+ FOREIGN KEY(org_id) REFERENCES organizations(id), FOREIGN KEY(org_id,invoice_id) REFERENCES accounting_documents(org_id,id),
+ FOREIGN KEY(created_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_processor_links (
+ org_id INT NOT NULL, reference_type ENUM('transaction','settlement') NOT NULL,
+ processor VARCHAR(40) NOT NULL, merchant_id CHAR(36) NOT NULL,
+ external_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL, document_id CHAR(36) NOT NULL,
+ PRIMARY KEY(org_id,reference_type,processor,merchant_id,external_id,document_id),
+ FOREIGN KEY(org_id,document_id) REFERENCES accounting_documents(org_id,id)
+);
+CREATE TABLE IF NOT EXISTS accounting_reconciliations (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, settlement_id CHAR(36) NOT NULL,
+ gross_minor BIGINT UNSIGNED NOT NULL, fee_minor BIGINT UNSIGNED NOT NULL, refund_minor BIGINT UNSIGNED NOT NULL,
+ adjustment_minor BIGINT NOT NULL, processor_net_minor BIGINT NOT NULL, bank_net_minor BIGINT NOT NULL,
+ bank_date DATE NOT NULL, bank_reference VARCHAR(150) NOT NULL, evidence VARCHAR(250) NOT NULL,
+ status ENUM('matched','difference','unclassified') NOT NULL, created_by INT NOT NULL,
+ UNIQUE(org_id,settlement_id), UNIQUE(org_id,bank_reference), FOREIGN KEY(org_id) REFERENCES organizations(id),
+ FOREIGN KEY(created_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS accounting_jobs (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, realm_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ document_id CHAR(36) NOT NULL, mapping_revision INT UNSIGNED NOT NULL,
+ status ENUM('pending','running','done','exception') NOT NULL DEFAULT 'pending',
+ attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0, lease CHAR(64) NULL, lease_until DATETIME NULL,
+ created_at DATETIME NOT NULL, next_attempt_at DATETIME NOT NULL, last_error VARCHAR(220) NULL,
+ UNIQUE(org_id,realm_id,document_id), INDEX(status,next_attempt_at,id),
+ FOREIGN KEY(org_id,document_id) REFERENCES accounting_documents(org_id,id)
+);
+CREATE TABLE IF NOT EXISTS accounting_audit (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, actor_id INT NULL, action VARCHAR(40) NOT NULL,
+ subject VARCHAR(120) NOT NULL, detail JSON NOT NULL, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(org_id) REFERENCES organizations(id), INDEX(org_id,id)
+);
+CREATE TRIGGER IF NOT EXISTS accounting_audit_no_update
+ BEFORE UPDATE ON accounting_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Accounting audit is append only';
+CREATE TRIGGER IF NOT EXISTS accounting_audit_no_delete
+ BEFORE DELETE ON accounting_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Accounting audit is append only';

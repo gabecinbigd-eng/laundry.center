@@ -170,3 +170,7 @@ The sandbox uses a separate Stripe Connect adapter, signed webhook endpoint, lea
 ## Laundry services marketplace
 
 Public discovery is at `/laundry-services`. Each participating location has a **Marketplace desk** under **Location Services** for quotes, commercial contracts, bag custody, dispatch and customer recovery. See [the single-location pilot guide](docs/laundry-marketplace.md) for insurance review, carrier evaluation and payment boundaries.
+
+## Accounting
+
+Open **Workspace → Accounting** for the QuickBooks Online sandbox connection, posting ownership, chart mapping, CSV exports and processor clearing reconciliation. See [Accounting integration](docs/accounting-integration.md) for setup and accounting assumptions.

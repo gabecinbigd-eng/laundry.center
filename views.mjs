@@ -419,6 +419,7 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
   ${canOperate(user)?link('/workspace/laundry-driver','Assigned laundry stops','button outline'):''}
   ${user.role==='owner'&&workspaceWide(user)?link('/workspace/marketplace/outsource','Outsourcing requests','button outline')+' '+link('/workspace/marketplace/mcp','Marketplace MCP','button outline'):''}
   ${canViewMerchantPayments(user)?link('/workspace/merchant-payments','Merchant payments','button outline'):''}
+  ${canAccessFinance(user)&&workspaceWide(user)?link('/workspace/accounting','Accounting','button outline'):''}
   ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}
   ${canManageDocumentVault(user)?link('/workspace/document-vault',renewals?'Document vault · '+renewals+' renewal'+(renewals===1?'':'s')+' due':'Document vault','button outline'):''}
   ${workspaceLocations(user, locations)}
