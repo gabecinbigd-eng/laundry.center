@@ -25,3 +25,11 @@ Automations use a structured JSON step editor. To advance automations without ac
 Optional delivery, bounce, and click events can be ingested through `POST /events/mail`. A trusted adapter must verify the provider’s event first, then send a JSON body with `id`, `kind`, and `messageId`. Supply `X-CMS-Signature` as a 13-digit Unix millisecond timestamp, a period, and the lowercase HMAC-SHA256 of the timestamp plus period and exact body. Configure `CMS_EVENT_SECRET` privately. No external event adapter or click tracker is enabled by default. Local mail acceptance is tracked independently from delivery. Replies to known threads use the existing cPanel inbox worker.
 
 No live sends were used in the fixture. The service inquiry created a contact, consent record, and follow-up task. The test simulated one send and a reply, then confirmed the later queued email stopped. SMS, LinkedIn, physical mail and Zapier remain future integrations.
+
+## Contact research and writing prompts
+
+Open a contact’s **Research** view for public company, professional profile, and news searches. Confirm the name, role, and business before saving a finding as verified. The CMS records the source link, operator, and review date. Public search links are available immediately. To run searches inside the CMS, configure an approved Brave Search API key as `CMS_BRAVE_SEARCH_KEY` in the private Passenger app environment. The integration sends business names, professional names, and the linked business city/state for search. It keeps provider candidates transient. Apollo and ZoomInfo are separate licensed services and are not connected.
+
+Open **Email prompt** from a contact, or use the prompt link in Campaigns. The prompt pulls the project voice, relevant offerings, contact name, linked center, and verified findings. Edit **Project portal voice and offerings** to update the reference copy for a project. The Laundry Center profile starts with wording and page links from the existing site. Prompts are assembled in the CMS and can be copied manually. They do not call an external AI service or send emails.
+
+Outbound mail is plain text and contains no open-tracking pixel. Reporting can accept signed click events when an approved provider adapter is connected. Workflow transport remains under the existing outbound gate.

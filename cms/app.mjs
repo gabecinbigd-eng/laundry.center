@@ -1,3 +1,4 @@
+import { researchUi } from './research-ui.mjs';
 import { marketingUi, writeDeal } from './marketing-ui.mjs';
 import { recordConsent, recordMailEvent, stopMail } from './marketing.mjs';
 import { transact } from './audiences.mjs';
@@ -46,6 +47,7 @@ async function readForm(req) {
   return new URLSearchParams((await readBody(req,131072)).toString());
 }
 const marketing=marketingUi(db,{e,text,input,select,formStart,list,reply,redirect,notFound,projectNav});
+const enrichment=researchUi(db,{e,text,input,select,formStart,list,reply,redirect,notFound,projectNav});
 function limited(req,scope,limit) {
   const now=Date.now();
   for (const [key,value] of loginAttempts) if (value.until<now) loginAttempts.delete(key);
@@ -154,6 +156,16 @@ async function main(req,res) {
     return reply(res,200,'Your projects',list(projects.map(p=>`<a href="/p/${p.slug}/centers">${e(p.name)}</a>`))+
       formStart('/logout',session.csrf)+'<button>Sign out</button></form>');
   }
+  const researchRoute=route.match(/^\/p\/([a-z0-9_-]+)\/(?:contacts\/(\d+)\/research|emailprompt)$/);
+  if (researchRoute) {
+    const [,project,contact]=researchRoute;
+    if (!db.prepare('SELECT 1 FROM memberships WHERE email=? AND project=?').get(session.email,project)) return notFound(res);
+    const form=posting?await readForm(req):null;
+    if (form&&!csrfOk(form,session)) return reply(res,403,'Invalid form','');
+    if (contact&&form?.get('action')==='search'&&limited(req,'research:'+session.email,10))
+      return reply(res,429,'Try again later','');
+    return contact?enrichment.research(res,project,contact,session,form):enrichment.prompt(res,url,project,session,form);
+  }
   const extension=route.match(/^\/p\/([a-z0-9_-]+)\/(audiences|forms|campaigns|automations|deals)$/);
   if (extension) {
     const [,project,section]=extension;
@@ -218,7 +230,7 @@ function relatedRecords(res,url,project,section) {
       const centers=db.prepare(`SELECT c.id,c.name FROM centers c JOIN center_owners link ON link.center=c.id AND link.project=c.project
         WHERE c.project=? AND link.owner=? ORDER BY c.name`).all(project,row.id);
       const properties=db.prepare('SELECT kind,name,value FROM contact_properties WHERE project=? AND owner=? ORDER BY kind,name').all(project,row.id);
-      return `${e(row.name)} <small>· Contact #${row.id}</small> · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
+      return `${e(row.name)} <small>· Contact #${row.id}</small> · <a href="${prefix}/contacts/${row.id}/research">Research</a> · <a href="${prefix}/emailprompt?owner=${row.id}">Email prompt</a> · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
         ${properties.length?`<br><small>${properties.map(item=>e(item.kind+' · '+item.name+(item.kind==='field'?' = '+item.value:''))).join(' | ')}</small>`:''}
         <br><small>${centers.map(c=>`<a href="${prefix}/centers/${c.id}">${e(c.name)}</a>`).join(' · ')}</small>`;
     }) :

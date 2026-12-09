@@ -94,7 +94,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         `<a href="/p/${project}/centers/${row.center}">Center ${row.center}</a> · ${e(row.source)} · ${row.consent?'Opted in':'No opt-in'} · ${e(row.message)}`));
     }
     if (section==='campaigns') {
-      body='<h2>Templates</h2><p>Personalize with {{name}} and {{center}}.</p>'+start('template')+messageFields+button('Save template')+
+      body=`<p><a href="/p/${project}/emailprompt">Build an email writing prompt</a></p>`+'<h2>Templates</h2><p>Personalize with {{name}} and {{center}}.</p>'+start('template')+messageFields+button('Save template')+
         '<h2>Broadcasts</h2>'+start('campaign')+input('Campaign name','name')+
         picker('Audience','segment',rows('audience_segments',project))+picker('Template','template',rows('message_templates',project))+button('Create draft');
       body+=list(rows('campaigns',project).map(row=>{
@@ -106,7 +106,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         const counts=items=>items.map(item=>`${e(item.kind||item.state)} ${item.total}`).join(' · ');
         const hidden=`<input type="hidden" name="id" value="${row.id}">`;
         return `<h3>${e(row.name)} · ${e(row.state)}</h3><p>${contacts.length} currently eligible · ${e(row.due_at||'')}</p>
-          <details><summary>Preview with fallback values</summary><p>${e(message.subject)}</p><pre>${e(message.body)}</pre></details>
+          <p><a href="/p/${project}/emailprompt?template=${row.template}">Build a prompt from this email</a></p><details><summary>Preview with fallback values</summary><p>${e(message.subject)}</p><pre>${e(message.body)}</pre></details>
           <p>Current queue ${counts(statuses)||'empty'}</p><p>Recorded events ${counts(events)||'none'}</p>`+
           start('test')+hidden+`<input type="hidden" name="key" value="${token()}">`+button('Queue test to my account')+
           (row.state==='draft'?start('schedule')+hidden+dateFields+button('Schedule broadcast'):'')+

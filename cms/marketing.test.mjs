@@ -1,3 +1,4 @@
+import { searchContact } from './contact-research.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHmac } from 'node:crypto';
@@ -135,6 +136,20 @@ test('HTTP hosted form rejects cross-site writes and keeps project administratio
   for (const route of ['audiences','forms','campaigns','automations','deals'])
     assert.equal((await fetch(base+'/p/laundrocat/'+route,{headers:{Cookie:cookie}})).status,200);
   assert.equal((await fetch(base+'/p/myjobs/forms',{headers:{Cookie:cookie}})).status,404);
+  const contact=db.prepare("SELECT id FROM owners WHERE email='sam@example.com'").get().id;
+  const research='/p/laundrocat/contacts/'+contact+'/research';
+  const prompt='/p/laundrocat/emailprompt?owner='+contact;
+  assert.equal((await fetch(base+research,{headers:{Cookie:cookie}})).status,200);
+  assert.equal((await fetch(base+'/p/myjobs/contacts/'+contact+'/research',{headers:{Cookie:cookie}})).status,404);
+  const save=(status,note)=>fetch(base+research,{method:'POST',redirect:'manual',
+    headers:{Cookie:cookie,Origin:base},body:new URLSearchParams({csrf:db.prepare('SELECT csrf FROM sessions').get().csrf,
+      category:'news',title:status,url:'https://example.com/'+status,status,note})});
+  assert.equal((await save('candidate','Speculative expansion')).status,303);
+  assert.equal((await save('verified','Published new pickup schedule')).status,303);
+  const generated=await (await fetch(base+prompt,{headers:{Cookie:cookie}})).text();
+  assert.match(generated,/Published new pickup schedule/);
+  assert.match(generated,/https:\/\/laundry.center/);
+  assert.doesNotMatch(generated,/Speculative expansion|sam@example.com/);
   const csrf=db.prepare('SELECT csrf FROM sessions').get().csrf;
   const admin=(section,fields)=>fetch(base+'/p/laundrocat/'+section,{method:'POST',redirect:'manual',
     headers:{Cookie:cookie,Origin:base},body:new URLSearchParams({csrf,...fields})});
@@ -152,4 +167,20 @@ test('HTTP hosted form rejects cross-site writes and keeps project administratio
   assert.equal((await admin('deals',{action:'assign',center,kind:'acquisition',stage:'researching',assignee:'admin@example.com'})).status,303);
   assert.equal(db.prepare('SELECT stage FROM deal_stage_history').get().stage,'researching');
   assert.doesNotMatch(await (await fetch(base+'/lead/laundrocat/consult')).text(),/Sensitive/);
+});
+
+test('contact research sends only public search context and rejects unsafe source links',async()=>{
+  const requests=[];
+  const results=await searchContact({owner:{name:'Sample Operator',email:'private@example.com'},
+    centers:[{name:'Sample Laundry',city:'Dallas',region:'TX'}]},'test-only-key',async (url,options)=>{
+    requests.push(url);
+    assert.equal(url.hostname,'api.search.brave.com');
+    assert.equal(options.headers['X-Subscription-Token'],'test-only-key');
+    assert.doesNotMatch(url.searchParams.get('q'),/private@example.com/);
+    return {ok:true,json:async()=>({web:{results:[{url:'https://example.com/news',title:'Local news'},
+      {url:'javascript:alert(1)',title:'Unsafe'}]}})};
+  });
+  assert.equal(requests.length,3);
+  assert.equal(results[2].items.length,1);
+  assert.equal(requests[2].searchParams.get('freshness'),'py');
 });
