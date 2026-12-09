@@ -1,9 +1,11 @@
 import { advanceAutomations, claimMarketingMail, finishMarketingMail } from './marketing.mjs';
-import { spawnSync } from 'node:child_process';
+import { sendMessage, emailPattern } from './mail-transport.mjs';
+import { prepareTracking, pruneTracking } from './tracking.mjs';
 import { digest, openStore, token } from './store.mjs';
 
 const db=openStore();
 advanceAutomations(db);
+try { pruneTracking(db); } catch { console.error("Tracking cleanup deferred."); }
 if (process.env.CMS_SEND_ENABLED!=='true') {
   console.log('Live workflow mail is paused.');
   process.exit(0);
@@ -11,7 +13,6 @@ if (process.env.CMS_SEND_ENABLED!=='true') {
 const origin=new URL(process.env.CMS_ORIGIN);
 const mailingAddress=process.env.CMS_MAILING_ADDRESS?.trim();
 if (origin.protocol!=='https:'||!mailingAddress) throw Error('Configure the public HTTPS origin and verified sender mailing address.');
-const emailPattern=/^[A-Z0-9.!#$%&'+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 const eligible=` FROM queue q
   JOIN owners o ON o.id=q.owner AND o.project=q.project
   JOIN steps s ON s.id=q.step AND s.project=q.project
@@ -37,7 +38,7 @@ for (const row of rows) {
     db.exec('COMMIT');
   } catch(error) { db.exec('ROLLBACK'); throw error; }
   const unsubscribe=new URL('/unsubscribe/'+secret,origin).href;
-  const result=sendMessage(row,mid,unsubscribe);
+  const result=sendMessage(row,mid,unsubscribe,mailingAddress);
   const state=result.status===0?'accepted':'needs_review';
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -61,20 +62,9 @@ for (const candidate of db.prepare(`SELECT m.id FROM marketing_mail m WHERE m.st
     db.prepare('INSERT INTO opt_out VALUES(?,?,?)').run(hash,mail.project,mail.owner);
     db.prepare('INSERT INTO marketing_unsubscribe_links VALUES(?,?,?)').run(hash,mail.project,mail.id);
   }
-  const result=sendMessage({...mail,email:mail.recipient},mail.message_id,url);
+  let tracking;
+  try { tracking=prepareTracking(db,mail,origin); } catch { console.error("Tracking preparation failed. Sending original email."); }
+  const result=sendMessage({...mail,email:mail.recipient},mail.message_id,url,mailingAddress,tracking);
   finishMarketingMail(db,mail,result.status===0?'accepted':'needs_review');
 }
 console.log('Workflow processing completed.');
-
-function sendMessage(row,mid,unsubscribe) {
-  if (!emailPattern.test(row.email)||!emailPattern.test(row.sender)) return {status:1};
-  const body=[row.body,mailingAddress,...(unsubscribe?['Unsubscribe: '+unsubscribe]:[])].join('\n\n');
-  const header=[
-    'From: '+row.sender,'To: '+row.email,
-    'Subject: =?UTF-8?B?'+Buffer.from(row.subject.replace(/[\r\n]+/g,' ')).toString('base64')+'?=',
-    'Date: '+new Date().toUTCString(),'Message-ID: '+mid,'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64',...(unsubscribe?['List-Unsubscribe: <'+unsubscribe+'>']:[]),
-  ];
-  const message=header.join('\r\n')+'\r\n\r\n'+Buffer.from(body).toString('base64').match(/.{1,76}/g).join('\r\n')+'\r\n';
-  return spawnSync('/usr/sbin/sendmail',['-i','-f',row.sender,'-t'], { input:message,timeout:20000 });
-}

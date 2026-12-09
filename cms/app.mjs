@@ -1,3 +1,6 @@
+import { DatabaseSync } from 'node:sqlite';
+import { trackingHandler } from './tracking.mjs';
+import { trackingReport } from './tracking-ui.mjs';
 import { emailCampaignLink, saveSocialIntegration, socialProfilePage } from './social-profile.mjs';
 import { researchUi } from './research-ui.mjs';
 import { marketingUi, writeDeal } from './marketing-ui.mjs';
@@ -11,6 +14,9 @@ import { addCenter, checkPassword, digest, hashPassword, openStore, token } from
 const db = openStore();
 const stylesheet = readFileSync(new URL('./style.css', import.meta.url));
 const origin = process.env.CMS_ORIGIN || 'http://localhost:3080';
+const trackingDb = new DatabaseSync(process.env.CMS_DATABASE);
+trackingDb.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=25");
+const tracking = trackingHandler(trackingDb, origin);
 const secure = new URL(origin).protocol === 'https:' ? '; Secure' : '';
 const dummy = hashPassword(token());
 const loginAttempts = new Map();
@@ -72,6 +78,7 @@ async function main(req,res) {
   res.setHeader('X-Content-Type-Options','nosniff');
   // no-referrer can make browsers send Origin: null for a same-origin form POST.
   res.setHeader('Referrer-Policy','same-origin');
+  if (route.startsWith('/t/')) return tracking(req,res,route);
   const posting=req.method==='POST';
   if (posting && route==='/events/mail') {
     if (!req.headers['content-type']?.startsWith('application/json')) return reply(res,415,'Unsupported format','');
@@ -186,6 +193,12 @@ async function main(req,res) {
     if (contact&&form?.get('action')==='search'&&limited(req,'research:'+session.email,10))
       return reply(res,429,'Try again later','');
     return contact?enrichment.research(res,project,contact,session,form):enrichment.prompt(res,url,project,session,form);
+  }
+  const trackingRoute=route.match(/^\/p\/([a-z0-9_-]+)\/tracking\/(\d+)$/);
+  if (trackingRoute && !posting) {
+    const [,project,id]=trackingRoute;
+    if (!db.prepare('SELECT 1 FROM memberships WHERE email=? AND project=?').get(session.email,project)) return notFound(res);
+    return trackingReport(db,res,url,project,id,reply,notFound);
   }
   const extension=route.match(/^\/p\/([a-z0-9_-]+)\/(audiences|forms|campaigns|automations|deals)$/);
   if (extension) {

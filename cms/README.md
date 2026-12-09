@@ -33,3 +33,11 @@ Open a contact’s **Research** view for public company, professional profile, a
 Open **Email prompt** from a contact, or use the prompt link in Campaigns. The prompt pulls the project voice, relevant offerings, contact name, linked center, and verified findings. Edit **Project portal voice and offerings** to update the reference copy for a project. The Laundry Center profile starts with wording and page links from the existing site. Prompts are assembled in the CMS and can be copied manually. They do not call an external AI service or send emails.
 
 Outbound mail is plain text and contains no open-tracking pixel. Reporting can accept signed click events when an approved provider adapter is connected. Workflow transport remains under the existing outbound gate.
+
+### First-party campaign tracking
+
+Enable tracking on a campaign before sending. Supply an optional public share copy as plain text, with no private details, personalization, or links. The delivery includes a tracking preferences link that suppresses subsequent collection for that contact in the project. Disabling tracking preserves the original plain-text format. Existing links continue redirecting when collection is disabled.
+
+Authenticated project members can see campaign reports and delivery timelines. Counts describe requests, with unique counts based on distinct delivery IDs per event type. Unknown clients and likely proxy, scanner, and prefetch requests may include activity unrelated to reading. Retention defaults to 90 days and can be set with `CMS_TRACKING_RETENTION_DAYS` (1–365). The regular workflow job prunes events even when sending is paused. Link and share tokens remain available after event expiry.
+
+For optional IP-derived request location, configure `CMS_TRACKING_TRUSTED_PROXIES` with exact immediate peer IPs. Configure the trusted ingress to strip incoming `X-CMS-Geo-Country` and `X-CMS-Geo-Region` headers and overwrite them with its own IP-derived country and optional region. Keep location disabled if the ingress cannot guarantee this. The application does not store raw IPs or user-agent strings. Review Apache, CDN and other ingress access logs separately. Exclude tracking paths or redact IP addresses and opaque tokens at those layers where supported.

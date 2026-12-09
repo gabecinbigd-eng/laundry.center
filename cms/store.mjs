@@ -1,3 +1,4 @@
+import { migrateTracking } from './tracking.mjs';
 import { migrateSocialProfile } from './social-profile.mjs';
 import { migrateContactResearch } from './contact-research.mjs';
 import { migrateMarketing } from './marketing-schema.mjs';
@@ -79,6 +80,7 @@ export function openStore(file = process.env.CMS_DATABASE) {
   migrateMarketing(db);
   migrateContactResearch(db);
   migrateSocialProfile(db);
+  migrateTracking(db);
   return db;
 }
 

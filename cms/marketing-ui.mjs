@@ -1,3 +1,4 @@
+import { saveTracking } from './tracking.mjs';
 import { token } from './store.mjs';
 import { audience, contactPreview, dbTime, transact, upsertContact } from './audiences.mjs';
 import { addTask, campaignRecipients, cancelCampaign, dealStages, dryRun, emitEvent, localSchedule, queueTest,
@@ -104,10 +105,15 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
           WHERE m.project=? AND m.campaign=? AND m.mode='live' GROUP BY ev.kind`).all(project,row.id);
         const statuses=db.prepare("SELECT state,count(*) AS total FROM marketing_mail WHERE project=? AND campaign=? AND mode='live' GROUP BY state").all(project,row.id);
         const counts=items=>items.map(item=>`${e(item.kind||item.state)} ${item.total}`).join(' · ');
+        const tracking=db.prepare('SELECT * FROM campaign_tracking WHERE project=? AND campaign=?').get(project,row.id);
         const hidden=`<input type="hidden" name="id" value="${row.id}">`;
         return `<h3>${e(row.name)} · ${e(row.state)}</h3><p>${contacts.length} currently eligible · ${e(row.due_at||'')}</p>
           <p><a href="/p/${project}/emailprompt?template=${row.template}">Build a prompt from this email</a></p><details><summary>Preview with fallback values</summary><p>${e(message.subject)}</p><pre>${e(message.body)}</pre></details>
           <p>Current queue ${counts(statuses)||'empty'}</p><p>Recorded events ${counts(events)||'none'}</p>`+
+          '<p><a href="/p/'+project+'/tracking/'+row.id+'">Email activity report</a></p>'+
+          start('tracking')+hidden+'<label><input type="checkbox" name="enabled" value="yes" '+(tracking?.enabled?'checked':'')+'> Track campaign email activity</label>'+
+          '<label>Public share copy (optional)<textarea name="share_body" maxlength="8000">'+e(tracking?.share_body||'')+'</textarea></label>'+
+          '<p>Use public text without private information or links. Leave blank to omit the share link.</p>'+button('Save tracking preferences')+
           start('test')+hidden+`<input type="hidden" name="key" value="${token()}">`+button('Queue test to my account')+
           (row.state==='draft'?start('schedule')+hidden+dateFields+button('Schedule broadcast'):'')+
           (['draft','scheduled'].includes(row.state)?start('cancel')+hidden+button('Cancel'):'');
@@ -215,6 +221,8 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         const segment=find('audience_segments',project,text(f,'segment')),template=find('message_templates',project,text(f,'template'));
         if (!segment||!template) throw Error('Choose a project audience and template.');
         db.prepare('INSERT INTO campaigns(project,name,segment,template) VALUES(?,?,?,?)').run(project,required(f,'name'),segment.id,template.id);
+      } else if (section==='campaigns'&&action==='tracking') {
+        saveTracking(db,project,id,f.get('enabled')==='yes',text(f,'share_body',8000));
       } else if (section==='campaigns'&&action==='schedule') scheduleCampaign(db,project,id,text(f,'at'),text(f,'zone'));
       else if (section==='campaigns'&&action==='test') {
         if (!/^[a-f\d]{64}$/.test(text(f,'key'))) throw Error('Refresh the campaign page.');
