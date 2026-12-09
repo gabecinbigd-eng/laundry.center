@@ -1,3 +1,4 @@
+import { emailCampaignLink, saveSocialIntegration, socialProfilePage } from './social-profile.mjs';
 import { researchUi } from './research-ui.mjs';
 import { marketingUi, writeDeal } from './marketing-ui.mjs';
 import { recordConsent, recordMailEvent, stopMail } from './marketing.mjs';
@@ -151,9 +152,29 @@ async function main(req,res) {
     res.setHeader('Set-Cookie','cms_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0'+secure);
     return redirect(res,'/login');
   }
+  if (route==='/profile') {
+    const helpers={e,input,formStart,reply};
+    if (!posting) return socialProfilePage(db,res,session,helpers);
+    const form=await readForm(req);
+    if (!csrfOk(form,session)) return reply(res,403,'Invalid form','');
+    const provider=text(form,'provider'), label=text(form,'label',80);
+    try {
+      if (form.get('action')==='link') return socialProfilePage(db,res,session,helpers,
+        emailCampaignLink(text(form,'destination',2000),text(form,'campaign',120)));
+      if (form.get('action')==='save') saveSocialIntegration(db,session.email,provider,label,text(form,'identifier',300));
+      else if (form.get('action')==='remove') {
+        db.prepare('DELETE FROM profile_social_integrations WHERE email=? AND provider=? AND label=?')
+          .run(session.email,provider,label);
+      } else return notFound(res);
+    } catch(error) {
+      if (error.code) throw error;
+      return reply(res,422,'Check profile settings','<p>'+e(error.message)+'</p><p><a href="/profile">Back to your profile</a></p>');
+    }
+    return redirect(res,'/profile');
+  }
   if (route==='/'&&!posting) {
     const projects=db.prepare(`SELECT p.* FROM projects p JOIN memberships m ON m.project=p.slug WHERE m.email=? ORDER BY p.name`).all(session.email);
-    return reply(res,200,'Your projects',list(projects.map(p=>`<a href="/p/${p.slug}/centers">${e(p.name)}</a>`))+
+    return reply(res,200,'Your projects','<p><a href="/profile">Profile</a></p>'+list(projects.map(p=>`<a href="/p/${p.slug}/centers">${e(p.name)}</a>`))+
       formStart('/logout',session.csrf)+'<button>Sign out</button></form>');
   }
   const researchRoute=route.match(/^\/p\/([a-z0-9_-]+)\/(?:contacts\/(\d+)\/research|emailprompt)$/);
@@ -210,7 +231,7 @@ function projectNav(project) {
   return `<nav aria-label="Project"><a href="${prefix}/centers">Centers</a> · <a href="${prefix}/contacts">Contacts</a> ·
     <a href="${prefix}/deals">Deal board</a> · <a href="${prefix}/workflows">Workflows</a> ·
     <a href="${prefix}/audiences">Audiences</a> · <a href="${prefix}/forms">Forms</a> · <a href="${prefix}/campaigns">Campaigns</a> ·
-    <a href="${prefix}/automations">Automations</a></nav>`;
+    <a href="${prefix}/automations">Automations</a> · <a href="/profile">Profile</a></nav>`;
 }
 
 function relatedRecords(res,url,project,section) {

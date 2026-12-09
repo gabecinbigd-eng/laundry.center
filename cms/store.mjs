@@ -1,3 +1,4 @@
+import { migrateSocialProfile } from './social-profile.mjs';
 import { migrateContactResearch } from './contact-research.mjs';
 import { migrateMarketing } from './marketing-schema.mjs';
 import { DatabaseSync } from 'node:sqlite';
@@ -77,6 +78,7 @@ export function openStore(file = process.env.CMS_DATABASE) {
   `);
   migrateMarketing(db);
   migrateContactResearch(db);
+  migrateSocialProfile(db);
   return db;
 }
 

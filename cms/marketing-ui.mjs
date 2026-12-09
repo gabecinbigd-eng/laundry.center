@@ -94,7 +94,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         `<a href="/p/${project}/centers/${row.center}">Center ${row.center}</a> · ${e(row.source)} · ${row.consent?'Opted in':'No opt-in'} · ${e(row.message)}`));
     }
     if (section==='campaigns') {
-      body=`<p><a href="/p/${project}/emailprompt">Build an email writing prompt</a></p>`+'<h2>Templates</h2><p>Personalize with {{name}} and {{center}}.</p>'+start('template')+messageFields+button('Save template')+
+      body=`<p><a href="/p/${project}/emailprompt">Build an email writing prompt</a> · <a href="/profile">Build an email campaign link</a></p>`+'<h2>Templates</h2><p>Personalize with {{name}} and {{center}}.</p>'+start('template')+messageFields+button('Save template')+
         '<h2>Broadcasts</h2>'+start('campaign')+input('Campaign name','name')+
         picker('Audience','segment',rows('audience_segments',project))+picker('Template','template',rows('message_templates',project))+button('Create draft');
       body+=list(rows('campaigns',project).map(row=>{

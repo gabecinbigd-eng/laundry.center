@@ -1,3 +1,4 @@
+import { emailCampaignLink, saveSocialIntegration } from './social-profile.mjs';
 import { searchContact } from './contact-research.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -183,4 +184,21 @@ test('contact research sends only public search context and rejects unsafe sourc
   assert.equal(requests.length,3);
   assert.equal(results[2].items.length,1);
   assert.equal(requests[2].searchParams.get('freshness'),'py');
+});
+
+test('social profile IDs are owned by the account and imports preserve edits',t=>{
+  const {db}=fixture(t);
+  db.exec("INSERT INTO accounts VALUES('owner@example.com','fixture'),('other@example.com','fixture')");
+  saveSocialIntegration(db,'owner@example.com','linkedin','','10605612');
+  saveSocialIntegration(db,'other@example.com','linkedin','','200');
+  saveSocialIntegration(db,'owner@example.com','linkedin','','300');
+  saveSocialIntegration(db,'owner@example.com','linkedin','','10605612',{keepExisting:true});
+  assert.equal(db.prepare("SELECT identifier FROM profile_social_integrations WHERE email='owner@example.com'").get().identifier,'300');
+  assert.equal(db.prepare("SELECT identifier FROM profile_social_integrations WHERE email='other@example.com'").get().identifier,'200');
+  assert.throws(()=>saveSocialIntegration(db,'owner@example.com','linkedin','','<script>bad</script>'));
+  const link=new URL(emailCampaignLink('https://laundry.center/?offer=one#intro','Owner outreach'));
+  assert.equal(link.searchParams.get('utm_medium'),'email');
+  assert.equal(link.searchParams.get('offer'),'one');
+  assert.equal(link.hash,'#intro');
+  assert.throws(()=>emailCampaignLink('javascript:alert(1)','Campaign'));
 });
