@@ -572,3 +572,38 @@ CREATE TABLE IF NOT EXISTS service_route_stops (
  order_id INT NOT NULL REFERENCES service_orders(id), kind ENUM('pickup','delivery') NOT NULL,
  position SMALLINT UNSIGNED NOT NULL, completed_at DATETIME NULL, UNIQUE(order_id,kind), UNIQUE(route_id,position)
 );
+
+ALTER TABLE dropship_products MODIFY category ENUM('drum','motor','heating_element','blower_assembly','supply','replacement_part') NOT NULL;
+CREATE TABLE IF NOT EXISTS group_purchase_campaigns (
+ id INT PRIMARY KEY AUTO_INCREMENT, offer_id INT NOT NULL REFERENCES supplier_offers(id),
+ title VARCHAR(160) NOT NULL, minimum_units INT UNSIGNED NOT NULL, closes_on DATE NOT NULL,
+ target_unit_price DECIMAL(13,2) UNSIGNED NULL, confirmed_unit_price DECIMAL(13,2) UNSIGNED NULL,
+ supplier_reference VARCHAR(150) NULL, status ENUM('open','released','canceled') NOT NULL DEFAULT 'open',
+ created_by INT NOT NULL REFERENCES users(id), released_at DATETIME NULL, INDEX(status,closes_on,id)
+);
+CREATE TABLE IF NOT EXISTS group_purchase_pledges (
+ campaign_id INT NOT NULL REFERENCES group_purchase_campaigns(id), location_id INT NOT NULL REFERENCES locations(id),
+ org_id INT NOT NULL REFERENCES organizations(id), user_id INT NOT NULL REFERENCES users(id),
+ quantity SMALLINT UNSIGNED NOT NULL, postal_code CHAR(5) NOT NULL, service ENUM('parcel','pallet') NOT NULL,
+ accessorials CHAR(3) NOT NULL, model_id INT NULL REFERENCES models(id), serial_number VARCHAR(64) NULL,
+ quote_id INT NULL UNIQUE REFERENCES supplier_quote_requests(id),
+ PRIMARY KEY(campaign_id,location_id), INDEX(org_id,campaign_id)
+);
+
+CREATE TABLE IF NOT EXISTS location_documents (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ uploaded_by INT NOT NULL REFERENCES users(id), title VARCHAR(180) NOT NULL,
+ category ENUM('lease','permit','inspection','warranty','insurance') NOT NULL,
+ filename VARCHAR(180) NOT NULL, content_type VARCHAR(20) NOT NULL, bytes INT UNSIGNED NOT NULL,
+ encrypted_file MEDIUMBLOB NOT NULL, iv BINARY(12) NOT NULL, tag BINARY(16) NOT NULL,
+ renewal_on DATE NULL, reminder_days SMALLINT UNSIGNED NOT NULL DEFAULT 30,
+ uploaded_at DATETIME NOT NULL, archived_at DATETIME NULL,
+ INDEX(location_id,archived_at,renewal_on), INDEX(archived_at,renewal_on)
+);
+CREATE TABLE IF NOT EXISTS location_document_reminders (
+ document_id INT NOT NULL REFERENCES location_documents(id), renewal_on DATE NOT NULL,
+ recipient_id INT NOT NULL REFERENCES users(id),
+ next_attempt_at DATETIME NOT NULL, attempts INT UNSIGNED NOT NULL DEFAULT 0,
+ lease CHAR(64) NULL, lease_until DATETIME NULL, sent_at DATETIME NULL,
+ PRIMARY KEY(document_id,renewal_on,recipient_id), INDEX(sent_at,next_attempt_at)
+);

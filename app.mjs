@@ -12,7 +12,10 @@ import { dateOnly, fleetAssets, fleetMaintenance, maintenanceAlert, readPurchase
 import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './fleet-views.mjs';
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
-import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { canOperate, canManageLocations, canViewParts, canEditPurchases, canManageDocumentVault } from './permissions.mjs';
+import { registerGroupPurchases } from './group-purchase-routes.mjs';
+import { registerDocumentVault } from './document-vault-routes.mjs';
+import { renewalCount } from './document-vault.mjs';
 import { registerLocationServices } from './location-services-routes.mjs';
 import { registerEquipmentFinancing } from './equipment-financing-routes.mjs';
 import { registerFinancingDirectory } from './financing-directory-routes.mjs';
@@ -101,6 +104,8 @@ const startSession = async (res, user, org, next, existingToken) => {
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerGroupPurchases(app,{origin,privatePage,protectedWrite});
+registerDocumentVault(app,{origin,privatePage,protectedWrite});
 registerLocationServices(app,{origin,privatePage,protectedWrite});
 registerEquipmentFinancing(app,{origin,privatePage,protectedWrite});
 registerFinancingDirectory(app,{origin,privatePage,protectedWrite});
@@ -260,7 +265,7 @@ app.post('/logout', protectedWrite, async (req, res) => {
 app.get('/workspace', privatePage, async (req, res) => {
   if (!canViewParts(req.user)) return res.page('Guest workspace',view.workspace(req.user,[],[],[],[]));
   const org = req.user.org_id;
-  const [assets, kits, history, locations] = await Promise.all([
+  const [assets, kits, history, locations, renewals] = await Promise.all([
     fleetAssets(org),
     query(`SELECT k.id,k.name,k.serial_number,m.model_number,ki.quantity,p.name AS part,p.part_number
       FROM kits k JOIN models m ON m.id=k.model_id JOIN kit_items ki ON ki.kit_id=k.id
@@ -268,8 +273,9 @@ app.get('/workspace', privatePage, async (req, res) => {
       WHERE k.org_id=? ORDER BY k.id DESC,p.name`, [org]),
     serviceHistory(org),
     listLocations(org),
+    canManageDocumentVault(req.user)?renewalCount(org):0,
   ]);
-  res.page('Workspace', view.workspace(req.user, assets, kits, history, locations));
+  res.page('Workspace', view.workspace(req.user, assets, kits, history, locations, renewals));
 });
 const ownerOnly = (req, res, next) => canManageLocations(req.user) ? next() : res.sendStatus(403);
 

@@ -1,4 +1,4 @@
-import { canOperate, canConfigureFinance } from './permissions.mjs';
+import { canOperate, canConfigureFinance, canManageGroupPurchases } from './permissions.mjs';
 import { escape } from './views.mjs';
 import { random } from './auth.mjs';
 import { categories, supplierCapabilities } from './dropship.mjs';
@@ -20,7 +20,7 @@ const details=(label,html)=>`<details class="part-system"><summary><strong>${e(l
 const table=(head,rows)=>rows.length?`<div class="part-grid" tabindex="0"><table><thead><tr>${head.map(label=>'<th scope="col">'+label+'</th>').join('')}</tr></thead>
   <tbody>${rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:'<p>No records yet.</p>';
 const form=(user,path,action,body,label)=>`<form class="stack" method="post" action="${path}">${csrf(user)}${hidden('action',action)}${body}<button>${label}</button></form>`;
-const nav=()=>`<p>${link('/catalog','Catalog')} · ${link('/catalog/vendors','Vendor directory')} · ${link(root,'Supplier drop-ship')}</p>`;
+const nav=()=>`<p>${link('/catalog','Catalog')} · ${link('/catalog/vendors','Vendor directory')} · ${link(root,'Supplier drop-ship')} · ${link('/catalog/group-purchases','Group purchasing')}</p>`;
 const services=[['parcel','Parcel'],['pallet','Pallet freight'],['unknown','Unknown']];
 const choice=(name)=>name==='pallet'?'Pallet freight':name==='parcel'?'Parcel':'Unknown';
 const transport=[['manual','Manual quote'],['feed','Scheduled feed'],['edi','EDI feed'],['api','API pending']];
@@ -120,7 +120,7 @@ export function offerPage(user,part,fields,models,{offers,fitment}){
 }
 export function cartPage(user,items,requests){
   const total=items.length&&items.every(row=>row.offer?.canCart)?items.reduce((sum,row)=>sum+row.offer.total,0):null;
-  return `<section class="section"><h1>Supplier cart and quotes</h1><p>${link('/catalog/parts','Browse catalog parts')}</p>
+  return `<section class="section"><h1>Supplier cart and quotes</h1><p>${link('/catalog/parts','Browse catalog parts')}${canManageGroupPurchases(user)?' · '+link('/workspace/group-purchases','Group purchasing'):''}</p>
     ${table(['Part','Quantity','Destination','Unit price','Freight','Delivered total',''],items.map(row=>[
       link('/catalog/parts/'+row.part_id+'/offers',row.part_number+' · '+row.name),e(row.quantity),e(row.postal_code),
       usd(row.offer?.price),usd(row.offer?.shipping),row.offer?.canCart?usd(row.offer.total):'Needs a fresh quote',

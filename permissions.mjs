@@ -28,3 +28,6 @@ export const canConfigureFinance = user => Boolean(user?.is_admin || (paid(user)
 
 export const canOperateServices = canOperate;
 export const canConfigureServices = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));
+
+export const canManageGroupPurchases = canConfigureFinance;
+export const canManageDocumentVault = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));

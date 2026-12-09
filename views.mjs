@@ -1,5 +1,5 @@
 import { purchaseFields } from './fleet-views.mjs';
-import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance, canOperateServices } from './permissions.mjs';
+import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance, canOperateServices, canManageGroupPurchases, canManageDocumentVault } from './permissions.mjs';
 import { businessTypes, services, amenities, locationFields } from './locations.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -333,7 +333,7 @@ export function signup(error='',next='/workspace') {
     </form><p>${link('/login?next='+encodeURIComponent(next),'Sign in')}</p></section>`;
 }
 
-export function workspace(user, assets, kits, history, locations) {
+export function workspace(user, assets, kits, history, locations, renewals=0) {
   if (!canViewParts(user)) {
     return `<section class="section"><h1>${escape(user.name)}</h1><p>${user.role==='owner'?'Activate your subscription for workspace access.':'Guest access'}</p>
     <p>${link('/catalog','Browse equipment')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
@@ -344,6 +344,8 @@ export function workspace(user, assets, kits, history, locations) {
   <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${link('/workspace/supplier-cart','Supplier cart and quotes','button outline')}
+  ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}
+  ${canManageDocumentVault(user)?link('/workspace/document-vault',renewals?'Document vault · '+renewals+' renewal'+(renewals===1?'':'s')+' due':'Document vault','button outline'):''}
   ${workspaceLocations(user, locations)}
   <div class="grid two"><article class="panel" id="fleet"><h2>Equipment fleet</h2>
   ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>
@@ -370,13 +372,13 @@ function workspaceLocations(user, locations) {
     : '';
   return `<section class="section panel location-panel" id="locations" aria-labelledby="locations-heading">
     <div class="section-title"><h2 id="locations-heading">${heading}</h2>${action}</div>
-    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit, canEditPurchases(user), canViewScorecard(user), canAccessFinance(user), canOperateServices(user))).join('')}</div>`
+    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit, canEditPurchases(user), canViewScorecard(user), canAccessFinance(user), canOperateServices(user), canManageDocumentVault(user))).join('')}</div>`
     : canEdit ? '<p>Add your address, office phone, laundromat type, and services before registering equipment.</p>'
       : '<p>Ask your workspace owner to add a location before registering equipment.</p>'}
   </section>`;
 }
 
-function locationCard(location, canEdit, canValue, canScore, canFinance, canServices) {
+function locationCard(location, canEdit, canValue, canScore, canFinance, canServices, canVault) {
   const business = businessTypes.find(([key]) => key === location.business_type)?.[1];
   const offerings = [...services.filter(([key]) => location.services.includes(key)),
     ...amenities.filter(([key]) => location.amenities.includes(key))];
@@ -384,7 +386,7 @@ function locationCard(location, canEdit, canValue, canScore, canFinance, canServ
     <div class="section-title"><h3>${escape(location.name)}</h3>
     ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
     <p>${escape(business)}</p>
-    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator')+' · '+link('/workspace/equipment-financing?location='+location.id,'Equipment financing'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}${canFinance?' · '+link('/workspace/locations/'+location.id+'/financials','Financials'):''}${canServices?' · '+link('/workspace/locations/'+location.id+'/services','Services'):''}</p>
+    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator')+' · '+link('/workspace/equipment-financing?location='+location.id,'Equipment financing'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}${canFinance?' · '+link('/workspace/locations/'+location.id+'/financials','Financials'):''}${canServices?' · '+link('/workspace/locations/'+location.id+'/services','Services'):''}${canVault?' · '+link('/workspace/document-vault?location='+location.id,'Documents'):''}</p>
     <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
     ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
     ${escape(location.country)}</address>

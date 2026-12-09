@@ -28,7 +28,7 @@ const safeUrl = value => {
 };
 const href = (url,label) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" rel="noopener noreferrer">${esc(label)}</a>` : '';
 const partLink = (partId,label) => `<a href="/catalog/parts/${partId}">${esc(label)}</a>`;
-const menu = () => `<p><a href="/catalog">Catalog</a> · <a href="/catalog/repair-kits">Repair Kit Builder</a> · <a href="/catalog/vendors">Kit vendors</a> · <a href="/catalog/financing">Financing partners</a> · <a href="/catalog/equipment-financing">Financing pipeline</a> · <a href="/catalog/mcp-access">MCP access</a> · ${Object.entries(labels).map(([key,label]) =>
+const menu = () => `<p><a href="/catalog">Catalog</a> · <a href="/catalog/repair-kits">Repair Kit Builder</a> · <a href="/catalog/vendors">Kit vendors</a> · <a href="/catalog/group-purchases">Group purchasing</a> · <a href="/catalog/financing">Financing partners</a> · <a href="/catalog/equipment-financing">Financing pipeline</a> · <a href="/catalog/mcp-access">MCP access</a> · ${Object.entries(labels).map(([key,label]) =>
   `<a href="/catalog/admin/${key}">${label}</a>`).join(' · ')}</p>`;
 const helpers = {
   brands: 'SELECT id,name FROM brands ORDER BY name',

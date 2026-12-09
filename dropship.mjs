@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { query, transaction } from './db.mjs';
 import { appliesToSerial } from './catalog.mjs';
 
-export const categories={drum:'Drums',motor:'Motors',heating_element:'Heating elements',blower_assembly:'Blower assemblies'};
+export const categories={drum:'Drums',motor:'Motors',heating_element:'Heating elements',blower_assembly:'Blower assemblies',supply:'Supplies',replacement_part:'Other replacement parts'};
 export const maxStockAge=6*60*60*1000;
 export const idOf=value=>typeof value==='string'&&/^[1-9]\d{0,9}$/.test(value)&&Number(value)<=2147483647?Number(value):null;
 export const validation=message=>Object.assign(new Error(message),{validation:true});
