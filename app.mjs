@@ -13,6 +13,7 @@ import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { registerStoreScorecard } from './store-scorecard-routes.mjs';
 import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
 import { registerAccountRoutes, emailVerification, mfaChallenge } from './account-routes.mjs';
 import { validEmail, validPassword } from './account-security.mjs';
@@ -49,6 +50,7 @@ app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,or
 app.post('/billing/stripe/webhook',express.raw({type:'application/json',limit:'256kb'}),stripeWebhook);
 app.use(express.json({ limit: '24kb' }));
 app.use(['/workspace/valuation','/catalog/suppliers'],express.urlencoded({extended:false,limit:'256kb'}));
+app.use('/workspace/locations/:location/scorecard',express.urlencoded({extended:false,limit:'72kb'}));
 app.use(express.urlencoded({ extended: false, limit: '24kb' }));
 app.get('/healthz', async (req, res) => {
   await query('SELECT COUNT(*) FROM industries');
@@ -93,6 +95,7 @@ const startSession = async (res, user, org, next, existingToken) => {
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerStoreScorecard(app,{origin,privatePage,protectedWrite});
 registerBillingRoutes(app,{origin,privatePage,protectedWrite});
 registerAccountRoutes(app,{origin,cookie,privatePage,protectedWrite,startSession});
 

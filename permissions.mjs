@@ -16,3 +16,8 @@ export const staffSeatRole = role => ['staff','manager','technician','engineer',
 export const permitsStaffSeat = (workspace, occupied, previousRole, newRole) =>
   !staffSeatRole(newRole) || staffSeatRole(previousRole) || workspace.plan_status === 'legacy' ||
   (workspace.plan_status === 'active' && workspace.setup_paid === 1 && occupied < workspace.staff_seats);
+
+export const canViewScorecard = canOperate;
+export const canManageScorecard = user => Boolean(user?.is_admin || (paid(user) && user?.role === 'owner'));
+export const canCompleteStoreChecklist = (user,assignment) => canViewScorecard(user) &&
+  assignment.assigned_to===user.id && !assignment.completed_at && !assignment.canceled_at;

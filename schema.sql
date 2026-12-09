@@ -389,3 +389,34 @@ CREATE TABLE IF NOT EXISTS account_tokens (
 CREATE TABLE IF NOT EXISTS stripe_events (
  id VARCHAR(100) PRIMARY KEY, received_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS store_assessments (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ recorded_by INT NOT NULL REFERENCES users(id), recorded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ ratings JSON NOT NULL, score DECIMAL(5,2) NOT NULL, machines_online SMALLINT UNSIGNED NOT NULL,
+ machines_total SMALLINT UNSIGNED NOT NULL, notes VARCHAR(1200) NOT NULL,
+ INDEX(location_id,id), CHECK(score BETWEEN 0 AND 100), CHECK(machines_online<=machines_total)
+);
+CREATE TABLE IF NOT EXISTS store_improvements (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ category VARCHAR(32) NOT NULL, title VARCHAR(180) NOT NULL, estimated_cost DECIMAL(11,2) UNSIGNED NOT NULL,
+ rating_gain TINYINT UNSIGNED NOT NULL, completed_at DATETIME NULL,
+ INDEX(location_id,completed_at,id), CHECK(rating_gain BETWEEN 1 AND 100)
+);
+CREATE TABLE IF NOT EXISTS store_checklists (
+ location_id INT NOT NULL REFERENCES locations(id), shift ENUM('opening','closing') NOT NULL,
+ items JSON NOT NULL, photo_required BOOLEAN NOT NULL DEFAULT FALSE,
+ PRIMARY KEY(location_id,shift)
+);
+CREATE TABLE IF NOT EXISTS store_checklist_assignments (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ shift ENUM('opening','closing') NOT NULL, items JSON NOT NULL, photo_required BOOLEAN NOT NULL,
+ assigned_to INT NOT NULL REFERENCES users(id), assigned_by INT NOT NULL REFERENCES users(id),
+ assigned_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, due_on DATE NOT NULL,
+ completed_at DATETIME NULL, canceled_at DATETIME NULL, completion_notes VARCHAR(1200) NULL,
+ INDEX(location_id,id), INDEX(location_id,assigned_to,id)
+);
+CREATE TABLE IF NOT EXISTS store_checklist_photos (
+ id INT PRIMARY KEY AUTO_INCREMENT, assignment_id INT NOT NULL REFERENCES store_checklist_assignments(id),
+ content_type VARCHAR(20) NOT NULL, image MEDIUMBLOB NOT NULL, INDEX(assignment_id,id)
+);
