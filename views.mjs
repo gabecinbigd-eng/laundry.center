@@ -158,7 +158,7 @@ export function catalog(groups, results, term, category, lookup) {
     ${link('/catalog/admin/series/new'+(selectedBrand?'?brand='+selectedBrand.id:''),'+ Add series','button outline')}
     ${link('/catalog/admin/models/new'+(selectedSeries?'?series='+selectedSeries.id:''),'+ Add model','button outline')}
     ${link('/catalog/admin','Catalog administration')} ${link('/catalog/repair-kits','Repair Kit Builder','button outline')}
-    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/financing','Financing partners')} ${link('/catalog/suppliers','Supplier drop-ship')} ${link('/catalog/mcp-access','MCP access')}
+    ${link('/catalog/vendors','Kit vendors')} ${link('/catalog/financing','Financing partners')} ${link('/catalog/payments','Payment partnerships')} ${link('/catalog/suppliers','Supplier drop-ship')} ${link('/catalog/mcp-access','MCP access')}
   </div>` : ''}
   ${selectedBrand?.logo_url ? `<img class="catalog-identity-image" src="${escape(selectedBrand.logo_url)}" alt="${escape(selectedBrand.name)} logo" referrerpolicy="no-referrer">` : ''}
   ${selectedSeries?.picture_url ? `<img class="catalog-identity-image" src="${escape(selectedSeries.picture_url)}" alt="${escape(selectedSeries.name)}" referrerpolicy="no-referrer">` : ''}

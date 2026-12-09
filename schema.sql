@@ -634,3 +634,83 @@ CREATE TABLE IF NOT EXISTS user_account_status_events (
  previous_status ENUM('demo','inactive','active') NOT NULL, next_status ENUM('demo','inactive','active') NOT NULL,
  changed_at DATETIME NOT NULL, INDEX(user_id,id)
 );
+
+CREATE TABLE IF NOT EXISTS payment_providers (
+ id INT PRIMARY KEY AUTO_INCREMENT, slug VARCHAR(100) NOT NULL UNIQUE, name VARCHAR(150) NOT NULL,
+ corporate_info TEXT NOT NULL, website VARCHAR(700) NOT NULL, focus VARCHAR(180) NOT NULL,
+ priority SMALLINT NOT NULL DEFAULT 100,
+ stage ENUM('research','outreach','evaluating','qualified','hold','declined') NOT NULL DEFAULT 'research',
+ notes TEXT NULL
+);
+CREATE TABLE IF NOT EXISTS payment_research_sources (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL,
+ source_key VARCHAR(80) NOT NULL, title VARCHAR(200) NOT NULL, url VARCHAR(700) NOT NULL, observed_on DATE NOT NULL,
+ UNIQUE(provider_id,source_key), UNIQUE(provider_id,id),
+ FOREIGN KEY(provider_id) REFERENCES payment_providers(id)
+);
+CREATE TABLE IF NOT EXISTS payment_processing_plans (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL,
+ name VARCHAR(180) NOT NULL, market CHAR(2) NOT NULL DEFAULT 'US', currency CHAR(3) NOT NULL DEFAULT 'USD',
+ basis ENUM('public','quote','contract') NOT NULL,
+ channel ENUM('online','attended','unattended') NOT NULL,
+ card_class ENUM('credit','debit','commercial','international','mixed') NOT NULL,
+ source_id INT NOT NULL,
+ CHECK (basis='public' OR card_class<>'mixed'),
+ UNIQUE(provider_id,name), UNIQUE(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_fee_schedules (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, plan_id INT NOT NULL, source_id INT NOT NULL,
+ kind VARCHAR(40) NOT NULL, unit ENUM('usd','percent') NOT NULL, amount DECIMAL(14,4) NOT NULL,
+ effective_from DATE NULL, effective_to DATE NULL, end_source_id INT NULL, recorded_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CHECK (amount>=0), CHECK (effective_to IS NULL OR effective_from IS NULL OR effective_to>=effective_from),
+ FOREIGN KEY(provider_id,plan_id) REFERENCES payment_processing_plans(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id),
+ FOREIGN KEY(provider_id,end_source_id) REFERENCES payment_research_sources(provider_id,id),
+ INDEX(plan_id,kind,effective_from,effective_to)
+);
+CREATE TABLE IF NOT EXISTS payment_hardware (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, source_id INT NOT NULL,
+ name VARCHAR(180) NOT NULL, details TEXT NOT NULL, UNIQUE(provider_id,name), UNIQUE(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_supported_interfaces (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, hardware_id INT NOT NULL, source_id INT NOT NULL,
+ protocol VARCHAR(50) NOT NULL, scope TEXT NOT NULL, UNIQUE(hardware_id,protocol),
+ FOREIGN KEY(provider_id,hardware_id) REFERENCES payment_hardware(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_partnership_programs (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, source_id INT NOT NULL,
+ program_type VARCHAR(50) NOT NULL, details TEXT NOT NULL, UNIQUE(provider_id,program_type),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_contacts (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, source_id INT NOT NULL, role VARCHAR(100) NOT NULL,
+ email VARCHAR(254) NULL, phone VARCHAR(60) NULL, contact_url VARCHAR(700) NULL,
+ UNIQUE(provider_id,role), FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_commercial_agreements (
+ id INT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, plan_id INT NOT NULL, source_id INT NOT NULL,
+ label VARCHAR(180) NOT NULL,
+ status ENUM('proposed','executed') NOT NULL,
+ payout_basis ENUM('volume_percent','monthly_flat','margin_percent') NOT NULL, payout_rate DECIMAL(14,4) NOT NULL,
+ effective_from DATE NOT NULL, effective_to DATE NULL, end_source_id INT NULL, conditions TEXT NOT NULL,
+ CHECK (payout_rate>=0), CHECK(effective_to IS NULL OR effective_to>=effective_from),
+ FOREIGN KEY(provider_id,plan_id) REFERENCES payment_processing_plans(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id),
+ FOREIGN KEY(provider_id,end_source_id) REFERENCES payment_research_sources(provider_id,id),
+ INDEX(plan_id,effective_from,effective_to)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_findings (
+ provider_id INT NOT NULL, topic VARCHAR(50) NOT NULL, source_id INT NOT NULL,
+ status ENUM('verified','partial','unavailable') NOT NULL, detail TEXT NOT NULL,
+ PRIMARY KEY(provider_id,topic),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_research_queue (
+ provider_id INT NOT NULL, topic VARCHAR(50) NOT NULL,
+ status ENUM('open','drafted','awaiting','resolved','blocked') NOT NULL DEFAULT 'open',
+ next_review DATE NULL, notes TEXT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ PRIMARY KEY(provider_id,topic), FOREIGN KEY(provider_id) REFERENCES payment_providers(id)
+);

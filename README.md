@@ -143,3 +143,14 @@ Workspace owners can invite staff, accountants, location admins, or co-owners by
 Existing location admins, staff, and accountants keep access to locations present at migration. New locations grant access only to the explicitly selected team members. The workspace creator retains all workspace locations and manages workspace-wide billing and purchasing. Invited co-owners manage their assigned locations and can grant access within them. Platform Admin is a separate system-wide permission.
 
 Admins can review all workspace subscriptions and change an individual user's status from **Users and permissions**. Demo accounts can sign in and preview the catalog. Inactive accounts cannot sign in. Active accounts use their normal workspace subscription and location assignments. Changes revoke the affected user's sessions and are recorded for audit. Stripe continues to manage workspace plan status.
+
+## Payment partnerships
+
+Run `npm run migrate` and `npm run seed:payment-research` against the target MariaDB instance.
+Open **Catalog administration → Payment partnerships** as a site admin. The seed preserves existing provider edits and follow-ups.
+
+Record partner responses, certificate references and quotes as dated evidence. Use restricted document URLs for confidential schedules and agreements. The app stores terms and references. Use the vendor’s secure process for credentials and retain signed documents in approved storage.
+
+The cost comparison covers one US payment channel and card class per run. Use the same ticket sizes, volumes, hardware count and event counts across quotes. Record a sourced zero for a waived or inapplicable charge after confirming it with the provider. Close a superseded rate with a source before entering its replacement. An unpublished start stays blank for a public reference. Cost calculations apply the monthly minimum to the processing, interchange and network components as a group. If a plan uses different minimums, complex tiers, refund treatment or volume discounts, capture the applicable schedule for the scenario before comparing.
+
+Public examples appear as known charges. The financial rank requires a complete dated fee schedule and a recorded, executed recurring payout applicable to the plan. Margin-based residuals remain unknown until the contractual eligible margin can be established. Qualification and queue edits stay internal. Recording an agreement does not send an inquiry, execute a contract or activate processing.

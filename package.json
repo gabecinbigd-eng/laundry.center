@@ -15,7 +15,8 @@
     "check:source": "git diff --cached --check && node scripts/check-source.mjs",
     "import:catalog": "node scripts/import-catalog.mjs",
     "import:directory": "node scripts/import-equipment-directory.mjs",
-    "import:series": "node scripts/import-series.mjs"
+    "import:series": "node scripts/import-series.mjs",
+    "seed:payment-research": "node scripts/seed-payment-research.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",
