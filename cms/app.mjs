@@ -17,7 +17,7 @@ const select = (label,name,options) => `<label>${label}<select name="${name}">${
 const formStart = (action,csrf='') => `<form method="post" action="${action}"><input type="hidden" name="csrf" value="${e(csrf)}">`;
 const list = values => values.length ? '<ul>'+values.map(value=>'<li>'+value+'</li>').join('')+'</ul>' : '<p>No records yet.</p>';
 const publicSource = `EXISTS(SELECT 1 FROM sources s WHERE s.project=centers.project
-  AND s.center=centers.id AND s.source LIKE 'Overture Places %')`;
+  AND s.center=centers.id AND (s.source LIKE 'Overture Places %' OR s.source='Clean Laundry operator site'))`;
 const csrfOk = (form,session) => session && form.get('csrf')===session.csrf;
 function reply(res,status,title,body) {
   res.writeHead(status,{'Content-Type':'text/html; charset=utf-8'});
@@ -127,12 +127,15 @@ async function main(req,res) {
     return reply(res,200,'Your projects',list(projects.map(p=>`<a href="/p/${p.slug}/centers">${e(p.name)}</a>`))+
       formStart('/logout',session.csrf)+'<button>Sign out</button></form>');
   }
-  const match=route.match(/^\/p\/([a-z0-9_-]+)\/(centers|workflows)(?:\/(\d+|new))?(?:\/([a-z]+))?$/);
+  const match=route.match(/^\/p\/([a-z0-9_-]+)\/(centers|workflows|contacts|pipeline)(?:\/(\d+|new))?(?:\/([a-z]+))?$/);
   if (!match) return notFound(res);
   const [,project,section,id,action]=match;
   if (!db.prepare('SELECT 1 FROM memberships WHERE email=? AND project=?').get(session.email,project)) return notFound(res);
   if (!posting && section==='centers' && !id) return directory(res,url,project,false);
   if (!posting && section==='workflows' && !id) return workflows(res,project,session.csrf);
+  if (section==='contacts'||section==='pipeline') {
+    return posting||id ? notFound(res) : relatedRecords(res,url,project,section);
+  }
   if (posting) {
     const form=await readForm(req);
     if (!csrfOk(form,session)) return reply(res,403,'Invalid form','');
@@ -154,6 +157,43 @@ async function main(req,res) {
   return notFound(res);
 }
 
+function projectNav(project) {
+  const prefix='/p/'+project;
+  return `<nav aria-label="Project"><a href="${prefix}/centers">Centers</a> · <a href="${prefix}/contacts">Contacts</a> ·
+    <a href="${prefix}/pipeline">Opportunities</a> · <a href="${prefix}/workflows">Workflows</a></nav>`;
+}
+
+function relatedRecords(res,url,project,section) {
+  const prefix='/p/'+project;
+  const query=(url.searchParams.get('q')||'').trim().slice(0,120);
+  const filter=url.searchParams.get('kind');
+  const kind=['pitch','acquisition'].includes(filter) ? filter : '';
+  const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset'),10)||0));
+  const nav=projectNav(project)+`<form action="${prefix}/${section}"><label>Search <input name="q" value="${e(query)}"></label>
+    ${section==='pipeline'?`<label>Pipeline<select name="kind"><option value="">All opportunities</option>
+    <option value="pitch"${kind==='pitch'?' selected':''}>Service pitch</option>
+    <option value="acquisition"${kind==='acquisition'?' selected':''}>Acquisition</option></select></label>`:''}<button>Filter</button></form>`;
+  const rows=section==='contacts' ?
+    db.prepare(`SELECT o.id,o.name,o.email,o.phone,o.verified_at,o.suppressed
+      FROM owners o WHERE o.project=? AND instr(lower(o.name||' '||coalesce(o.email,'')),lower(?))>0
+      ORDER BY o.name,o.id LIMIT 51 OFFSET ?`).all(project,query,offset).map(row=>{
+      const centers=db.prepare(`SELECT c.id,c.name FROM centers c JOIN center_owners link ON link.center=c.id AND link.project=c.project
+        WHERE c.project=? AND link.owner=? ORDER BY c.name`).all(project,row.id);
+      return `${e(row.name)} · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
+        <br><small>${centers.map(c=>`<a href="${prefix}/centers/${c.id}">${e(c.name)}</a>`).join(' · ')}</small>`;
+    }) :
+    db.prepare(`SELECT o.center,o.kind,o.stage,o.notes,c.name,c.city,c.region FROM opportunities o
+      JOIN centers c ON c.id=o.center AND c.project=o.project
+      WHERE o.project=? AND (?='' OR o.kind=?) AND instr(lower(c.name||' '||c.city||' '||c.region||' '||o.notes),lower(?))>0
+      ORDER BY o.id DESC LIMIT 51 OFFSET ?`).all(project,kind,kind,query,offset).map(row=>
+      `<a href="${prefix}/centers/${row.center}">${e(row.name)}</a> · ${e(row.city)}, ${e(row.region)} ·
+        ${row.kind==='pitch'?'Service pitch':'Acquisition'} · ${e(row.stage.replaceAll('_',' '))}`);
+  const path=`${prefix}/${section}?q=${encodeURIComponent(query)}&amp;kind=${kind}&amp;offset=`;
+  return reply(res,200,section==='contacts'?'Business contacts':'Opportunity pipeline',nav+list(rows.slice(0,50))+
+    (offset>0?`<a href="${path}${Math.max(0,offset-50)}">Previous page</a> `:'')+
+    (rows.length>50?`<a href="${path}${offset+50}">Next page</a>`:''));
+}
+
 function directory(res,url,project,isPublic) {
   const q=(url.searchParams.get('q')||'').trim().slice(0,120);
   const offset=Math.max(0,Math.min(100000,Number.parseInt(url.searchParams.get('offset'),10)||0));
@@ -164,7 +204,7 @@ function directory(res,url,project,isPublic) {
   const total=isPublic ? '' : '<p>'+db.prepare('SELECT count(*) AS total'+where).get(project,q).total+' matching centers</p>';
   return reply(res,200,'Laundry Center directory',`<form action="${path}"><label>Name, street, city, state or ZIP
     <input name="q" value="${e(q)}"></label><button>Search</button></form>${total}`+
-    (isPublic?'':'<p><a href="'+path+'/new">Add center</a> · <a href="/p/'+project+'/workflows">Email workflows</a></p>')+
+    (isPublic?'':projectNav(project)+'<p><a href="'+path+'/new">Add center</a></p>')+
     '<p><small>Directory source: <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Listings may be incomplete or out of date.</small></p>'+
     list(result.slice(0,50).map(c=>`<a href="${path}/${c.id}">${e(c.name)}</a><br><small>${e([c.street,c.city,c.region,c.postal].join(', '))}</small>`))+
     (offset>0?`<a href="${path}?q=${encodeURIComponent(q)}&amp;offset=${Math.max(0,offset-50)}">Previous page</a> `:'')+
