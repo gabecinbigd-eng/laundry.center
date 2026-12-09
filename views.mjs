@@ -1,5 +1,5 @@
 import { purchaseFields } from './fleet-views.mjs';
-import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard } from './permissions.mjs';
+import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance } from './permissions.mjs';
 import { businessTypes, services, amenities, locationFields } from './locations.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -370,13 +370,13 @@ function workspaceLocations(user, locations) {
     : '';
   return `<section class="section panel location-panel" id="locations" aria-labelledby="locations-heading">
     <div class="section-title"><h2 id="locations-heading">${heading}</h2>${action}</div>
-    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit, canEditPurchases(user), canViewScorecard(user))).join('')}</div>`
+    ${locations.length ? `<div class="grid two">${locations.map(location => locationCard(location, canEdit, canEditPurchases(user), canViewScorecard(user), canAccessFinance(user))).join('')}</div>`
     : canEdit ? '<p>Add your address, office phone, laundromat type, and services before registering equipment.</p>'
       : '<p>Ask your workspace owner to add a location before registering equipment.</p>'}
   </section>`;
 }
 
-function locationCard(location, canEdit, canValue, canScore) {
+function locationCard(location, canEdit, canValue, canScore, canFinance) {
   const business = businessTypes.find(([key]) => key === location.business_type)?.[1];
   const offerings = [...services.filter(([key]) => location.services.includes(key)),
     ...amenities.filter(([key]) => location.amenities.includes(key))];
@@ -384,7 +384,7 @@ function locationCard(location, canEdit, canValue, canScore) {
     <div class="section-title"><h3>${escape(location.name)}</h3>
     ${canEdit ? link('/workspace/locations/' + location.id, 'Edit location') : ''}</div>
     <p>${escape(business)}</p>
-    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}</p>
+    <p>${link('/workspace/locations/'+location.id+'/equipment','Equipment report')}${canValue?' · '+link('/workspace/valuation?location='+location.id,'Business valuator'):''}${canScore?' · '+link('/workspace/locations/'+location.id+'/scorecard','Store Scorecard'):''}${canFinance?' · '+link('/workspace/locations/'+location.id+'/financials','Financials'):''}</p>
     <address>${escape(location.address_line_1)}${location.address_line_2 ? ', ' + escape(location.address_line_2) : ''}<br>
     ${escape([location.city, location.region, location.postal_code].filter(Boolean).join(', '))}<br>
     ${escape(location.country)}</address>

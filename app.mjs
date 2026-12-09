@@ -13,6 +13,7 @@ import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { registerLocationFinance } from './location-finance-routes.mjs';
 import { registerMachineSupport } from './machine-support-routes.mjs';
 import { registerStoreScorecard } from './store-scorecard-routes.mjs';
 import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
@@ -97,6 +98,7 @@ const startSession = async (res, user, org, next, existingToken) => {
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerLocationFinance(app,{origin,privatePage,protectedWrite});
 registerMachineSupport(app,{origin,privatePage,protectedWrite});
 registerStoreScorecard(app,{origin,privatePage,protectedWrite});
 registerBillingRoutes(app,{origin,privatePage,protectedWrite});

@@ -445,3 +445,33 @@ CREATE TABLE IF NOT EXISTS machine_downtime (
  UNIQUE(active_asset), INDEX(asset_id,started_at),
  CHECK(ended_at IS NULL OR ended_at>=started_at)
 );
+
+ALTER TABLE locations ADD COLUMN IF NOT EXISTS finance_currency CHAR(3) NOT NULL DEFAULT 'USD',
+ ADD COLUMN IF NOT EXISTS floor_area_sqft DECIMAL(10,2) UNSIGNED NULL;
+CREATE TABLE IF NOT EXISTS payment_machine_mappings (
+ location_id INT NOT NULL REFERENCES locations(id), source_key VARCHAR(48) CHARACTER SET ascii NOT NULL,
+ machine_key VARCHAR(120) COLLATE utf8mb4_bin NOT NULL, asset_id INT NOT NULL REFERENCES assets(id),
+ PRIMARY KEY(location_id,source_key,machine_key)
+) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS payment_imports (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ imported_by INT NOT NULL REFERENCES users(id), source_key VARCHAR(48) CHARACTER SET ascii NOT NULL,
+ connector VARCHAR(32) CHARACTER SET ascii NOT NULL, imported_at DATETIME NOT NULL,
+ inserted_rows SMALLINT UNSIGNED NOT NULL, duplicate_rows SMALLINT UNSIGNED NOT NULL,
+ INDEX(location_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_transactions (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ import_id INT NOT NULL REFERENCES payment_imports(id), asset_id INT NULL REFERENCES assets(id),
+ source_key VARCHAR(48) CHARACTER SET ascii NOT NULL, external_id VARCHAR(120) COLLATE utf8mb4_bin NOT NULL,
+ source_machine_key VARCHAR(120) COLLATE utf8mb4_bin NOT NULL, activity_date DATE NOT NULL,
+ amount_minor BIGINT NOT NULL, turns SMALLINT UNSIGNED NOT NULL,
+ UNIQUE(location_id,source_key,external_id), INDEX(location_id,activity_date,asset_id)
+) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE IF NOT EXISTS location_expenses (
+ id INT PRIMARY KEY AUTO_INCREMENT, location_id INT NOT NULL REFERENCES locations(id),
+ recorded_by INT NOT NULL REFERENCES users(id), expense_date DATE NOT NULL,
+ category VARCHAR(32) NOT NULL, description VARCHAR(200) NOT NULL, amount_minor BIGINT UNSIGNED NOT NULL,
+ voided_at DATETIME NULL, voided_by INT NULL REFERENCES users(id),
+ INDEX(location_id,expense_date,voided_at,id)
+);

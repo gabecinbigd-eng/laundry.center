@@ -103,3 +103,9 @@ Configure Stripe to deliver `checkout.session.completed` and `customer.subscript
 Use **QR label and downtime** from the fleet to download a registered machine's QR label. Reports and refund requests enter Service history as work orders, with refund decisions handled by the store. LaundroCat uses the configured account-email sender to notify workspace owners. Schedule `node scripts/retry-machine-notifications.mjs` every five minutes in the application's private working directory to retry unsuccessful deliveries.
 
 Uptime is based on operator-recorded out-of-service intervals against the last 30 days of tracked time. Tracking starts at registration, or at migration for existing machines. Record when the machine is out of service and when it returns to service. Behind a reverse proxy, configure `TRUSTED_PROXY_CIDRS` for the actual trusted proxy network so customer rate limits use the correct client addresses.
+
+## Location financials
+
+Owners and accounting members can open **Financials** from a location. Import settled payment activity using a stable source key and one unique ID per sale or refund. The generic mapper accepts UTF-8 CSV or TSV, signed amounts, local transaction dates, and optional machine, currency, and turn columns. A source machine identifier can be mapped to a registered machine or matched by its unique serial. Empty machine identifiers remain store-level revenue. The original export is not retained.
+
+Add additional export adapters to the registry in `payment-connectors.mjs`. An adapter supplies an ID, display label, accepted file types, and a `normalize(bytes, options, locationCurrency)` method returning transaction ID, machine identifier, local date, signed amount in minor units, completed turns, and source line number. The shared importer handles machine attribution, transaction deduplication, and atomic writes. Use the location's reporting currency and exclude top-ups or other records that duplicate settled sales.
