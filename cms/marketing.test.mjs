@@ -11,7 +11,7 @@ import { createServer } from 'node:net';
 import { test } from 'node:test';
 import { addCenter, hashPassword, openStore } from './store.mjs';
 import { audience, contactPreview, transact, upsertContact } from './audiences.mjs';
-import { advanceAutomations, cancelCampaign, claimMarketingMail, finishMarketingMail, localSchedule,
+import { advanceAutomations, cancelCampaign, simulateMarketingClaim, finishMarketingMail, localSchedule,
   recordMailEvent, scheduleCampaign, submitInquiry } from './marketing.mjs';
 import { receiveProviderEvent } from './provider-events.mjs';
 
@@ -59,17 +59,17 @@ test('service inquiry, consent, task, simulated email, and reply suppression',t=
   assert.equal(db.prepare('SELECT count(*) AS n FROM followup_tasks').get().n,1);
   assert.equal(audience(db,'laundrocat',{region:'TX',service:'wash and fold',consent:'yes'})[0].id,owner);
   advanceAutomations(db,start);
-  const mail=claimMarketingMail(db,1,start);
+  const mail=simulateMarketingClaim(db,1,start);
   assert.equal(mail.subject,'Hi Sam');
   assert.match(mail.body,/Demo Laundry/);
-  assert.equal(claimMarketingMail(db,1,start),null);
+  assert.equal(simulateMarketingClaim(db,1,start),null);
   finishMarketingMail(db,mail,'simulated');
   assert.equal(finishMarketingMail(db,mail,'simulated'),false);
   advanceAutomations(db,start+86400000);
   assert.equal(db.prepare("SELECT count(*) AS n FROM marketing_mail WHERE state='queued'").get().n,1);
   assert.equal(recordMailEvent(db,'laundrocat',1,'replied','fixture','reply-1'),true);
   assert.equal(recordMailEvent(db,'laundrocat',1,'replied','fixture','reply-1'),false);
-  assert.equal(claimMarketingMail(db,2,start+86400000),null);
+  assert.equal(simulateMarketingClaim(db,2,start+86400000),null);
   assert.equal(db.prepare('SELECT state FROM marketing_mail WHERE id=2').get().state,'replied');
   const decline=submitInquiry(db,'laundrocat',form,{...data,email:'declined@example.com',consent:false},start);
   advanceAutomations(db,start+172800000);
@@ -87,8 +87,8 @@ test('broadcast scheduling, opt-out, cancellation and signed provider evidence',
   const due=Date.parse('2026-12-09T14:00:00Z');
   for (const id of [1,2,3]) assert.equal(scheduleCampaign(db,'laundrocat',id,'2026-12-09T08:00','America/Chicago',start),1);
   assert.throws(()=>scheduleCampaign(db,'laundrocat',1,'2026-12-09T08:00','America/Chicago',start),/draft/);
-  assert.equal(claimMarketingMail(db,1,start),null);
-  const mail=claimMarketingMail(db,1,due);
+  assert.equal(simulateMarketingClaim(db,1,start),null);
+  const mail=simulateMarketingClaim(db,1,due);
   finishMarketingMail(db,mail,'accepted');
   const raw=Buffer.from(JSON.stringify({id:'delivery-one',messageId:mail.message_id,kind:'delivered'}));
   const secret='fixture-secret-with-at-least-32-bytes';
@@ -99,7 +99,7 @@ test('broadcast scheduling, opt-out, cancellation and signed provider evidence',
   assert.equal(db.prepare("SELECT count(*) AS n FROM mail_events WHERE kind='delivered'").get().n,1);
   cancelCampaign(db,'laundrocat',3);
   recordMailEvent(db,'laundrocat',1,'unsubscribed','fixture','unsub-1');
-  assert.equal(claimMarketingMail(db,2,due),null);
+  assert.equal(simulateMarketingClaim(db,2,due),null);
   assert.equal(db.prepare('SELECT state FROM marketing_mail WHERE id=2').get().state,'unsubscribed');
   assert.equal(db.prepare('SELECT state FROM marketing_mail WHERE id=3').get().state,'cancelled');
 });

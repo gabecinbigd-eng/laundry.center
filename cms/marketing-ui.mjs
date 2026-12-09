@@ -1,3 +1,5 @@
+import { defaultTopic, evaluateSend, loadSendPolicy, topicPattern } from './send-policy.mjs';
+import { templateTopic } from './marketing.mjs';
 import { saveTracking } from './tracking.mjs';
 import { token } from './store.mjs';
 import { audience, contactPreview, dbTime, transact, upsertContact } from './audiences.mjs';
@@ -21,7 +23,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
     <option value="">Choose</option>${options.map(option=>`<option value="${option.id}"${current===option.id?' selected':''}>${e(option[title])}</option>`).join('')}</select></label>`;
   const required=(form,key,max)=>{const v=text(form,key,max); if (!v) throw Error('Enter '+key+'.'); return v;};
   const regionFields=segments.map(key=>input(key,key,false)).join('');
-  const messageFields=input('Template name','name')+input('Subject','subject')+area('Plain-text email','body');
+  const messageFields='<p>Template classification: Marketing</p>'+input('Subscription topic slug (defaults to general)','topic',false)+input('Template name','name')+input('Subject','subject')+area('Plain-text email','body');
   const nav=project=>projectNav(project);
 
   function leadMarkup(form,route,source,isPreview=false) {
@@ -31,7 +33,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
       ${input('Business phone','phone',false)}${area('How can we help?','message')}
       <div hidden><label>Website<input name="website" tabindex="-1"></label></div>
       <input type="hidden" name="source" value="${e(source)}">
-      <label><input type="checkbox" name="consent" value="yes"> I want to receive marketing emails and can unsubscribe at any time.</label>
+      <label><input type="checkbox" name="consent" value="yes"> I want to receive marketing emails about ${e(db.prepare('SELECT topic FROM form_subscription_topics WHERE project=? AND form=?').get(form.project,form.id)?.topic||defaultTopic)} and can unsubscribe at any time.</label>
       <button${isPreview?' disabled':''}>Submit inquiry</button></form></section>`;
   }
   function publicForm(res,url,project,slug,embedded,f){
@@ -76,7 +78,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
     if (section==='forms') {
       const current=find('lead_forms',project,url.searchParams.get('id')||'');
       body='<h2>Templates</h2>'+start('form')+select('Template','kind',kinds)+input('URL slug','slug')+
-        input('Title','title')+area('Intro','intro')+input('Center ID','center')+input('Optional allowed embed origin','embed',false)+button('Save draft')+
+        input('Title','title')+area('Intro','intro')+input('Center ID','center')+input('Optional allowed embed origin','embed',false)+input('Subscription topic slug (defaults to general)','topic',false)+button('Save draft')+
         '<h2>Pages</h2>'+list(rows('lead_forms',project).map(row=>{
           const hosted='/lead/'+project+'/'+row.slug;
           return `${e(row.title)} · ${row.published?'Published':'Draft'} · <a href="${path}?id=${row.id}">Preview</a>
@@ -90,7 +92,8 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
           ${kinds.map(kind=>`<option${kind===current.kind?' selected':''}>${kind}</option>`).join('')}</select></label>
           <label>Title<input name="title" value="${e(current.title)}" required></label>`+area('Intro','intro',current.intro)+
           `<label>Center ID<input name="center" value="${current.center}" required></label>
-          <label>Allowed embed origin<input name="embed" value="${e(current.embed_origin)}"></label>`+button('Update draft'));
+          <label>Allowed embed origin<input name="embed" value="${e(current.embed_origin)}"></label>
+          <label>Subscription topic slug<input name="topic" value="${e(db.prepare('SELECT topic FROM form_subscription_topics WHERE project=? AND form=?').get(project,current.id)?.topic||defaultTopic)}"></label>`+button('Update draft'));
       body+='<h2>Recent inquiries</h2>'+list(rows('inquiries',project).map(row=>
         `<a href="/p/${project}/centers/${row.center}">Center ${row.center}</a> · ${e(row.source)} · ${row.consent?'Opted in':'No opt-in'} · ${e(row.message)}`));
     }
@@ -98,8 +101,27 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
       body=`<p><a href="/p/${project}/emailprompt">Build an email writing prompt</a> · <a href="/profile">Build an email campaign link</a></p>`+'<h2>Templates</h2><p>Personalize with {{name}} and {{center}}.</p>'+start('template')+messageFields+button('Save template')+
         '<h2>Broadcasts</h2>'+start('campaign')+input('Campaign name','name')+
         picker('Audience','segment',rows('audience_segments',project))+picker('Template','template',rows('message_templates',project))+button('Create draft');
+      const limits=loadSendPolicy();
+      const sender=db.prepare('SELECT sender FROM projects WHERE slug=?').get(project).sender;
+      body+='<p>'+(!limits?'Launch limits are awaiting configuration. ':'' )+
+        (limits?.pool?'Outbound IP or pool limit configured.':'Outbound IP enforcement unavailable for this transport.')+'</p>';
       body+=list(rows('campaigns',project).map(row=>{
         const {contacts}=campaignRecipients(db,project,row.id);
+        const metadata={project,sender,classification:'marketing',topic:templateTopic(db,project,row.template)};
+        const countsByPolicy=new Map();
+        const candidates=row.state==='draft'
+          ?audience(db,project,JSON.parse(find('audience_segments',project,row.segment).rules),metadata.topic)
+            .filter((owner,index,all)=>owner.email&&all.findIndex(other=>other.email?.trim().toLowerCase()===owner.email.trim().toLowerCase())===index)
+            .map(owner=>({recipient:owner.email,due_at:new Date().toISOString(),...metadata}))
+          :db.prepare(`SELECT m.recipient,m.due_at,m.state,p.topic,p.classification FROM marketing_mail m
+            JOIN mail_delivery_policy p ON p.id=m.id WHERE m.project=? AND m.campaign=? AND m.mode='live'`).all(project,row.id)
+            .map(mail=>({...metadata,...mail}));
+        for (const entry of candidates) {
+          const decision=!entry.state||entry.state==='queued'?evaluateSend(db,entry,limits):{state:entry.state,reason:entry.state};
+          const label=decision.state+' — '+decision.reason;
+          countsByPolicy.set(label,(countsByPolicy.get(label)||0)+1);
+        }
+        const policySummary=[...countsByPolicy].map(([label,total])=>e(label)+' '+total).join(' · ');
         const message=renderMessage(find('message_templates',project,row.template),{},null);
         const events=db.prepare(`SELECT ev.kind,count(DISTINCT ev.mail) AS total FROM mail_events ev JOIN marketing_mail m ON m.project=ev.project AND m.id=ev.mail
           WHERE m.project=? AND m.campaign=? AND m.mode='live' GROUP BY ev.kind`).all(project,row.id);
@@ -109,7 +131,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         const hidden=`<input type="hidden" name="id" value="${row.id}">`;
         return `<h3>${e(row.name)} · ${e(row.state)}</h3><p>${contacts.length} currently eligible · ${e(row.due_at||'')}</p>
           <p><a href="/p/${project}/emailprompt?template=${row.template}">Build a prompt from this email</a></p><details><summary>Preview with fallback values</summary><p>${e(message.subject)}</p><pre>${e(message.body)}</pre></details>
-          <p>Current queue ${counts(statuses)||'empty'}</p><p>Recorded events ${counts(events)||'none'}</p>`+
+          <p>Send policy ${policySummary||'no recipients'}</p><p>Current queue ${counts(statuses)||'empty'}</p><p>Recorded events ${counts(events)||'none'}</p>`+
           '<p><a href="/p/'+project+'/tracking/'+row.id+'">Email activity report</a></p>'+
           start('tracking')+hidden+'<label><input type="checkbox" name="enabled" value="yes" '+(tracking?.enabled?'checked':'')+'> Track campaign email activity</label>'+
           '<label>Public share copy (optional)<textarea name="share_body" maxlength="8000">'+e(tracking?.share_body||'')+'</textarea></label>'+
@@ -203,20 +225,30 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
         const url=embed?URL.parse(embed):null;
         if (!kinds.includes(kind)||!/^([a-z0-9]+-)*[a-z0-9]+$/.test(slug)||!center||
           (embed&&(!url||url.protocol!=='https:'||url.origin!==embed))) throw Error('Enter a unique slug, project center, and optional HTTPS origin without a path.');
+        const topic=text(f,'topic')||defaultTopic;
+        if (!topicPattern.test(topic)) throw Error('Use a lowercase topic slug.');
+        const setTopic=form=>db.prepare(`INSERT INTO form_subscription_topics VALUES(?,?,?) ON CONFLICT(project,form)
+          DO UPDATE SET topic=excluded.topic`).run(project,form,topic);
         const values=[kind,required(f,'title'),text(f,'intro',4000),center.id,embed||null];
         if (id) {
           if (!db.prepare('UPDATE lead_forms SET kind=?,title=?,intro=?,center=?,embed_origin=? WHERE project=? AND id=? AND published=0')
             .run(...values,project,id).changes) throw Error('Unpublish the page before editing its settings.');
+          setTopic(id);
           return redirect(res,path+'?id='+id);
         }
-        db.prepare('INSERT INTO lead_forms(kind,title,intro,center,embed_origin,project,slug) VALUES(?,?,?,?,?,?,?)')
-          .run(...values,project,slug);
+        transact(db,()=>setTopic(db.prepare('INSERT INTO lead_forms(kind,title,intro,center,embed_origin,project,slug) VALUES(?,?,?,?,?,?,?)')
+          .run(...values,project,slug).lastInsertRowid));
       } else if (section==='forms'&&action==='publish') {
         if (!['0','1'].includes(text(f,'published'))) throw Error('Choose the page state.');
         db.prepare('UPDATE lead_forms SET published=? WHERE id=? AND project=?').run(Number(text(f,'published')),id,project);
       } else if (section==='campaigns'&&action==='template') {
-        db.prepare('INSERT INTO message_templates(project,name,subject,body) VALUES(?,?,?,?)')
-          .run(project,required(f,'name'),required(f,'subject'),required(f,'body',8000));
+        const topic=text(f,'topic')||defaultTopic;
+        if (!topicPattern.test(topic)) throw Error('Use a lowercase topic slug.');
+        transact(db,()=>{
+          const template=db.prepare('INSERT INTO message_templates(project,name,subject,body) VALUES(?,?,?,?)')
+            .run(project,required(f,'name'),required(f,'subject'),required(f,'body',8000)).lastInsertRowid;
+          db.prepare("INSERT INTO template_delivery_policy VALUES(?,?,?,'marketing')").run(project,template,topic);
+        });
       } else if (section==='campaigns'&&action==='campaign') {
         const segment=find('audience_segments',project,text(f,'segment')),template=find('message_templates',project,text(f,'template'));
         if (!segment||!template) throw Error('Choose a project audience and template.');

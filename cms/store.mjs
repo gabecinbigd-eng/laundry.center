@@ -1,3 +1,4 @@
+import { migrateSendPolicy } from './send-policy.mjs';
 import { migrateTracking } from './tracking.mjs';
 import { migrateSocialProfile } from './social-profile.mjs';
 import { migrateContactResearch } from './contact-research.mjs';
@@ -81,6 +82,7 @@ export function openStore(file = process.env.CMS_DATABASE) {
   migrateContactResearch(db);
   migrateSocialProfile(db);
   migrateTracking(db);
+  migrateSendPolicy(db);
   return db;
 }
 

@@ -1,3 +1,4 @@
+import { defaultTopic, loadSendPolicy, normalizeEmail, policyVersion, reserveSend, subscriptionEvent, subscriptionStatus, suppressAddress } from './send-policy.mjs';
 import { digest } from './store.mjs';
 import { audience, dbTime, emailAddress, transact, upsertContact } from './audiences.mjs';
 
@@ -7,13 +8,17 @@ export const stopMail=(db,project,owner,state)=>{
   db.prepare("UPDATE marketing_mail SET state=? WHERE project=? AND owner=? AND state='queued' AND mode='live'").run(state,project,owner);
   db.prepare("UPDATE automation_enrollments SET state=? WHERE project=? AND owner=? AND state='running'").run(state,project,owner);
 };
-export function recordConsent(db,project,owner,decision,source) {
+export function recordConsent(db,project,owner,decision,source,topic=defaultTopic,now=Date.now(),version=policyVersion) {
   db.prepare('INSERT INTO consent_log(project,owner,decision,source) VALUES(?,?,?,?)').run(project,owner,decision,source);
+  const address=db.prepare('SELECT email FROM owners WHERE project=? AND id=?').get(project,owner)?.email;
+  if (decision==='opt_in') subscriptionEvent(db,project,address,topic,'opt_in',source,version,now);
+  if (decision==='declined') subscriptionEvent(db,project,address,topic,'declined',source,version,now);
   if (decision==='unsubscribe') {
-    db.prepare('UPDATE owners SET suppressed=1 WHERE project=? AND id=?').run(project,owner);
+    subscriptionEvent(db,project,address,'*','opt_out',source,policyVersion);
     stopMail(db,project,owner,'unsubscribed');
   }
 }
+export const templateTopic=(db,project,id)=>db.prepare('SELECT topic FROM template_delivery_policy WHERE project=? AND template=?').get(project,id)?.topic||defaultTopic;
 const templateFor=(db,project,id)=>db.prepare('SELECT * FROM message_templates WHERE project=? AND id=?').get(project,id);
 export function renderMessage(template,owner,center) {
   const aliases={name:owner.name||'there',center:center?.name||'your Laundry Center'};
@@ -43,7 +48,11 @@ function queueMail(db,project,owner,center,template,key,due,campaign=null,enroll
   const message=renderMessage(template,owner,linked);
   const queued=db.prepare(`INSERT OR IGNORE INTO marketing_mail(project,owner,center,campaign,enrollment,send_key,due_at,recipient,subject,body,mode)
     VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(project,owner.id,center,campaign,enrollment,key,due,recipient,message.subject,message.body,mode);
-  if (queued.changes) recordMailEvent(db,project,queued.lastInsertRowid,'queued','queue',key);
+  if (queued.changes) {
+    const topic=templateTopic(db,project,template.id);
+    db.prepare("INSERT INTO mail_delivery_policy VALUES(?,?,'marketing')").run(queued.lastInsertRowid,topic);
+    recordMailEvent(db,project,queued.lastInsertRowid,'queued','queue',key);
+  }
   return Boolean(queued.changes);
 }
 export function campaignRecipients(db,project,id) {
@@ -51,8 +60,9 @@ export function campaignRecipients(db,project,id) {
     WHERE c.project=? AND c.id=?`).get(project,id);
   if (!campaign) throw Error('Campaign unavailable.');
   const seen=new Set();
-  const contacts=audience(db,project,JSON.parse(campaign.rules)).filter(row=>{
-    if (!row.opted_in||row.suppressed||!emailAddress(row.email)) return false;
+  const topic=templateTopic(db,project,campaign.template);
+  const contacts=audience(db,project,JSON.parse(campaign.rules),topic).filter(row=>{
+    if (!emailAddress(row.email)||subscriptionStatus(db,project,row.email,topic)!=='subscribed') return false;
     const key=row.email.toLowerCase();
     if (seen.has(key)) return false;
     seen.add(key); return true;
@@ -110,13 +120,13 @@ export function emitEvent(db,project,owner,center,event,value,now=Date.now()) {
 function planStep(db,project,owner,step,index,due) {
   if (step.type==='wait') return {next:index+1,due:dbTime(Date.parse(due)+step.hours*3600000),note:'Wait '+step.hours+' hours'};
   if (step.type==='if') {
-    const matches=step.field==='consent' ? Boolean(owner.opted_in&&!owner.suppressed)===(step.value==='yes') :
+    const matches=step.field==='consent' ? (subscriptionStatus(db,project,owner.email,defaultTopic)==='subscribed')===(step.value==='yes') :
       Boolean(db.prepare('SELECT 1 FROM contact_properties WHERE project=? AND owner=? AND kind=? AND name=?')
         .get(project,owner.id,step.field,step.value));
     return {next:step[matches?'yes':'no']-1,due,note:step.field+' = '+step.value+' → '+(matches?'yes':'no')};
   }
   return {next:index+1,due,note:step.type==='task'?'Create task '+step.title:
-    owner.opted_in&&!owner.suppressed?'Queue email template '+step.template:'Skip email because consent is unavailable'};
+    subscriptionStatus(db,project,owner.email,templateTopic(db,project,step.template))==='subscribed'?'Queue email template '+step.template:'Skip email because consent is unavailable'};
 }
 
 export function dryRun(db,project,owner,steps,now=Date.now()) {
@@ -148,7 +158,7 @@ export function advanceAutomations(db,now=Date.now()) {
       const result=planStep(db,project,owner,step,cursor,scheduled);
       trace.push({step:cursor+1,at:scheduled,note:result.note});
       if (step.type==='task') addTask(db,project,{owner:owner.id,center,title:step.title,due:dbTime(now+step.hours*3600000)});
-      if (step.type==='email'&&owner.opted_in&&!owner.suppressed)
+      if (step.type==='email'&&subscriptionStatus(db,project,owner.email,templateTopic(db,project,step.template))==='subscribed')
         queueMail(db,project,owner,center,templateFor(db,project,step.template),'automation:'+entry.id+':'+cursor,scheduled,null,entry.id);
       cursor=result.next; scheduled=result.due;
     }
@@ -175,7 +185,8 @@ export function submitInquiry(db,project,form,data,now=Date.now()) {
     const time=dbTime(now);
     const result=db.prepare(`INSERT INTO inquiries(project,form,center,owner,message,source,consent,submitted_at,fingerprint)
       VALUES(?,?,?,?,?,?,?,?,?)`).run(project,form,page.center,owner,data.message,data.source,data.consent?1:0,time,fingerprint);
-    recordConsent(db,project,owner,data.consent?'opt_in':'declined','Form '+page.slug+' #'+result.lastInsertRowid);
+    const topic=db.prepare('SELECT topic FROM form_subscription_topics WHERE project=? AND form=?').get(project,form)?.topic||defaultTopic;
+    recordConsent(db,project,owner,data.consent?'opt_in':'declined','Form '+page.slug+' #'+result.lastInsertRowid,topic,now,policyVersion);
     if (data.consent) db.prepare('UPDATE owners SET opted_in=1 WHERE project=? AND id=? AND suppressed=0').run(project,owner);
     db.prepare("INSERT INTO activities(project,center,owner,channel,direction,body) VALUES(?,?,?,'note','inbound',?)")
       .run(project,page.center,owner,'Website inquiry · '+data.message);
@@ -186,7 +197,7 @@ export function submitInquiry(db,project,form,data,now=Date.now()) {
 }
 
 export function recordMailEvent(db,project,id,kind,source,key) {
-  if (!['queued','accepted','delivered','bounced','replied','clicked','unsubscribed','simulated','needs_review','suppressed','cancelled'].includes(kind))
+  if (!['queued','accepted','delivered','bounced','complaint','temporary_failure','throttled','replied','clicked','unsubscribed','simulated','needs_review','suppressed','cancelled'].includes(kind))
     throw Error('Unsupported mail event.');
   const mail=db.prepare('SELECT * FROM marketing_mail WHERE project=? AND id=?').get(project,id);
   if (!mail) throw Error('Message unavailable.');
@@ -194,14 +205,35 @@ export function recordMailEvent(db,project,id,kind,source,key) {
     .run(project,id,kind,source,key).changes;
   if (inserted&&kind==='replied'&&mail.mode==='live') stopMail(db,project,mail.owner,'replied');
   if (inserted&&kind==='unsubscribed'&&mail.mode==='live') recordConsent(db,project,mail.owner,'unsubscribe',source);
-  if (inserted&&kind==='bounced'&&mail.mode==='live') {
+  if (inserted&&['bounced','complaint'].includes(kind)&&mail.mode==='live') {
+    suppressAddress(db,project,mail.recipient,kind==='bounced'?'hard bounce':'spam complaint');
     db.prepare('UPDATE owners SET suppressed=1 WHERE project=? AND id=?').run(project,mail.owner);
     stopMail(db,project,mail.owner,'bounced');
   }
   return Boolean(inserted);
 }
 
-export function claimMarketingMail(db,id,now=Date.now()) {
+export function claimMarketingMail(db,id,now=Date.now(),policy=loadSendPolicy()) {
+  return claimQueuedMail(db,id,now,policy);
+}
+
+export function simulateMarketingClaim(db,id,now) {
+  return claimQueuedMail(db,id,now,undefined);
+}
+
+// Authenticated integrations can enqueue approved marketing templates with a caller-stable event identifier.
+export function queueIntegrationMarketing(db,project,ownerId,templateId,eventId,now=Date.now()) {
+  if (!/^[A-Za-z0-9_.:-]{1,160}$/.test(eventId)) throw Error('A stable integration event ID is required.');
+  return transact(db,()=>{
+    const owner=db.prepare('SELECT * FROM owners WHERE project=? AND id=?').get(project,ownerId);
+    const template=templateFor(db,project,templateId);
+    if (!owner||!template) throw Error('Project contact or marketing template unavailable.');
+    if (subscriptionStatus(db,project,owner.email,templateTopic(db,project,templateId))!=='subscribed') return false;
+    return queueMail(db,project,owner,null,template,'integration:'+eventId,dbTime(now));
+  });
+}
+
+function claimQueuedMail(db,id,now,policy) {
   return transact(db,()=>{
     const mail=db.prepare(`SELECT m.*,o.email,o.opted_in,o.suppressed,p.sender, a.state AS enrollment_state,
       d.active AS workflow_active,c.state AS campaign_state
@@ -214,14 +246,23 @@ export function claimMarketingMail(db,id,now=Date.now()) {
     if (mail.mode==='test'&&!db.prepare('SELECT 1 FROM memberships WHERE project=? AND email=?').get(mail.project,mail.recipient)) return null;
     if (mail.mode==='live') {
       if (mail.enrollment&&mail.workflow_active!==1) return null;
-      if (!mail.opted_in||mail.suppressed||mail.email!==mail.recipient||
+      const topic=db.prepare('SELECT topic FROM mail_delivery_policy WHERE id=?').get(id)?.topic||defaultTopic;
+      if (subscriptionStatus(db,mail.project,mail.recipient,topic)!=='subscribed'||normalizeEmail(mail.email)!==normalizeEmail(mail.recipient)||
         (mail.campaign&&mail.campaign_state!=='scheduled')||
         (mail.enrollment&&!['running','complete'].includes(mail.enrollment_state))) {
         db.prepare("UPDATE marketing_mail SET state='suppressed' WHERE id=?").run(id);
         return null;
       }
     }
-    const messageId='<cms-marketing-'+digest(mail.project+':'+id).slice(0,32)+'@'+mail.sender.split('@')[1]+'>';
+    if (mail.mode==='live' && policy!==undefined) {
+      const metadata=db.prepare('SELECT topic,classification FROM mail_delivery_policy WHERE id=?').get(id);
+      const decision=reserveSend(db,{...mail,...metadata},'marketing:'+id,policy,now);
+      if (decision.state!=='eligible') {
+        if (decision.state!=='deferred') db.prepare('UPDATE marketing_mail SET state=? WHERE id=?').run(decision.state,id);
+        return null;
+      }
+    }
+    const messageId=(policy===undefined?'<cms-simulation-':'<cms-marketing-')+digest(mail.project+':'+id).slice(0,32)+'@'+mail.sender.split('@')[1]+'>';
     db.prepare("UPDATE marketing_mail SET state='sending',message_id=? WHERE id=?").run(messageId,id);
     return {...mail,message_id:messageId};
   });

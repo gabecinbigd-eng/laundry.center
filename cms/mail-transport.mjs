@@ -9,7 +9,7 @@ const part = (type,body) => [
 ].join('\r\n');
 
 export function formatMessage(row,mid,unsubscribe,address,tracking) {
-  const footer = [address,...(unsubscribe?['Unsubscribe: '+unsubscribe]:[])];
+  const footer = [address,...(unsubscribe?['Unsubscribe: '+unsubscribe,'Email preferences: '+unsubscribe.replace('/unsubscribe/','/preferences/')]:[])];
   const trackedFooter = tracking ? [
     ...(tracking.share?['Share this email: '+tracking.share]:[]),
     'Tracking preferences: '+tracking.preferences
@@ -19,7 +19,7 @@ export function formatMessage(row,mid,unsubscribe,address,tracking) {
     'From: '+row.sender,'To: '+row.email,
     'Subject: =?UTF-8?B?'+Buffer.from(row.subject.replace(/[\r\n]+/g,' ')).toString('base64')+'?=',
     'Date: '+new Date().toUTCString(),'Message-ID: '+mid,'MIME-Version: 1.0',
-    ...(unsubscribe?['List-Unsubscribe: <'+unsubscribe+'>']:[])
+    ...(unsubscribe?['List-Unsubscribe: <'+unsubscribe+'>','List-Unsubscribe-Post: List-Unsubscribe=One-Click']:[])
   ];
   if (!tracking) return headers.join('\r\n')+'\r\n'+part('plain',body)+'\r\n';
   const boundary = randomBytes(16).toString('hex');
@@ -30,6 +30,7 @@ export function formatMessage(row,mid,unsubscribe,address,tracking) {
 }
 
 export function sendMessage(row,mid,unsubscribe,address,tracking) {
+  if (!['marketing','operator-preview'].includes(row.classification)||mid.startsWith('<cms-simulation-')) return {status:1};
   if (!emailPattern.test(row.email)||!emailPattern.test(row.sender)) return {status:1};
   let message;
   try { message=formatMessage(row,mid,unsubscribe,address,tracking); }

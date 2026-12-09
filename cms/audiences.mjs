@@ -1,3 +1,4 @@
+import { defaultTopic, subscriptionStatus } from './send-policy.mjs';
 export const emailAddress = value => typeof value==='string' && value.length<=254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(value);
 export const dbTime = time => new Date(time).toISOString();
 export const transact = (db,fn) => {
@@ -70,7 +71,7 @@ export function upsertContact(db,project,{name,email,phone='',source},resolution
     .run(project,name,email,phone||null,source).lastInsertRowid;
 }
 
-export function audience(db,project,rules) {
+export function audience(db,project,rules,topic=defaultTopic) {
   const clauses=['o.project=?'];
   const values=[project];
   const linked=(condition,value,join='')=>{
@@ -85,12 +86,11 @@ export function audience(db,project,rules) {
     clauses.push(`coalesce((SELECT max(a.created_at) FROM activities a WHERE a.project=o.project AND a.owner=o.id),'')<?`);
     values.push(rules.before);
   }
-  if (rules.consent==='yes') clauses.push('o.opted_in=1 AND o.suppressed=0');
-  if (rules.consent==='no') clauses.push('(o.opted_in=0 OR o.suppressed=1)');
   for (const kind of ['tag','list']) {
     if (!rules[kind]) continue;
     clauses.push('EXISTS(SELECT 1 FROM contact_properties p WHERE p.project=o.project AND p.owner=o.id AND p.kind=? AND p.name=?)');
     values.push(kind,rules[kind]);
   }
-  return db.prepare(`SELECT o.* FROM owners o WHERE ${clauses.join(' AND ')} ORDER BY o.id`).all(...values);
+  const matches=db.prepare(`SELECT o.* FROM owners o WHERE ${clauses.join(' AND ')} ORDER BY o.id`).all(...values);
+  return rules.consent?matches.filter(row=>(subscriptionStatus(db,project,row.email,topic)==='subscribed')===(rules.consent==='yes')):matches;
 }

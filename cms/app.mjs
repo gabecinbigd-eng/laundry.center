@@ -1,3 +1,4 @@
+import { defaultTopic, evaluateSend, loadSendPolicy, normalizeEmail, policyVersion, signupAllowed, suppressAddress, subscriptionEvent, subscriptionStatus } from './send-policy.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { trackingHandler } from './tracking.mjs';
 import { trackingReport } from './tracking-ui.mjs';
@@ -86,7 +87,8 @@ async function main(req,res) {
     res.writeHead(accepted?204:403);
     return res.end();
   }
-  if (posting && req.headers.origin!==origin) return reply(res,403,'Invalid form origin','');
+  const oneClick=posting&&/^\/unsubscribe\/[a-f0-9]{64}$/.test(route)&&!req.headers.origin;
+  if (posting && !oneClick && req.headers.origin!==origin) return reply(res,403,'Invalid form origin','');
   if (!posting && req.method!=='GET') return reply(res,405,'Method unavailable','');
   if (!posting && route==='/healthz') {
     res.setHeader('Content-Type','application/json');
@@ -96,19 +98,44 @@ async function main(req,res) {
     res.setHeader('Content-Type','text/css');
     return res.end(stylesheet);
   }
-  const unsubscribe=route.match(/^\/unsubscribe\/([a-f0-9]{64})$/);
-  if (unsubscribe) {
-    const key=db.prepare('SELECT project,owner FROM opt_out WHERE token_hash=?').get(digest(unsubscribe[1]));
-    if (!key) return notFound(res);
-    if (!posting) return reply(res,200,'Unsubscribe from email',formStart(route)+'<button>Stop email</button></form>');
-    transact(db,()=>{
-      const mail=db.prepare('SELECT mail FROM marketing_unsubscribe_links WHERE token_hash=?').get(digest(unsubscribe[1]));
-      if (mail) recordMailEvent(db,key.project,mail.mail,'unsubscribed','subscription link',digest(unsubscribe[1]));
-      else if (!db.prepare('SELECT suppressed FROM owners WHERE project=? AND id=?').get(key.project,key.owner).suppressed)
-        recordConsent(db,key.project,key.owner,'unsubscribe','subscription link');
-      db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(key.project,key.owner);
+  const preference=route.match(/^\/(unsubscribe|preferences)\/([a-f0-9]{64})$/);
+  if (preference) {
+    const [,action,secret]=preference;
+    const hash=digest(secret);
+    const key=db.prepare(`SELECT project,email FROM mail_preferences_tokens WHERE hash=?`).get(hash)||
+      db.prepare(`SELECT k.project,coalesce(m.recipient,o.email) AS email FROM opt_out k
+        JOIN owners o ON o.project=k.project AND o.id=k.owner
+        LEFT JOIN marketing_unsubscribe_links l ON l.token_hash=k.token_hash
+        LEFT JOIN marketing_mail m ON m.project=l.project AND m.id=l.mail WHERE k.token_hash=?`).get(hash);
+    res.setHeader('X-Robots-Tag','noindex, nofollow');
+    if (!key?.email) return notFound(res);
+    const topics=[...new Set([defaultTopic,...db.prepare('SELECT topic FROM template_delivery_policy WHERE project=? UNION SELECT topic FROM form_subscription_topics WHERE project=?').all(key.project,key.project).map(row=>row.topic)])];
+    if (posting) {
+      let form;
+      if (oneClick&&req.headers['content-type']?.startsWith('multipart/form-data')) {
+        const boundary=req.headers['content-type'].match(/boundary=(?:"([^"]+)"|([^; ]+))/i);
+        const raw=(await readBody(req,4096)).toString();
+        const delimiter=boundary?.[1]||boundary?.[2];
+        const valid=delimiter&&raw.split('--'+delimiter).some(part=>/^\r\nContent-Disposition: form-data; name="List-Unsubscribe"\r\n\r\nOne-Click\r\n$/i.test(part));
+        form=new URLSearchParams(valid?'List-Unsubscribe=One-Click':'');
+      } else form=await readForm(req);
+      if (oneClick&&form.get('List-Unsubscribe')!=='One-Click') return reply(res,400,'Invalid unsubscribe request','');
+      const topic=action==='unsubscribe'?'*':text(form,'topic');
+      const decision=action==='unsubscribe'?'opt_out':text(form,'decision');
+      if ((!topics.includes(topic)&&topic!=='*')||!['opt_in','opt_out'].includes(decision)||(topic==='*'&&decision==='opt_in'))
+        return reply(res,400,'Invalid preference','');
+      transact(db,()=>subscriptionEvent(db,key.project,key.email,topic,decision,oneClick?'One-click unsubscribe':'Recipient preferences',policyVersion));
+      if (oneClick) { res.writeHead(204); return res.end(); }
+      return redirect(res,'/preferences/'+secret);
+    }
+    if (action==='unsubscribe') return reply(res,200,'Unsubscribe from marketing email',formStart(route)+'<button>Stop all marketing email from this project</button></form>');
+    const rows=topics.map(topic=>{
+      const state=subscriptionStatus(db,key.project,key.email,topic);
+      return '<li>'+e(topic)+' · '+e(state)+formStart(route)+
+        '<input type="hidden" name="topic" value="'+e(topic)+'"><button name="decision" value="'+
+        (state==='subscribed'?'opt_out">Unsubscribe':'opt_in">Subscribe')+'</button></form></li>';
     });
-    return reply(res,200,'Unsubscribed','<p>This contact will receive no further workflow emails from this project.</p>');
+    return reply(res,200,'Email preferences','<ul>'+rows.join('')+'</ul>'+formStart('/unsubscribe/'+secret)+'<button>Stop all marketing email from this project</button></form>');
   }
   if (route==='/login') {
     const loginForm=formStart('/login')+input('Email','email')+
@@ -129,7 +156,9 @@ async function main(req,res) {
   const lead=route.match(/^\/lead\/([a-z0-9_-]+)\/([a-z0-9-]+)(\/embed)?$/);
   if (lead) {
     if (posting&&limited(req,'inquiry:'+lead[1],45)) return reply(res,429,'Try again later','');
-    return marketing.publicForm(res,url,lead[1],lead[2],Boolean(lead[3]),posting?await readForm(req):null);
+    const form=posting?await readForm(req):null;
+    if (form&&!signupAllowed(db,req.socket.remoteAddress||'unknown',form.get('email'))) return reply(res,429,'Try again later','');
+    return marketing.publicForm(res,url,lead[1],lead[2],Boolean(lead[3]),form);
   }
   const publicClaim=route.match(/^\/directory\/([a-z0-9_-]+)(?:\/(\d+))?$/);
   if (publicClaim) {
@@ -193,6 +222,40 @@ async function main(req,res) {
     if (contact&&form?.get('action')==='search'&&limited(req,'research:'+session.email,10))
       return reply(res,429,'Try again later','');
     return contact?enrichment.research(res,project,contact,session,form):enrichment.prompt(res,url,project,session,form);
+  }
+  const subscriptionRoute=route.match(/^\/p\/([a-z0-9_-]+)\/subscriptions\/(\d+)$/);
+  if (subscriptionRoute) {
+    const [,project,id]=subscriptionRoute;
+    if (!db.prepare('SELECT 1 FROM memberships WHERE email=? AND project=?').get(session.email,project)) return notFound(res);
+    const entry=db.prepare('SELECT o.email,p.sender FROM owners o JOIN projects p ON p.slug=o.project WHERE o.project=? AND o.id=?').get(project,id);
+    if (!entry?.email) return notFound(res);
+    const address=normalizeEmail(entry.email);
+    if (posting) {
+      const form=await readForm(req);
+      if (!csrfOk(form,session)) return reply(res,403,'Invalid form','');
+      const zone=text(form,'timezone');
+      try { if (zone) new Intl.DateTimeFormat('en',{timeZone:zone}); }
+      catch { return reply(res,422,'Use an IANA time zone',''); }
+      if (zone) db.prepare('INSERT INTO recipient_delivery_settings VALUES(?,?,?) ON CONFLICT(project,email) DO UPDATE SET timezone=excluded.timezone').run(project,address,zone);
+      else db.prepare('DELETE FROM recipient_delivery_settings WHERE project=? AND email=?').run(project,address);
+      return redirect(res,route);
+    }
+    const config=loadSendPolicy();
+    const history=db.prepare('SELECT * FROM subscription_events WHERE project=? AND email=? ORDER BY id DESC LIMIT 100').all(project,address);
+    const topics=[...new Set([defaultTopic,...db.prepare('SELECT topic FROM template_delivery_policy WHERE project=? UNION SELECT topic FROM form_subscription_topics WHERE project=?').all(project,project).map(row=>row.topic)])];
+    const last=db.prepare('SELECT max(at) AS at FROM send_reservations WHERE email=?').get(address)?.at;
+    const time=value=>value==null?'Unavailable':new Date(value).toISOString();
+    const summaries=topics.map(topic=>{
+      const state=subscriptionStatus(db,project,address,topic);
+      const next=evaluateSend(db,{...entry,project,recipient:address,topic,classification:'marketing',due_at:new Date().toISOString()},config);
+      return e(topic)+' · '+e(state)+' · '+e(next.reason)+(next.until?' · '+time(next.until):'');
+    });
+    const zone=db.prepare('SELECT timezone FROM recipient_delivery_settings WHERE project=? AND email=?').get(project,address)?.timezone;
+    const legacy=db.prepare('SELECT decision,source,recorded_at FROM consent_log WHERE project=? AND owner=? ORDER BY id DESC LIMIT 100').all(project,id);
+    return reply(res,200,'Email subscriptions','<p>'+e(address)+'</p><p>Last send reservation '+time(last)+'</p>'+list(summaries)+
+      formStart(route,session.csrf)+'<label>Recipient IANA time zone<input name="timezone" value="'+e(zone)+'"></label><button>Save time zone</button></form>'+
+      '<h2>Address consent history</h2>'+list(history.map(row=>e(row.topic+' · '+row.decision+' · '+row.source+' · '+row.version+' · '+time(row.at))))+
+      '<h2>Contact consent history</h2>'+list(legacy.map(row=>e(row.decision+' · '+row.source+' · '+row.recorded_at))));
   }
   const trackingRoute=route.match(/^\/p\/([a-z0-9_-]+)\/tracking\/(\d+)$/);
   if (trackingRoute && !posting) {
@@ -264,7 +327,7 @@ function relatedRecords(res,url,project,section) {
       const centers=db.prepare(`SELECT c.id,c.name FROM centers c JOIN center_owners link ON link.center=c.id AND link.project=c.project
         WHERE c.project=? AND link.owner=? ORDER BY c.name`).all(project,row.id);
       const properties=db.prepare('SELECT kind,name,value FROM contact_properties WHERE project=? AND owner=? ORDER BY kind,name').all(project,row.id);
-      return `${e(row.name)} <small>· Contact #${row.id}</small> · <a href="${prefix}/contacts/${row.id}/research">Research</a> · <a href="${prefix}/emailprompt?owner=${row.id}">Email prompt</a> · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
+      return `${e(row.name)} <small>· Contact #${row.id}</small> · <a href="${prefix}/contacts/${row.id}/research">Research</a> · <a href="${prefix}/subscriptions/${row.id}">Subscriptions</a> · <a href="${prefix}/emailprompt?owner=${row.id}">Email prompt</a> · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
         ${properties.length?`<br><small>${properties.map(item=>e(item.kind+' · '+item.name+(item.kind==='field'?' = '+item.value:''))).join(' | ')}</small>`:''}
         <br><small>${centers.map(c=>`<a href="${prefix}/centers/${c.id}">${e(c.name)}</a>`).join(' · ')}</small>`;
     }) :
@@ -349,6 +412,10 @@ function changeCenter(res,project,id,action,f,session) {
       const record=email?db.prepare('SELECT id FROM owners WHERE project=? AND email=? ORDER BY id LIMIT 1').get(project,email):null;
       const key=record?.id||db.prepare('INSERT INTO owners(project,name,email,phone,source,opted_in) VALUES(?,?,?,?,?,?)')
         .run(project,get('name'),email||null,get('phone')||null,get('source'),f.has('optin')?1:0).lastInsertRowid;
+      if (email&&f.has('optin')) {
+        recordConsent(db,project,key,'opt_in','Documented by '+session.email+' · '+get('source'));
+        db.prepare('UPDATE owners SET opted_in=1 WHERE project=? AND id=?').run(project,key);
+      }
       db.prepare('INSERT OR IGNORE INTO center_owners VALUES(?,?,?,?)').run(project,id,key,get('role'));
       db.exec('COMMIT');
     } catch(error) { db.exec('ROLLBACK'); throw error; }
@@ -362,7 +429,12 @@ function changeCenter(res,project,id,action,f,session) {
       stopMail(db,project,owner,'replied');
     }
   } else if (action==='suppression'&&linked) {
-    transact(db,()=>recordConsent(db,project,owner,'unsubscribe','Operator suppression'));
+    transact(db,()=>{
+      recordConsent(db,project,owner,'unsubscribe','Operator suppression');
+      const address=db.prepare('SELECT email FROM owners WHERE project=? AND id=?').get(project,owner).email;
+      if (address) suppressAddress(db,project,address,'operator suppression');
+      db.prepare('UPDATE owners SET suppressed=1 WHERE project=? AND id=?').run(project,owner);
+    });
     db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(project,owner);
   } else if (action==='claim'&&['verified','declined'].includes(get('state'))&&get('evidence')) {
     const claim=db.prepare("SELECT id,claimant,email FROM claims WHERE project=? AND center=? AND id=? AND state='pending'").get(project,id,get('claim'));
@@ -383,10 +455,10 @@ function changeCenter(res,project,id,action,f,session) {
       db.exec('COMMIT');
     } catch(error) { db.exec('ROLLBACK'); throw error; }
   } else if (action==='enroll'&&linked) {
-    const contact=db.prepare('SELECT id FROM owners WHERE project=? AND id=? AND opted_in=1 AND suppressed=0 AND email IS NOT NULL').get(project,owner);
+    const contact=db.prepare('SELECT email FROM owners WHERE project=? AND id=?').get(project,owner);
     const steps=db.prepare('SELECT s.* FROM steps s JOIN workflows w ON w.id=s.workflow AND w.project=s.project WHERE s.project=? AND w.id=? AND w.active=1 ORDER BY s.id')
       .all(project,get('workflow'));
-    if (!contact||!steps.length) return reply(res,422,'An opted-in contact and active workflow with steps are required','');
+    if (subscriptionStatus(db,project,contact?.email,defaultTopic)!=='subscribed'||!steps.length) return reply(res,422,'An opted-in contact and active workflow with steps are required','');
     let clock=Date.now();
     for (const s of steps) {
       clock+=s.delay_hours*3600000;
