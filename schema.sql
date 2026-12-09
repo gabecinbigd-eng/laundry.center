@@ -607,3 +607,22 @@ CREATE TABLE IF NOT EXISTS location_document_reminders (
  lease CHAR(64) NULL, lease_until DATETIME NULL, sent_at DATETIME NULL,
  PRIMARY KEY(document_id,renewal_on,recipient_id), INDEX(sent_at,next_attempt_at)
 );
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS display_name VARCHAR(150) NULL;
+ALTER TABLE memberships ADD COLUMN IF NOT EXISTS location_scope ENUM('all','selected') NULL;
+ALTER TABLE workspace_invites ADD COLUMN IF NOT EXISTS invite_name VARCHAR(150) NULL,
+ ADD COLUMN IF NOT EXISTS location_ids JSON NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS locations_id_org ON locations(id,org_id);
+CREATE TABLE IF NOT EXISTS membership_locations (
+ user_id INT NOT NULL, org_id INT NOT NULL, location_id INT NOT NULL,
+ PRIMARY KEY(user_id,org_id,location_id), INDEX(location_id,org_id),
+ FOREIGN KEY (user_id,org_id) REFERENCES memberships(user_id,org_id) ON DELETE CASCADE,
+ FOREIGN KEY (location_id,org_id) REFERENCES locations(id,org_id) ON DELETE CASCADE
+);
+INSERT IGNORE INTO membership_locations(user_id,org_id,location_id)
+ SELECT m.user_id,m.org_id,l.id FROM memberships m JOIN locations l ON l.org_id=m.org_id
+ WHERE m.location_scope IS NULL AND m.role NOT IN ('owner','guest');
+UPDATE memberships SET location_scope=IF(role='owner','all','selected') WHERE location_scope IS NULL;
+ALTER TABLE memberships MODIFY location_scope ENUM('all','selected') NOT NULL DEFAULT 'selected';
+UPDATE workspace_invites i SET location_ids=COALESCE((SELECT JSON_ARRAYAGG(l.id)
+ FROM locations l WHERE l.org_id=i.org_id),JSON_ARRAY()) WHERE i.location_ids IS NULL;

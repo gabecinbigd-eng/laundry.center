@@ -1,3 +1,4 @@
+import { workspaceWide } from './location-access.mjs';
 import { query,transaction } from './db.mjs';
 import { canViewParts, canOperate } from './permissions.mjs';
 import { categories,compare,destination,fixtureAdapter,https,idOf,orderStore,sandboxFixture,submitSandboxOrder,text,validation } from './dropship.mjs';
@@ -7,7 +8,7 @@ import * as view from './supplier-views.mjs';
 const root='/catalog/suppliers';
 const partOffers=id=>'/catalog/parts/'+id+'/offers';
 const admin=(req,res,next)=>req.user?.is_admin?next():res.sendStatus(403);
-const buyerWrite=(req,res,next)=>canOperate(req.user)?next():res.sendStatus(403);
+const buyerWrite=(req,res,next)=>canOperate(req.user) && workspaceWide(req.user)?next():res.sendStatus(403);
 const buyer=(req,res,next)=>canViewParts(req.user)?next():res.sendStatus(403);
 const sample={postal:'75860',service:'pallet',quantity:'1'};
 const sandbox=fixtureAdapter();
@@ -180,6 +181,7 @@ export function registerSupplierRoutes(app,privatePage,protectedWrite){
     }catch(error){handled(error,res,partOffers(id));}
   });
   app.get('/workspace/supplier-cart',privatePage,buyer,async(req,res)=>{
+    if (!workspaceWide(req.user)) return res.sendStatus(403);
     const [items,requests]=await Promise.all([
       query(`SELECT c.*,o.part_id,p.part_number,p.name FROM dropship_cart_lines c JOIN supplier_offers o ON o.id=c.offer_id
         JOIN parts p ON p.id=o.part_id WHERE c.org_id=? ORDER BY c.id DESC LIMIT 100`,[req.user.org_id]),

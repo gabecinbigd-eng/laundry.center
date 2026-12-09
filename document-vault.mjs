@@ -1,3 +1,4 @@
+import { scopedSql } from './location-access.mjs';
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { query } from './db.mjs';
 import { dateOnly } from './fleet.mjs';
@@ -63,8 +64,9 @@ export function renewalState(date,days,today=new Date().toISOString().slice(0,10
   return remaining<0?'Overdue':remaining===0?'Due today':remaining<=days?'Renewal due in '+remaining+(remaining===1?' day':' days'):'Scheduled';
 }
 
-export async function renewalCount(org,db) {
+export async function renewalCount(org,db,user) {
+  const scope=user?scopedSql(user,'l.id'):{sql:'',values:[]};
   const [row]=await query(`SELECT COUNT(*) AS due FROM location_documents d JOIN locations l ON l.id=d.location_id
-    WHERE l.org_id=? AND d.archived_at IS NULL AND d.renewal_on<=DATE_ADD(UTC_DATE(),INTERVAL d.reminder_days DAY)`,[org],db);
+    WHERE l.org_id=? AND d.archived_at IS NULL AND d.renewal_on<=DATE_ADD(UTC_DATE(),INTERVAL d.reminder_days DAY)${scope.sql}`,[org,...scope.values],db);
   return Number(row?.due||0);
 }

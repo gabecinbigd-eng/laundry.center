@@ -1,3 +1,4 @@
+import { scopedSql } from './location-access.mjs';
 import { random } from './auth.mjs';
 import { validCode, validEmail } from './account-security.mjs';
 import { query, transaction } from './db.mjs';
@@ -46,7 +47,8 @@ export async function setMachineDowntime(user,assetId,action,reason,runTransacti
   if (!['start','end'].includes(action)) return 'invalid';
   if (action==='start' && (typeof reason!=='string' || !reason.trim() || reason.length>200)) return 'invalid';
   return runTransaction(async db=>{
-    const [asset] = await query('SELECT id FROM assets WHERE id=? AND org_id=? FOR UPDATE',[assetId,user.org_id],db);
+    const scope=scopedSql(user,'assets.location_id');
+    const [asset]=await query('SELECT id FROM assets WHERE id=? AND org_id=?'+scope.sql+' FOR UPDATE',[assetId,user.org_id,...scope.values],db);
     if (!asset) return 'missing';
     const [active] = await query('SELECT id FROM machine_downtime WHERE active_asset=? FOR UPDATE',[assetId],db);
     if (action==='start') {

@@ -1,3 +1,4 @@
+import { locationAllowed } from './location-access.mjs';
 import { random, withinLimit } from './auth.mjs';
 import { validCode } from './account-security.mjs';
 import { query, transaction } from './db.mjs';
@@ -76,7 +77,8 @@ export function registerLocationServices(app,{origin,privatePage,protectedWrite,
 
   app.use(route,privatePage,async(req,res,next)=>{
     if (!canOperateServices(req.user)) return res.sendStatus(403);
-    const loc=id(req.params.location) && await findLocation(req.user.org_id,id(req.params.location));
+    const idValue=id(req.params.location);
+    const loc=idValue && locationAllowed(req.user,idValue) && await findLocation(req.user.org_id,idValue);
     if (!loc) return res.sendStatus(404);
     req.serviceLocation=loc;
     next();
@@ -96,7 +98,8 @@ export function registerLocationServices(app,{origin,privatePage,protectedWrite,
         JOIN service_orders o ON o.id=s.order_id AND o.location_id=r.location_id
         WHERE r.location_id=? AND r.route_on=? ORDER BY s.route_id,s.position`,[loc.id,day]),
       query(`SELECT u.id,u.email FROM users u JOIN memberships m ON m.user_id=u.id
-        WHERE m.org_id=? AND m.role='staff' ORDER BY u.email`,[loc.org_id]),
+        WHERE m.org_id=? AND m.role='staff' AND (m.location_scope='all' OR EXISTS(SELECT 1 FROM membership_locations ml
+          WHERE ml.user_id=m.user_id AND ml.org_id=m.org_id AND ml.location_id=?)) ORDER BY u.email`,[loc.org_id,loc.id]),
     ]);
     return res.page('Location services',serviceDesk(req.user,loc,{orders,templates,cleaners,routes,stops,staff,day,projection}));
   };
@@ -173,8 +176,10 @@ export function registerLocationServices(app,{origin,privatePage,protectedWrite,
     if (!record) throw serviceError('Enter a route date, name and local time window.');
     await transaction(async db=>{
       if (record.driver) {
-        const [staff]=await query("SELECT user_id FROM memberships WHERE user_id=? AND org_id=? AND role='staff' FOR UPDATE",
-          [record.driver,loc.org_id],db);
+        const [staff]=await query( `SELECT m.user_id FROM memberships m WHERE m.user_id=? AND m.org_id=? AND m.role='staff'
+          AND (m.location_scope='all' OR EXISTS(SELECT 1 FROM membership_locations ml
+            WHERE ml.user_id=m.user_id AND ml.org_id=m.org_id AND ml.location_id=?)) FOR UPDATE`,
+          [record.driver,loc.org_id,loc.id],db);
         if (!staff) throw serviceError('Choose a staff member in this workspace.');
       }
       await query('INSERT INTO service_routes(location_id,route_on,label,driver_id,window_start,window_end) VALUES (?,?,?,?,?,?)',

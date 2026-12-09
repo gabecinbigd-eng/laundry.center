@@ -133,3 +133,11 @@ Create dated routes with local time windows in the Services desk, then schedule 
 In the supplier admin, enable a published dropship item and offer to make it available for group purchasing. The operator can open a campaign with a minimum pooled quantity. Workspace owners pledge for their own locations. After the deadline, release an eligible campaign using a supplier-confirmed unit price and approval reference. Release creates individual supplier quote requests for destination freight and delivered totals. It does not submit supplier orders or collect payment.
 
 The workspace document vault is available to paid owners and platform admins in the active workspace. Set \`DOCUMENT_VAULT_KEY\` to a stable, securely backed-up 32-byte hexadecimal key before uploading documents. The files are encrypted using AES-256-GCM. Archives preserve downloads and stop reminders. The vault and workspace flag upcoming or overdue renewals. With the account email sender configured, schedule \`node scripts/send-vault-reminders.mjs\` daily in the private app directory to email each workspace owner once per document and renewal date.
+
+## Location access and invitations
+
+In **Users and permissions**, open a person to review each workspace and the locations they can access. Platform admins can grant or revoke the global Admin permission from user details. A change to platform permissions signs the affected account out.
+
+Workspace owners can invite staff, accountants, location admins, or co-owners by name and email. Grant selected locations or choose all current locations. Invitations expire after seven days and require the invited account to verify its email. An accountant can join multiple workspaces and use **Switch workspace**. Users can edit their display name from **Profile**.
+
+Existing location admins, staff, and accountants keep access to locations present at migration. New locations grant access only to the explicitly selected team members. The workspace creator retains all workspace locations and manages workspace-wide billing and purchasing. Invited co-owners manage their assigned locations and can grant access within them. Platform Admin is a separate system-wide permission.

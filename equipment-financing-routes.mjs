@@ -1,3 +1,4 @@
+import { locationAllowed, permittedLocations, scopedSql, workspaceWide } from './location-access.mjs';
 import { query, transaction } from './db.mjs';
 import { findLocation } from './locations.mjs';
 import { fleetAssets } from './fleet.mjs';
@@ -27,13 +28,14 @@ export function registerEquipmentFinancing(app,{origin,privatePage,protectedWrit
   };
 
   app.get(root,privatePage,owner,async(req,res)=>{
+    const scope=scopedSql(req.user,'loan.location_id');
     const [rows,locations,lenders] = await Promise.all([
       query(`SELECT loan.*,l.name AS location,p.name AS lender FROM equipment_loans loan JOIN locations l ON l.id=loan.location_id
-        JOIN financing_partners p ON p.id=loan.lender_id WHERE loan.org_id=? ORDER BY loan.id DESC LIMIT 200`,[req.user.org_id]),
+        JOIN financing_partners p ON p.id=loan.lender_id WHERE loan.org_id=?${scope.sql} ORDER BY loan.id DESC LIMIT 200`,[req.user.org_id,...scope.values]),
       query('SELECT id,name,finance_currency FROM locations WHERE org_id=? ORDER BY name',[req.user.org_id]),
       query("SELECT id,name FROM financing_partners WHERE relationship<>'inactive' ORDER BY name"),
     ]);
-    res.page('Equipment financing',loanList(req.user,{rows,locations,lenders,selected:loanId(req.query.location)}));
+    res.page('Equipment financing',loanList(req.user,{rows,locations:permittedLocations(req.user,locations),lenders,selected:loanId(req.query.location)}));
   });
 
   app.get(operator,privatePage,admin,async(req,res)=>{
@@ -48,7 +50,7 @@ export function registerEquipmentFinancing(app,{origin,privatePage,protectedWrit
     const locationId=loanId(req.body.location),lender=loanId(req.body.lender);
     const title=typeof req.body.title==='string'?req.body.title.trim():'';
     const scenario=readScenario(req.body);
-    if (!scenario || !title || title.length>160 || !locationId || !lender) {
+    if (!scenario || !title || title.length>160 || !locationId || !locationAllowed(req.user,locationId) || !lender) {
       return fail(res,'Choose a location and lender, name the purchase, and enter valid equipment assumptions.');
     }
     const id=await transaction(async db=>{
@@ -66,7 +68,8 @@ export function registerEquipmentFinancing(app,{origin,privatePage,protectedWrit
     return back(res,id);
   }));
 
-  const calculatorLocations = user=>query('SELECT id,name,finance_currency FROM locations WHERE org_id=? ORDER BY name',[user.org_id]);
+  const calculatorLocations = user=>query('SELECT id,name,finance_currency FROM locations WHERE org_id=? ORDER BY name',[user.org_id])
+    .then(rows=>permittedLocations(user,rows));
   app.get(root+'/calculator',privatePage,owner,async(req,res)=>{
     const locations=await calculatorLocations(req.user);
     const selected=locations.find(loc=>loc.id===loanId(req.query.location));
@@ -90,7 +93,7 @@ export function registerEquipmentFinancing(app,{origin,privatePage,protectedWrit
       query('SELECT * FROM equipment_loan_events WHERE loan_id=? ORDER BY id DESC',[id]),
       query("SELECT * FROM equipment_loan_fees WHERE loan_id=? AND (?=1 OR payer='borrower') ORDER BY id DESC",[id,req.user.is_admin?1:0]),
       query(`SELECT q.id,q.status,p.name FROM supplier_quote_requests q JOIN parts p ON p.id=q.part_id
-        WHERE q.org_id=? AND (q.status<>'closed' OR q.id=?) ORDER BY q.id DESC`,[loan.org_id,loan.supplier_quote_id]),
+        WHERE q.org_id=? AND ((?=1 AND q.status<>'closed') OR q.id=?) ORDER BY q.id DESC`,[loan.org_id,workspaceWide(req.user)?1:0,loan.supplier_quote_id]),
       loan.stage==='draft'?query("SELECT id,name FROM financing_partners WHERE relationship<>'inactive' OR id=? ORDER BY name",[loan.lender_id]):[],
     ]);
     res.page('Equipment financing application',loanDetail(req.user,loan,{location,lender,events,fees,quotes,partners}));

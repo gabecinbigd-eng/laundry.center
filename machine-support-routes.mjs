@@ -1,3 +1,4 @@
+import { scopedSql, workspaceWide } from './location-access.mjs';
 import QRCode from 'qrcode';
 import { random, withinLimit } from './auth.mjs';
 import { validCode } from './account-security.mjs';
@@ -91,7 +92,16 @@ export function registerMachineSupport(app,{origin,privatePage,protectedWrite,li
     return res.redirect(303,'/machine-support/'+req.params.code+'?received=1');
   });
 
-  const operator = (req,res,next)=>canOperate(req.user)?next():res.sendStatus(403);
+  const operator = async(req,res,next)=>{
+    if (!canOperate(req.user)) return res.sendStatus(403);
+    if (!workspaceWide(req.user)) {
+      const scope=scopedSql(req.user,'a.location_id');
+      const [asset]=await query('SELECT a.id FROM assets a WHERE a.id=? AND a.org_id=?'+scope.sql,
+        [id(req.params.asset),req.user.org_id,...scope.values]);
+      if (!asset) return res.sendStatus(404);
+    }
+    next();
+  };
   app.get(privatePath,privatePage,operator,async(req,res)=>{
     const assetId = id(req.params.asset);
     const asset = assetId && await machineLabel(req.user.org_id,assetId);

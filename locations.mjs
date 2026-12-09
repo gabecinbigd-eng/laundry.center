@@ -76,14 +76,14 @@ export async function findLocation(orgId, id) {
 
 const columns = [...locationFields.map(([key]) => key), 'business_type', 'services', 'amenities'];
 
-export async function saveLocation(orgId, id, record) {
+export async function saveLocation(orgId,id,record,db) {
   const values = columns.map(key => Array.isArray(record[key]) ? JSON.stringify(record[key]) : record[key]);
   if (id) {
     await query(`UPDATE locations SET ${columns.map(key => key + '=?').join(', ')} WHERE org_id=? AND id=?`,
-      [...values,orgId,id]);
+      [...values,orgId,id],db);
     return id;
   }
   const result = await query(`INSERT INTO locations (org_id,${columns.join(',')})
-    VALUES (?,${columns.map(() => '?').join(',')})`, [orgId,...values]);
+    VALUES (?,${columns.map(() => '?').join(',')})`, [orgId,...values],db);
   return result.insertId;
 }

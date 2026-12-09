@@ -1,3 +1,4 @@
+import { workspaceWide } from './location-access.mjs';
 import { random } from './auth.mjs';
 import { query, transaction } from './db.mjs';
 import { canManageBilling } from './permissions.mjs';
@@ -37,7 +38,7 @@ function go(res,flag) { return res.redirect(303,root+(flag?'?notice='+flag:''));
 export function registerBillingRoutes(app,{origin,privatePage,protectedWrite}) {
   const billingWrite = (req,res,next) => req.headers.origin===origin && canManageBilling(req.user) ? next() : res.sendStatus(403);
   app.get(root,privatePage,async (req,res)=>{
-    if (req.user.role!=='owner') return res.sendStatus(403);
+    if (req.user.role!=='owner' || !workspaceWide(req.user)) return res.sendStatus(403);
     const [org] = await query('SELECT * FROM organizations WHERE id=?',[req.user.org_id]);
     const used = await occupiedStaff(org.id);
     const ready = billingReady(billingConfig());

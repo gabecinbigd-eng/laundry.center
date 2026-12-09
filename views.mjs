@@ -1,3 +1,4 @@
+import { canGrantLocationAccess, workspaceWide } from './location-access.mjs';
 import { purchaseFields } from './fleet-views.mjs';
 import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance, canOperateServices, canManageGroupPurchases, canManageDocumentVault } from './permissions.mjs';
 import { businessTypes, services, amenities, locationFields } from './locations.mjs';
@@ -350,7 +351,7 @@ function continentalPartIssue(slug, number) {
 }
 
 function partsForm(record, user) {
-  const canSave = user && canOperate(user);
+  const canSave = user && canOperate(user) && workspaceWide(user);
   const issues = partIssuesByModel.get(record.slug);
   const sections = [...Map.groupBy(record.parts, part => part.part_system || 'Other parts')].map(([system,parts]) =>
     `<details class="part-system"><summary><strong>${escape(system)}</strong><span>${parts.length} parts</span></summary>
@@ -407,14 +408,14 @@ export function signup(error='',next='/workspace') {
 export function workspace(user, assets, kits, history, locations, renewals=0) {
   if (!canViewParts(user)) {
     return `<section class="section"><h1>${escape(user.name)}</h1><p>${user.role==='owner'?'Activate your subscription for workspace access.':'Guest access'}</p>
-    <p>${link('/catalog','Browse equipment')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
+    <p>${link('/catalog','Browse equipment')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user)?' · '+link('/workspace/billing','Subscription billing'):''} · ${link('/workspace/switch','Switch workspace')}</p>
     <form method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
   }
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
-  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/security','Account security')}${user.role==='owner'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
+  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user)?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
-  ${link('/workspace/supplier-cart','Supplier cart and quotes','button outline')}
+  ${workspaceWide(user)?link('/workspace/supplier-cart','Supplier cart and quotes','button outline'):''}
   ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}
   ${canManageDocumentVault(user)?link('/workspace/document-vault',renewals?'Document vault · '+renewals+' renewal'+(renewals===1?'':'s')+' due':'Document vault','button outline'):''}
   ${workspaceLocations(user, locations)}
@@ -427,10 +428,10 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
   ${canEditPurchases(user)?link('/workspace/assets/'+asset.id+'/purchase','Edit purchase details','purchase-link'):''}
   ${asset.equipment_notes ? `<small class="equipment-notes">${escape(asset.equipment_notes)}</small>` : ''}${legacyLocationForm(user, asset, locations)}${canOperate(user) ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
   ${locations.length ? link('/catalog','Find a model to register →') : '<p>Equipment can be added after a location is saved.</p>'}</article>
-  <article class="panel"><h2>Saved rebuild kits</h2>
+  ${workspaceWide(user)?`<article class="panel"><h2>Saved rebuild kits</h2>
   ${[...grouped.values()].map(rows => `<section><h3>${escape(rows[0].name)}</h3><p>${escape(rows[0].model_number)} · ${escape(rows[0].serial_number || 'No serial required')}</p>
   <ul>${rows.map(row => `<li>${row.quantity} × ${escape(row.part_number)} · ${escape(row.part)}</li>`).join('')}</ul></section>`).join('') || '<p>No saved rebuild kits.</p>'}
-  ${link('/catalog','Find parts for a kit →')}</article></div>
+  ${link('/catalog','Find parts for a kit →')}</article>`:''}</div>
   <section class="section" id="service-history"><h2>Service history</h2>${serviceOrders(user, assets, history)}</section>
   <form class="section" method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
 }
@@ -438,7 +439,7 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
 function workspaceLocations(user, locations) {
   const canEdit = canManageLocations(user);
   const heading = locations.length ? 'Locations' : 'Set up your first location';
-  const action = canEdit
+  const action = canGrantLocationAccess(user)
     ? link('/workspace/locations/new', locations.length ? 'Add location' : 'Set up location', 'button')
     : '';
   return `<section class="section panel location-panel" id="locations" aria-labelledby="locations-heading">
@@ -475,7 +476,7 @@ function legacyLocationForm(user, asset, locations) {
     <button type="submit">Assign location</button></form></details>`;
 }
 
-export function locationEditor(user, record = { country: 'United States' }, errors = []) {
+export function locationEditor(user, record = { country: 'United States' }, errors = [], team = []) {
   const title = record.id ? 'Edit location' : 'Add a location';
   const field = ([key,label,length,required,autocomplete]) => `<label>${label}
     <input name="${key}" type="${key === 'office_phone' ? 'tel' : 'text'}"
@@ -500,6 +501,11 @@ export function locationEditor(user, record = { country: 'United States' }, erro
       ${checks('services','Laundry services',services)}
       ${checks('amenities','Add-ons and amenities',amenities)}
       ${field(locationFields.at(-1))}
+      ${!record.id && team.length?`<label>Grant team access to this new location
+        <select name="team" multiple size="${Math.max(2,Math.min(8,team.length))}">
+          ${team.map(member=>`<option value="${member.id}" ${record.team?.includes(member.id)?'selected':''}>
+          ${escape(member.display_name||member.email)} · ${member.role==='staff'?'Staff':member.role==='manager'?'Location admin':'Accountant'}</option>`).join('')}
+        </select></label><p>Leave the list empty if you want to grant access later.</p>`:''}
       <button type="submit">Save location</button>
     </form>
   </section>`;

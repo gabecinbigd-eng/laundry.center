@@ -1,6 +1,7 @@
-export const teamRoles = ['staff', 'accounting'];
+import { workspaceWide } from './location-access.mjs';
+export const teamRoles = ['staff','accounting','manager'];
 export const accountRoles = ['guest', ...teamRoles, 'owner'];
-export const canManageBilling = user => Boolean(user?.role === 'owner' && user.email_verified_at);
+export const canManageBilling = user => Boolean(user?.role === 'owner' && user.email_verified_at && workspaceWide(user));
 const paid = user => user?.paid_workspace !== 0;
 export const canManageUsers = user => Boolean(user?.is_admin || (user?.role === 'owner' && paid(user)));
 export const canViewParts = user => Boolean(user?.is_admin ||
@@ -29,5 +30,5 @@ export const canConfigureFinance = user => Boolean(user?.is_admin || (paid(user)
 export const canOperateServices = canOperate;
 export const canConfigureServices = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));
 
-export const canManageGroupPurchases = canConfigureFinance;
+export const canManageGroupPurchases = user=>canConfigureFinance(user) && workspaceWide(user);
 export const canManageDocumentVault = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));

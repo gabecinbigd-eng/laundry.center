@@ -12,8 +12,8 @@ try {
     const org = await query('INSERT INTO organizations(name) VALUES (?)', [organization], db);
     const user = await query('INSERT INTO users(email,password_hash) VALUES (?,?)',
       [email.toLowerCase(), passwordHash(password)], db);
-    await query('INSERT INTO memberships(user_id,org_id,role) VALUES (?,?,?)',
-      [user.insertId, org.insertId, role], db);
+    await query('INSERT INTO memberships(user_id,org_id,role,location_scope) VALUES (?,?,?,?)',
+      [user.insertId,org.insertId,role,role==='owner'?'all':'selected'], db);
   });
   console.log('Organization and first user created.');
 } finally {

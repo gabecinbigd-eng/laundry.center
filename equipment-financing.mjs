@@ -1,3 +1,4 @@
+import { locationAllowed, workspaceWide } from './location-access.mjs';
 import { query, transaction } from './db.mjs';
 import { minorUnits } from './payment-connectors.mjs';
 import { amortization } from './valuation.mjs';
@@ -58,7 +59,7 @@ export function readTransition(current,body,quote) {
 
 export function getLoan(id,user,db,lock=false) {
   return query('SELECT * FROM equipment_loans WHERE id=?'+(user.is_admin?'':' AND org_id=?')+(lock?' FOR UPDATE':''),
-    user.is_admin?[id]:[id,user.org_id],db).then(([loan])=>loan);
+    user.is_admin?[id]:[id,user.org_id],db).then(([loan])=>loan && locationAllowed(user,loan.location_id)?loan:null);
 }
 
 export async function recordLoanStage(user,id,body,runTransaction=transaction) {
@@ -79,6 +80,7 @@ export async function recordLoanStage(user,id,body,runTransaction=transaction) {
 }
 
 export async function linkLoanQuote(user,id,value,runTransaction=transaction) {
+  if (!workspaceWide(user)) throw loanError('Supplier quote linking requires workspace-wide access.');
   const quoteId = value==='' ? null : loanId(value);
   if (!quoteId && value!=='') throw loanError('Choose a supplier quote request.');
   return runTransaction(async db=>{

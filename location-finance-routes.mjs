@@ -1,3 +1,4 @@
+import { locationAllowed } from './location-access.mjs';
 import express from 'express';
 import { safeEqual } from './auth.mjs';
 import { query, transaction } from './db.mjs';
@@ -18,7 +19,7 @@ export function registerLocationFinance(app,{origin,privatePage,protectedWrite})
   app.use(route,privatePage,async(req,res,next)=>{
     if (!canAccessFinance(req.user)) return res.sendStatus(403);
     const locationId = intId(req.params.location);
-    const loc = locationId && await findLocation(req.user.org_id,locationId);
+    const loc = locationId && locationAllowed(req.user,locationId) && await findLocation(req.user.org_id,locationId);
     if (!loc) return res.sendStatus(404);
     req.financeLocation = loc;
     next();

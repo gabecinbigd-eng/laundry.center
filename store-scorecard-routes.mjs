@@ -1,3 +1,4 @@
+import { locationAllowed } from './location-access.mjs';
 import express from 'express';
 import { query, transaction } from './db.mjs';
 import { safeEqual } from './auth.mjs';
@@ -16,6 +17,8 @@ const assignmentScope = (user,location) => canManageScorecard(user) ?
   {where:'a.location_id=?',args:[location.id]} :
   {where:'a.location_id=? AND a.assigned_to=?',args:[location.id,user.id]};
 
+const atLocation = ` AND (m.location_scope='all' OR EXISTS (SELECT 1 FROM membership_locations grant_row
+  WHERE grant_row.user_id=m.user_id AND grant_row.org_id=m.org_id AND grant_row.location_id=?))`;
 const staffQuery = `SELECT u.id,u.email FROM memberships m JOIN users u ON u.id=m.user_id
  JOIN organizations o ON o.id=m.org_id WHERE m.org_id=? AND m.role='staff'
  AND (o.plan_status='legacy' OR (o.plan_status='active' AND o.setup_paid=1 AND
@@ -52,7 +55,7 @@ export function registerStoreScorecard(app,{origin,privatePage,protectedWrite}) 
   app.use(route,privatePage,async (req,res,next)=>{
     if (!canViewScorecard(req.user)) return res.sendStatus(403);
     const locationId = id(req.params.location);
-    const location = locationId && await findLocation(req.user.org_id,locationId);
+    const location = locationId && locationAllowed(req.user,locationId) && await findLocation(req.user.org_id,locationId);
     if (!location) return res.sendStatus(404);
     req.scoreLocation = location;
     next();
@@ -78,7 +81,7 @@ export function registerStoreScorecard(app,{origin,privatePage,protectedWrite}) 
         ${historyBefore?'AND a.id<?':''} ORDER BY a.id DESC LIMIT ${historySize+1}`,
       historyBefore?[...args,historyBefore]:args),
       manage ? query('SELECT * FROM store_checklists WHERE location_id=?',[location.id]) : [],
-      manage ? query(staffQuery+' ORDER BY u.email',[req.user.org_id]) : [],
+      manage ? query(staffQuery+atLocation+' ORDER BY u.email',[req.user.org_id,location.id]) : [],
       query('SELECT * FROM store_improvements WHERE location_id=? AND completed_at IS NULL',[location.id]),
     ]);
     const latest = latestRows[0] && {...latestRows[0],ratings:asJson(latestRows[0].ratings)};
@@ -136,7 +139,7 @@ export function registerStoreScorecard(app,{origin,privatePage,protectedWrite}) 
     if (!assignee || !shifts.includes(shift) || !due) return bad(res,location,'Select an opening or closing checklist, a staff member, and a date.');
     const result = await transaction(async db=>{
       await query('SELECT id FROM organizations WHERE id=? FOR UPDATE',[req.user.org_id],db);
-      const [staff] = await query(staffQuery+' AND u.id=?',[req.user.org_id,assignee],db);
+      const [staff] = await query(staffQuery+' AND u.id=?'+atLocation,[req.user.org_id,assignee,location.id],db);
       const [definition] = await query('SELECT items,photo_required FROM store_checklists WHERE location_id=? AND shift=? FOR UPDATE',[location.id,shift],db);
       if (!staff || !definition) return null;
       return query(`INSERT INTO store_checklist_assignments (location_id,shift,items,photo_required,assigned_to,assigned_by,due_on,assigned_at)

@@ -1,3 +1,4 @@
+import { workspaceWide } from './location-access.mjs';
 import { escape as e } from './views.mjs';
 import { financeLink } from './financing-directory.mjs';
 import { financeScenario, fromJson, loanStages, nextLoanStage, stageFields, stageLabel } from './equipment-financing.mjs';
@@ -113,9 +114,9 @@ export function loanDetail(user,loan,{location,lender,events,fees,quotes,partner
       ${scenarioInputs(scenario)}<button>Save draft</button></form></details>`:''}
     <section class="section"><h2>Supplier fulfillment</h2>
       <p>${currentQuote?`Quote request #${currentQuote.id} · ${e(currentQuote.name)} · ${e(currentQuote.status)}`:'No supplier quote linked.'}
-      · <a href="${user.is_admin?'/catalog/suppliers':'/workspace/supplier-cart'}">Supplier workflow</a></p>
+      ${workspaceWide(user)?` · <a href="${user.is_admin?'/catalog/suppliers':'/workspace/supplier-cart'}">Supplier workflow</a>`:''}</p>
       <p>The operator records the external purchase order and delivery confirmation here. The supplier sandbox is separate from actual fulfillment.</p>
-      ${['draft','submitted','approved'].includes(loan.stage)?`<form class="panel stack" method="post" action="${path}/quote">${csrf(user)}
+      ${workspaceWide(user) && ['draft','submitted','approved'].includes(loan.stage)?`<form class="panel stack" method="post" action="${path}/quote">${csrf(user)}
         <label>Workspace supplier quote<select name="quote"><option value="">No dropship quote</option>
         ${quotes.map(q=>option(q.id,'#'+q.id+' · '+q.name+' · '+q.status,loan.supplier_quote_id)).join('')}</select></label>
         <button>Save quote link</button></form>`:''}

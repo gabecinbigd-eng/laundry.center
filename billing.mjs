@@ -128,7 +128,7 @@ export function stripeRedirect(url,host) {
 
 export async function billingActor(session,db) {
   const [org] = await query('SELECT * FROM organizations WHERE id=? FOR UPDATE',[session.org_id],db);
-  const [actor] = await query(`SELECT u.email,u.email_verified_at,m.role FROM users u
+  const [actor] = await query(`SELECT u.email,u.email_verified_at,m.role,m.location_scope FROM users u
     JOIN memberships m ON m.user_id=u.id AND m.org_id=? WHERE u.id=?`,[session.org_id,session.id],db);
-  return org && actor?.role==='owner' && actor.email_verified_at ? {...org,email:actor.email} : null;
+  return org && actor?.role==='owner' && actor.location_scope==='all' && actor.email_verified_at ? {...org,email:actor.email} : null;
 }

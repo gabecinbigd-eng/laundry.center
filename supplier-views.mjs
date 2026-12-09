@@ -1,3 +1,4 @@
+import { workspaceWide } from './location-access.mjs';
 import { canOperate, canConfigureFinance, canManageGroupPurchases } from './permissions.mjs';
 import { escape } from './views.mjs';
 import { random } from './auth.mjs';
@@ -102,7 +103,7 @@ export function offerPage(user,part,fields,models,{offers,fitment}){
   return `<section class="section"><h1>Compare supplier offers</h1>
     <p>${e(part.brand+' '+part.part_number+' · '+part.name)}${part.marketing_sku?' · '+e(part.marketing_sku):''}</p>
     ${preview?`<p><strong>Unpublished admin preview</strong> · ${link(root+'/parts/'+part.id,'Manage offers')}</p>`:''}
-    <p>${link('/workspace/supplier-cart','Supplier cart and quotes')}</p>
+    ${workspaceWide(user)?`<p>${link('/workspace/supplier-cart','Supplier cart and quotes')}</p>`:''}
     <form class="stack panel" action="${path}">${shipOptions(fields)}
       ${select('model','Equipment model',models.map(row=>[row.id,row.brand+' '+row.model_number]),fields.model,'Fitment needs review')}
       ${input('serial','Machine serial number',fields.serial)}<button>Compare by ZIP</button></form>
@@ -112,10 +113,10 @@ export function offerPage(user,part,fields,models,{offers,fitment}){
         <small>Reference price ${usd(o.reference)} ${o.referenceChecked?'· '+e(o.referenceChecked):''} ${o.referenceUrl?link(o.referenceUrl,'Source ↗'):''}</small>`:''),
       usd(o.price),e(o.stock),checked(o),o.distance==null?'Unknown':e(o.distance+' mi straight line'),
       o.handling==null?'Unknown':e(o.handling+' days'),o.arrival?e(o.arrival.join(' to ')):'Unknown',
-      usd(o.shipping),usd(o.total),canOperate(user)?form(user,path,o.canCart?'cart':'quote',copy+hidden('offer',o.id),o.canCart?'Add to cart':'Request a Quote'):'',
+      usd(o.shipping),usd(o.total),canOperate(user) && workspaceWide(user)?form(user,path,o.canCart?'cart':'quote',copy+hidden('offer',o.id),o.canCart?'Add to cart':'Request a Quote'):'',
     ]))}
     <p>Delivered totals are before tax. Availability and freight are checked for the selected ZIP, shipment options and quantity.</p>
-    ${canOperate(user)?details('Request a part or freight quote',form(user,path,'quote',copy+area('notes','Equipment configuration or receiving details'),'Request a Quote')):''}
+    ${canOperate(user) && workspaceWide(user)?details('Request a part or freight quote',form(user,path,'quote',copy+area('notes','Equipment configuration or receiving details'),'Request a Quote')):''}
   </section>`;
 }
 export function cartPage(user,items,requests){
@@ -124,7 +125,7 @@ export function cartPage(user,items,requests){
     ${table(['Part','Quantity','Destination','Unit price','Freight','Delivered total',''],items.map(row=>[
       link('/catalog/parts/'+row.part_id+'/offers',row.part_number+' · '+row.name),e(row.quantity),e(row.postal_code),
       usd(row.offer?.price),usd(row.offer?.shipping),row.offer?.canCart?usd(row.offer.total):'Needs a fresh quote',
-      canOperate(user)?form(user,'/workspace/supplier-cart','remove',hidden('line',row.id),'Remove'):'',
+      canOperate(user) && workspaceWide(user)?form(user,'/workspace/supplier-cart','remove',hidden('line',row.id),'Remove'):'',
     ]))}
     ${total!=null?`<p>Delivered total before tax <strong>${usd(total)}</strong></p>`:''}
     <p>Supplier checkout is pending vendor approval.</p>
