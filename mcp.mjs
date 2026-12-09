@@ -3,6 +3,8 @@ import Ajv from 'ajv';
 import { digest, safeEqual } from './auth.mjs';
 import { query } from './db.mjs';
 import { marketplaceTools, marketMcpActor } from './laundry-market-mcp.mjs';
+import { workspaceMcpTools } from './workspace-mcp-tools.mjs';
+import { scopedMcpAccess } from './workspace-mcp-access.mjs';
 import { catalogInstructions, catalogTools } from './catalog-mcp.mjs';
 
 const protocolVersions = ['2025-11-25', '2025-06-18', '2025-03-26'];
@@ -17,7 +19,9 @@ const ajv=new Ajv({allErrors:false});
 const registered=new Map([
   ...legacy.map((definition,index)=>({definition,handler:index?args=>model(args.slug):args=>search(args.query),write:false})),
   ...catalogTools,
-  ...marketplaceTools,
+  ...marketplaceTools.map(entry=>entry.definition.name==='find_laundry_services'?
+    {...entry,visible:permission=>Boolean(permission.marketActor||permission.workspace)}:entry),
+  ...workspaceMcpTools(),
 ].map(entry=>[entry.definition.name,{...entry,validate:ajv.compile(entry.definition.inputSchema)}]));
 
 async function access(header){
@@ -29,7 +33,7 @@ async function access(header){
     WHERE t.token_hash=? AND t.expires_at>UTC_TIMESTAMP() AND u.is_admin=1 AND u.account_status='active'`,[digest(supplied)]);
   if (token) return 'write';
   const marketActor=await marketMcpActor(supplied);
-  return marketActor?{marketActor}:null;
+  return marketActor?{marketActor}:scopedMcpAccess(supplied);
 }
 
 export async function handleMcp(req,res,origin) {
@@ -49,22 +53,27 @@ export async function handleMcp(req,res,origin) {
   if (id===undefined) return res.sendStatus(202);
   if (method==='initialize') return reply({
     protocolVersion:protocolVersions.includes(params?.protocolVersion)?params.protocolVersion:protocolVersions[0],
-    capabilities:{tools:{}},serverInfo:{name:'laundrocat-catalog',version:'0.2.0'},instructions:permission.marketActor?'Find local providers and submit quote inquiries for your workspace. Use the customer link to review a quote.':catalogInstructions,
+    capabilities:{tools:{}},serverInfo:{name:'laundrocat-catalog',version:'0.2.0'},instructions:permission.workspace||permission.customer?'Use only the tools listed for this credential. Bookings require authorization on the private quote page. Payments complete only at hosted checkout.':
+      permission.marketActor?'Find local providers and submit quote inquiries for your workspace. Use the customer link to review a quote.':catalogInstructions,
   });
   if (method==='ping') return reply({});
-  const visible=entry=>permission.marketActor?Boolean(entry.market):!entry.market&&(!entry.write||permission==='write');
+  const visible=entry=>{
+    if (entry.visible) return entry.visible(permission);
+    if (permission.workspace||permission.customer) return false;
+    return permission.marketActor?Boolean(entry.market):!entry.market&&(!entry.write||permission==='write');
+  };
   if (method==='tools/list') return reply({tools:[...registered.values()].filter(visible).map(entry=>entry.definition)});
   if (method!=='tools/call') return fail(-32601,'Method not found');
   const entry=registered.get(params?.name);
   if (!entry) return fail(-32602,'Unknown catalog tool');
-  if (!visible(entry)) return fail(-32602,entry.market?'A marketplace credential is required':'An administrator editor credential is required');
+  if (!visible(entry)) return fail(-32602,entry.visible?'This tool is outside the credential’s authorized scope.':entry.market?'A marketplace credential is required':'An administrator editor credential is required');
   const args=params.arguments??{};
   if (!entry.validate(args)) return fail(-32602,'Invalid tool arguments: '+ajv.errorsText(entry.validate.errors));
   try {
     const data=await entry.handler(args,permission,origin);
     return reply({content:[{type:'text',text:JSON.stringify(data)}]});
   } catch(error) {
-    if (!error.validation) throw error;
+    if (!error.validation&&!error.marketInput&&!error.paymentInput&&!error.accounting) throw error;
     return reply({isError:true,content:[{type:'text',text:error.message}]});
   }
 }

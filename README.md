@@ -174,3 +174,7 @@ Public discovery is at `/laundry-services`. Each participating location has a **
 ## Accounting
 
 Open **Workspace → Accounting** for the QuickBooks Online sandbox connection, posting ownership, chart mapping, CSV exports and processor clearing reconciliation. See [Accounting integration](docs/accounting-integration.md) for setup and accounting assumptions.
+
+## Workspace and customer MCP tools
+
+Use **Workspace → Workspace MCP tools** for scoped research, operations and finance credentials. Customers can authorize tools from private quote, tracking or invoice pages. See [the tool and permission matrix](docs/workspace-mcp-tools.md).

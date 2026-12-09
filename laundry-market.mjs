@@ -203,13 +203,16 @@ async function createOrder(db,r,p,day,actor) {
   await event(db,created.insertId,actor,'booked');
   return code;
 }
-export async function acceptMarketQuote(code,contractConsent,mutate=transaction) {
+export async function acceptMarketQuote(code,contractConsent,mutate=transaction,authorization) {
   if (!marketCode(code)) throw marketInput('Unknown request.');
   return mutate(async db=>{
     const ref=await one(db,'SELECT profile_id FROM laundry_market_requests WHERE access_code=?',[code]);
     const p=ref&&await one(db,'SELECT * FROM laundry_market_profiles WHERE id=? FOR UPDATE',[ref.profile_id]);
     const r=p&&await one(db,quoteSelect+' WHERE r.profile_id=? AND r.access_code=? FOR UPDATE',[p.id,code]);
     if (!r||!r.pricing) throw marketInput('This quote is unavailable.');
+    if (authorization&&(String(r.id)!==authorization.id||r.contract_id||json(r.pricing).total!==authorization.amount)) {
+      throw marketInput('The quote no longer matches the authorized one-time booking.');
+    }
     if (r.status==='accepted') return;
     const day=r.pickup_date??r.delivery_date??today();
     if (r.status!=='quoted'||r.expires_on<today()||day<today()) throw marketInput('This quote expired or the requested dates passed.');

@@ -5,6 +5,7 @@ import { categories, search, model, saveKit, allSlugs, brands, seriesForBrand, m
 import { currentUser, digest, random, passwordHash, safeEqual, withinLimit } from './auth.mjs';
 import { answerQuestion } from './ai.mjs';
 import { handleMcp } from './mcp.mjs';
+import { registerWorkspaceMcpAccess } from './workspace-mcp-access.mjs';
 import { serviceHistory, reportIssue, advanceOrder } from './service.mjs';
 import { canGrantLocationAccess, locationAllowed, memberAccess, newLocationGrants, newLocationTeam, permittedLocations, scopedSql, selectedIds, workspaceWide } from './location-access.mjs';
 import { listLocations, findLocation, readLocation, saveLocation } from './locations.mjs';
@@ -124,6 +125,7 @@ registerEquipmentFinancing(app,{origin,privatePage,protectedWrite});
 registerFinancingDirectory(app,{origin,privatePage,protectedWrite});
 registerPaymentSavings(app,{origin,privatePage,protectedWrite});
 registerMerchantPayments(app,{origin,privatePage,protectedWrite});
+registerWorkspaceMcpAccess(app,{origin,privatePage,protectedWrite});
 registerAccounting(app,{origin,privatePage,protectedWrite});
 registerPaymentResearch(app,{origin,privatePage,protectedWrite});
 registerLocationFinance(app,{origin,privatePage,protectedWrite});

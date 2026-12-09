@@ -1,3 +1,4 @@
+import { customerMcpForm } from './workspace-mcp-access.mjs';
 import { random } from './auth.mjs';
 import { escape as e } from './views.mjs';
 import { fulfillmentModes, kinds, pricingFor } from './location-services.mjs';
@@ -82,6 +83,7 @@ export function publicRequest(r,issue='') {
     ${r.contract_id?`<h2>Commercial contract</h2>${fact('Frequency','Every '+r.frequency_days+' days')}${fact('Next occurrence',r.next_run)}
       ${fact('Through',r.end_on)}${fact('Terms',r.contract_terms)}`:''}`:''}
   ${actions?form(customerRoot+r.access_code,r.contract_id?check('contract','I accept the displayed recurring contract terms.'):'','Accept quote'):''}
+  ${customerMcpForm('quote',r.access_code,{authorizeBooking:actions&&!r.contract_id})}
   ${r.orders.map(o=>`<p>${track(o)} · ${e(human(o.stage))}</p>`).join('')}
   <p>Payments, when offered, go directly to the service merchant through its authorized payment arrangement.</p></section>`;
 }
@@ -89,6 +91,7 @@ export function publicTracking(o,code,error='') {
   return `<section class="section narrow"><h1>Track your laundry order</h1>${alert(error)}<p>${e(o.name)} · ${e(o.occurrence)}</p>
   ${fact('Order status',human(o.stage))}${o.verified_units?fact('Verified quantity',o.verified_units/100+(o.kind==='dry_cleaning'?' items':' lb')):''}
   ${table(['Leg','Status','Window start (UTC)','Window end (UTC)'],o.shipments.map(s=>[e(s.leg),e(human(s.state)),e(s.collection_window),e(s.delivery_window)]))}
+  ${customerMcpForm('order',code)}
   ${form(trackingRoot+code,hidden('action','complaint')+text('details','Describe the issue'),'Report an issue')}
   ${['delivered','closed'].includes(o.stage)?form(trackingRoot+code,hidden('action','rating')+select('score','Rate the service',{1:'1',2:'2',3:'3',4:'4',5:'5'},5),'Save rating'):''}
   </section>`;

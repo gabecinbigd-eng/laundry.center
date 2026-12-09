@@ -1,3 +1,4 @@
+import { customerMcpForm } from './workspace-mcp-access.mjs';
 import { random } from './auth.mjs';
 import { workspaceWide } from './location-access.mjs';
 import { canManageMerchantPayments } from './permissions.mjs';
@@ -36,6 +37,7 @@ export function publicPaymentPage(result,requested,issue='') {
         p.status==='exception'?'Contact the store before retrying':'—'];
     }))}
     ${payments.some(p=>['reserved','processing','checkout'].includes(p.status))?`<p><a href="${route}${focus?'?payment='+e(focus.id):''}">Refresh payment status</a></p>`:''}
+    ${!order.machine_point_id?customerMcpForm('invoice',order.public_code):''}
     ${!order.machine_point_id&&remaining>=50?`<form class="panel stack" method="post" action="${route}">
       ${hidden('submission',random())}<p>Available to pay ${money(remaining)}. Use a separate checkout for each tender.</p>
       ${field('amount','Amount in cents',`type="number" min="50" max="${remaining}" value="${remaining}" required`)}<button>Reserve test checkout</button>

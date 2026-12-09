@@ -1015,3 +1015,15 @@ CREATE TRIGGER IF NOT EXISTS accounting_audit_no_update
  BEFORE UPDATE ON accounting_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Accounting audit is append only';
 CREATE TRIGGER IF NOT EXISTS accounting_audit_no_delete
  BEFORE DELETE ON accounting_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Accounting audit is append only';
+
+CREATE TABLE IF NOT EXISTS workspace_mcp_keys (
+ token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY, org_id INT NOT NULL, user_id INT NOT NULL,
+ scope ENUM('research','operations','finance') NOT NULL, expires_at DATETIME NOT NULL,
+ UNIQUE(org_id,user_id,scope), FOREIGN KEY(user_id,org_id) REFERENCES memberships(user_id,org_id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS customer_mcp_keys (
+ token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+ resource_kind ENUM('quote','order','invoice') NOT NULL, resource_id VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ approved_minor BIGINT UNSIGNED NULL, expires_at DATETIME NOT NULL,
+ UNIQUE(resource_kind,resource_id), INDEX(expires_at)
+);

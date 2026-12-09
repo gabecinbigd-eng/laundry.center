@@ -44,6 +44,23 @@ export function openStatement(row,key) {
   return Buffer.concat([cipher.update(row.encrypted_file),cipher.final()]);
 }
 
+export async function savePaymentSavingsLead(data,{bytes,encryption,transact=transaction}={}) {
+  try {
+    await transact(async db=>{
+      const [saved]=await db.execute(`INSERT INTO payment_savings_leads
+        (submission,name,business,email,phone,activity,machines,locations,monthly_sales,current_processor,authorized_at)
+        VALUES(?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())`,[data.submission,data.name,data.business,data.email,data.phone||null,
+        data.activity,data.machines,data.locations,data.sales,data.processor]);
+      if (!bytes) return;
+      const sealed=sealStatement(bytes,saved.insertId,encryption);
+      await db.execute(`INSERT INTO payment_savings_statements(lead_id,encrypted_file,iv,tag,expires_at)
+        VALUES(?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 30 DAY))`,[saved.insertId,sealed.encrypted,sealed.iv,sealed.tag]);
+    });
+  } catch(error) {
+    if (error.code!=='ER_DUP_ENTRY') throw error;
+  }
+}
+
 export async function publicBenchmarks(read=query,date=chicagoDay()) {
   const rows=await read(`SELECT p.id,p.name,p.channel,p.card_class,v.name AS provider,
     f.kind,f.amount,f.effective_from,f.effective_to,s.title,s.url,s.observed_on
@@ -159,20 +176,7 @@ export function registerPaymentSavings(app,{origin,privatePage,protectedWrite,re
         bytes=Buffer.from(await file.arrayBuffer());
         if (documentFormat(bytes)?.[0]!=='application/pdf') return bad(uploadError);
       }
-      try {
-        await transact(async db=>{
-          const [saved]=await db.execute(`INSERT INTO payment_savings_leads
-            (submission,name,business,email,phone,activity,machines,locations,monthly_sales,current_processor,authorized_at)
-            VALUES(?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())`,[data.submission,data.name,data.business,data.email,data.phone||null,
-            data.activity,data.machines,data.locations,data.sales,data.processor]);
-          if (!bytes) return;
-          const sealed=sealStatement(bytes,saved.insertId,encryption);
-          await db.execute(`INSERT INTO payment_savings_statements(lead_id,encrypted_file,iv,tag,expires_at)
-            VALUES(?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 30 DAY))`,[saved.insertId,sealed.encrypted,sealed.iv,sealed.tag]);
-        });
-      } catch(error) {
-        if (error.code!=='ER_DUP_ENTRY') throw error;
-      }
+      await savePaymentSavingsLead(data,{bytes,encryption,transact});
       return res.redirect(303,savingsPath+'/request?received=1');
     });
   app.use(requestsPath,noStore,privatePage,admin);
