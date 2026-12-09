@@ -57,7 +57,8 @@ async function main(req,res) {
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Referrer-Policy','no-referrer');
+  // no-referrer can make browsers send Origin: null for a same-origin form POST.
+  res.setHeader('Referrer-Policy','same-origin');
   const posting=req.method==='POST';
   if (posting && req.headers.origin!==origin) return reply(res,403,'Invalid form origin','');
   if (!posting && req.method!=='GET') return reply(res,405,'Method unavailable','');
