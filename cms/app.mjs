@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { addCenter, checkPassword, digest, hashPassword, openStore, token } from './store.mjs';
 
 const db = openStore();
+const stylesheet = readFileSync(new URL('./style.css', import.meta.url));
 const origin = process.env.CMS_ORIGIN || 'http://localhost:3080';
 const secure = new URL(origin).protocol === 'https:' ? '; Secure' : '';
 const dummy = hashPassword(token());
@@ -11,7 +13,7 @@ const text = (form,key,max=240) => (form.get(key)||'').trim().slice(0,max);
 const stages = ['new','researching','contacted','in_discussion','qualified','closed_won','closed_lost'];
 const channels = ['email','sms','call','linkedin','social','letter','meeting','note'];
 const page = (title,body) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${e(title)} · 4DFW CMS</title><link rel="stylesheet" href="/style.css"><header><a href="/">4DFW CMS</a></header><main><h1>${e(title)}</h1>${body}</main></html>`;
+<title>${e(title)} · 4DFW CMS</title><link rel="stylesheet" href="/style.css"><header class="masthead"><div><a href="/">4DFW <span>CMS</span></a></div></header><main><h1>${e(title)}</h1>${body}</main></html>`;
 const input = (label,name,required=true) => `<label>${e(label)}<input name="${name}" ${required?'required':''} maxlength="240"></label>`;
 const select = (label,name,options) => `<label>${label}<select name="${name}">${options.map(value=>`<option>${e(value)}</option>`).join('')}</select></label>`;
 const formStart = (action,csrf='') => `<form method="post" action="${action}"><input type="hidden" name="csrf" value="${e(csrf)}">`;
@@ -68,7 +70,7 @@ async function main(req,res) {
   }
   if (!posting && route==='/style.css') {
     res.setHeader('Content-Type','text/css');
-    return res.end('body{margin:0;background:#0c1820;color:#edf4f6;font:16px system-ui}header{border-bottom:1px solid #345568;padding:1.25rem 5vw}main{max-width:66rem;margin:auto;padding:2rem}a{color:#63ddec}form{display:grid;gap:.75rem;background:#142733;border:1px solid #345568;padding:1rem;margin:1rem 0;border-radius:.7rem}label{display:grid;gap:.35rem}input,textarea,select,button{font:inherit;padding:.6rem;border:1px solid #527183;border-radius:.35rem}button{width:fit-content;background:#63ddec;color:#09171e;font-weight:700}li{margin:.6rem 0}details{margin:1rem 0}small{color:#bacdd5}p{line-height:1.55}');
+    return res.end(stylesheet);
   }
   const unsubscribe=route.match(/^\/unsubscribe\/([a-f0-9]{64})$/);
   if (unsubscribe) {
