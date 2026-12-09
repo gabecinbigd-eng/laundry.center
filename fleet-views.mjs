@@ -29,9 +29,11 @@ export function locationEquipmentReport(user,location,assets){
   return `<section class="section location-equipment-report"><p><a href="/workspace#locations">Locations</a> · <a href="${calendarPath}?location=${location.id}">Maintenance calendar</a></p>
     <h1>${escape(location.name)} equipment report</h1><p>${escape(address)}</p>
     <p>${assets.length} registered ${assets.length===1?'machine':'machines'}</p>
-    ${assets.length?`<div class="panel part-grid"><table><thead><tr><th scope="col">Equipment</th><th scope="col">Model</th><th scope="col">Serial number</th>
+    ${assets.length?`<div class="panel part-grid"><table><thead><tr><th scope="col">Equipment</th><th scope="col">Model</th><th scope="col">Serial number</th><th scope="col">30-day uptime</th>
       ${financial?'<th scope="col">Price paid</th><th scope="col">Tax paid</th><th scope="col">Date purchased</th>':''}
     </tr></thead><tbody>${assets.map(asset=>`<tr><th scope="row">${escape(asset.name)}</th><td>${equipment(asset)}</td><td>${escape(asset.serial_number)}</td>
+      <td>${asset.uptime==null?'—':escape(asset.uptime)+'%'}${asset.is_down?'<small>Out of service</small>':''}
+      ${canOperate(user)?`<small><a href="/workspace/assets/${asset.id}/support">QR label and downtime</a></small>`:''}</td>
       ${financial?`<td>${amount(asset.price_paid,asset.purchase_currency)}</td><td>${amount(asset.tax_paid,asset.purchase_currency)}</td>
         <td>${escape(asset.purchased_on)||'—'}${canEditPurchases(user)?`<small><a href="/workspace/assets/${asset.id}/purchase">Edit purchase</a></small>`:''}</td>`:''}
     </tr>`).join('')}</tbody></table></div>`:'<p>No equipment is registered at this location yet.</p>'}</section>`;

@@ -1,4 +1,5 @@
 import { query } from './db.mjs';
+import { uptimePercentage } from './machine-support.mjs';
 
 export function dateOnly(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value<'1000-01-01') return null;
@@ -21,16 +22,23 @@ export function readPurchase(body) {
   return {errors,record:{price_paid:values[0]||null,tax_paid:values[1]||null,purchased_on:date||null,purchase_currency:currency}};
 }
 
-export function fleetAssets(orgId,{location=null,asset=null}={}) {
-  return query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.slug,
+export async function fleetAssets(orgId,{location=null,asset=null}={}) {
+  const rows = await query(`SELECT a.id,a.name,a.location_id,COALESCE(l.name,a.location) AS location,a.serial_number,m.slug,
     COALESCE(m.model_number,a.nameplate_model) AS model_number,b.name AS brand,
     COALESCE(se.name,a.nameplate_series) AS series,a.equipment_notes,a.price_paid,a.tax_paid,a.purchased_on,a.purchase_currency,
-    l.address_line_1,l.city,l.region,l.postal_code
+    l.address_line_1,l.city,l.region,l.postal_code,a.uptime_started_at,
+    TIMESTAMPDIFF(SECOND,GREATEST(a.uptime_started_at,UTC_TIMESTAMP()-INTERVAL 30 DAY),UTC_TIMESTAMP()) AS uptime_window_seconds,
+    EXISTS(SELECT 1 FROM machine_downtime live_interval WHERE live_interval.active_asset=a.id) AS is_down,
+    COALESCE((SELECT SUM(TIMESTAMPDIFF(SECOND,
+      GREATEST(d.started_at,a.uptime_started_at,UTC_TIMESTAMP()-INTERVAL 30 DAY),LEAST(COALESCE(d.ended_at,UTC_TIMESTAMP()),UTC_TIMESTAMP())))
+      FROM machine_downtime d WHERE d.asset_id=a.id AND d.started_at<UTC_TIMESTAMP()
+      AND (d.ended_at IS NULL OR d.ended_at>GREATEST(a.uptime_started_at,UTC_TIMESTAMP()-INTERVAL 30 DAY))),0) AS downtime_seconds
     FROM assets a LEFT JOIN models m ON m.id=a.model_id LEFT JOIN series se ON se.id=m.series_id
     LEFT JOIN brands b ON b.id=COALESCE(se.brand_id,a.nameplate_brand_id)
     LEFT JOIN locations l ON l.id=a.location_id AND l.org_id=a.org_id
     WHERE a.org_id=? AND (? IS NULL OR a.location_id=?) AND (? IS NULL OR a.id=?) ORDER BY a.name,a.id`,
     [orgId,location,location,asset,asset]);
+  return rows.map(row=>({...row,uptime:uptimePercentage(row.uptime_window_seconds,row.downtime_seconds)}));
 }
 
 const dayMs=86400000;

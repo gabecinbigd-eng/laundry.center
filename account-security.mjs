@@ -59,13 +59,13 @@ export async function accountToken(code, purpose, db) {
 export const validPassword = value => typeof value === 'string' && value.length >= 12 && value.length <= 512;
 export const validEmail = value => typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 export const mailConfigured = () => Boolean(process.env.ACCOUNT_MAIL_FROM && process.env.RESEND_API_KEY);
-export async function sendAccountMail(to, subject, message) {
+export async function sendAccountMail(to, subject, message, idempotencyKey) {
   if (!mailConfigured()) return false;
   try {
     const response = await fetch('https://api.resend.com/emails', {
       method:'POST', signal:AbortSignal.timeout(8000),
-      headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({from:process.env.ACCOUNT_MAIL_FROM,to:[to],subject,text:message}),
+      headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json',...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{})},
+      body:JSON.stringify({from:process.env.ACCOUNT_MAIL_FROM,to:Array.isArray(to)?to:[to],subject,text:message}),
     });
     return response.ok;
   } catch {

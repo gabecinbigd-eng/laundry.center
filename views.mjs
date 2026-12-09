@@ -349,6 +349,8 @@ export function workspace(user, assets, kits, history, locations) {
   ${assets.length ? '<ul>' + assets.map(asset => `<li><strong>${escape(asset.name)}</strong><small>${escape(asset.location)} · ${[asset.brand,asset.series,asset.model_number].filter(Boolean).map(escape).join(' ')} · ${escape(asset.serial_number)}</small>
   ${asset.address_line_1 ? `<small>${escape([asset.address_line_1,asset.city,asset.region,asset.postal_code].filter(Boolean).join(', '))}</small>` : ''}
   ${asset.slug ? link(modelPath(asset.slug),'Model details') : ''}
+    <small>${asset.is_down?'Out of service · ':''}30-day uptime ${asset.uptime==null?'Awaiting observations':escape(asset.uptime)+'%'}</small>
+    ${canOperate(user)?link('/workspace/assets/'+asset.id+'/support','QR label and downtime','purchase-link'):''}
   ${canEditPurchases(user)?link('/workspace/assets/'+asset.id+'/purchase','Edit purchase details','purchase-link'):''}
   ${asset.equipment_notes ? `<small class="equipment-notes">${escape(asset.equipment_notes)}</small>` : ''}${legacyLocationForm(user, asset, locations)}${canOperate(user) ? issueForm(user, asset) : ''}</li>`).join('') + '</ul>' : '<p>No equipment registered.</p>'}
   ${locations.length ? link('/catalog','Find a model to register →') : '<p>Equipment can be added after a location is saved.</p>'}</article>
@@ -356,7 +358,7 @@ export function workspace(user, assets, kits, history, locations) {
   ${[...grouped.values()].map(rows => `<section><h3>${escape(rows[0].name)}</h3><p>${escape(rows[0].model_number)} · ${escape(rows[0].serial_number || 'No serial required')}</p>
   <ul>${rows.map(row => `<li>${row.quantity} × ${escape(row.part_number)} · ${escape(row.part)}</li>`).join('')}</ul></section>`).join('') || '<p>No saved rebuild kits.</p>'}
   ${link('/catalog','Find parts for a kit →')}</article></div>
-  <section class="section"><h2>Service history</h2>${serviceOrders(user, assets, history)}</section>
+  <section class="section" id="service-history"><h2>Service history</h2>${serviceOrders(user, assets, history)}</section>
   <form class="section" method="post" action="/logout">${csrf(user)}<button class="outline">Sign out</button></form></section>`;
 }
 
@@ -455,8 +457,9 @@ function serviceOrders(user, assets, history) {
     const order = events[0];
     const next = { reported: 'in_progress', in_progress: 'completed' }[order.status];
     const asset = assets.find(item => item.id === order.asset_id);
-    return `<article class="panel"><h3>${escape(order.summary)}</h3><p>${escape(asset?.name)} · ${order.status.replaceAll('_',' ')}</p>
-    <ul>${events.map(event => `<li>${escape(event.note)} <small>${escape(event.created_at)} UTC</small></li>`).join('')}</ul>
+    return `<article class="panel" id="work-order-${order.id}"><h3>${escape(order.summary)}</h3><p>${escape(asset?.name)} · ${order.status.replaceAll('_',' ')}</p>
+    ${order.customer_report && !canOperate(user)?'' : `<ul>${events.map(event => `<li>${escape(event.note)} <small>${escape(event.created_at)} UTC</small></li>`).join('')}</ul>`}
+    ${order.customer_email && canEditPurchases(user)?`<p>Customer email · ${escape(order.customer_email)}</p>`:''}
     ${next && canOperate(user) ? `<form class="stack" method="post" action="/workspace/orders">
     ${csrf(user)}<input type="hidden" name="order" value="${order.id}"><input type="hidden" name="status" value="${next}">
     <label>Service note<textarea name="note" maxlength="1000" required></textarea></label><button>${next === 'completed' ? 'Complete work order' : 'Start work'}</button></form>` : ''}</article>`;

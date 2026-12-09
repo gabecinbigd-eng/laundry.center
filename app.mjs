@@ -13,6 +13,7 @@ import { locationEquipmentReport, maintenanceCalendar, purchaseEditor } from './
 import { serialInput } from './serial-lookup.mjs';
 import * as view from './views.mjs';
 import { canOperate, canManageLocations, canViewParts, canEditPurchases } from './permissions.mjs';
+import { registerMachineSupport } from './machine-support-routes.mjs';
 import { registerStoreScorecard } from './store-scorecard-routes.mjs';
 import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
 import { registerAccountRoutes, emailVerification, mfaChallenge } from './account-routes.mjs';
@@ -37,6 +38,7 @@ const input = (value, max) => typeof value === 'string' ? value.trim().slice(0, 
 const positiveId = value => typeof value === 'string' && /^[1-9]\d{0,9}$/.test(value) ? Number(value) : null;
 
 app.disable('x-powered-by');
+if (process.env.TRUSTED_PROXY_CIDRS) app.set('trust proxy',process.env.TRUSTED_PROXY_CIDRS.split(',').map(value=>value.trim()));
 app.use((req, res, next) => {
   res.set({
     'Content-Security-Policy': "default-src 'self'; img-src 'self' https:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
@@ -95,6 +97,7 @@ const startSession = async (res, user, org, next, existingToken) => {
   res.cookie('lc_session', token, { ...cookie, maxAge: 12 * 60 * 60 * 1000 }).redirect(303, next);
 };
 
+registerMachineSupport(app,{origin,privatePage,protectedWrite});
 registerStoreScorecard(app,{origin,privatePage,protectedWrite});
 registerBillingRoutes(app,{origin,privatePage,protectedWrite});
 registerAccountRoutes(app,{origin,cookie,privatePage,protectedWrite,startSession});

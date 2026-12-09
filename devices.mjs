@@ -1,3 +1,4 @@
+import { random } from './auth.mjs';
 import { query, transaction } from './db.mjs';
 
 export function addDevice(orgId, record) {
@@ -26,12 +27,12 @@ export function addDevice(orgId, record) {
     if (duplicate) return 'duplicate';
 
     await query(`INSERT INTO assets (org_id,model_id,name,location,serial_number,location_id,
-      nameplate_brand_id,nameplate_series,nameplate_model,equipment_notes,price_paid,tax_paid,purchased_on,purchase_currency,maintenance_start)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_DATE())`,
+      nameplate_brand_id,nameplate_series,nameplate_model,equipment_notes,price_paid,tax_paid,purchased_on,purchase_currency,maintenance_start,support_code,uptime_started_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_DATE(),?,UTC_TIMESTAMP())`,
     [orgId,record.modelId,record.name,location.name,record.serial,location.id,
       record.modelId ? null : brandId,record.modelId ? null : record.seriesName,record.modelId ? null : modelNumber,
       record.notes || null,record.purchase?.price_paid ?? null,record.purchase?.tax_paid ?? null,
-      record.purchase?.purchased_on ?? null,record.purchase?.purchase_currency ?? 'USD'], db);
+      record.purchase?.purchased_on ?? null,record.purchase?.purchase_currency ?? 'USD',random()], db);
     return 'saved';
   });
 }

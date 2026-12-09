@@ -97,3 +97,9 @@ Set a verified Resend sender and API key for verification, reset, and workspace 
 Create three Stripe prices in USD: $100 one-time setup, $72 monthly owner, and $2.50 monthly staff. Configure a Stripe customer portal for invoice history, payment methods, and cancellation. Disable subscription changes in that portal so staff quantities are managed in LaundroCat, where they are checked against current memberships. Free accounting seats do not appear on invoices. Staff increases are prorated and Stripe may charge immediately.
 
 Configure Stripe to deliver `checkout.session.completed` and `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted` to `/billing/stripe/webhook` on the app host. Set the signing secret for that destination. Use the server environment or a deployment secret store for all keys. Verify signup, email delivery, Checkout, seat changes, cancellation, and retry behavior with Stripe test credentials before enabling live billing.
+
+## Machine QR support
+
+Use **QR label and downtime** from the fleet to download a registered machine's QR label. Reports and refund requests enter Service history as work orders, with refund decisions handled by the store. LaundroCat uses the configured account-email sender to notify workspace owners. Schedule `node scripts/retry-machine-notifications.mjs` every five minutes in the application's private working directory to retry unsuccessful deliveries.
+
+Uptime is based on operator-recorded out-of-service intervals against the last 30 days of tracked time. Tracking starts at registration, or at migration for existing machines. Record when the machine is out of service and when it returns to service. Behind a reverse proxy, configure `TRUSTED_PROXY_CIDRS` for the actual trusted proxy network so customer rate limits use the correct client addresses.

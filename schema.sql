@@ -420,3 +420,28 @@ CREATE TABLE IF NOT EXISTS store_checklist_photos (
  id INT PRIMARY KEY AUTO_INCREMENT, assignment_id INT NOT NULL REFERENCES store_checklist_assignments(id),
  content_type VARCHAR(20) NOT NULL, image MEDIUMBLOB NOT NULL, INDEX(assignment_id,id)
 );
+
+ALTER TABLE assets ADD COLUMN IF NOT EXISTS support_code CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL UNIQUE,
+ ADD COLUMN IF NOT EXISTS uptime_started_at DATETIME NULL;
+UPDATE assets SET uptime_started_at=UTC_TIMESTAMP() WHERE uptime_started_at IS NULL;
+CREATE TABLE IF NOT EXISTS machine_customer_reports (
+ order_id INT PRIMARY KEY REFERENCES work_orders(id), asset_id INT NOT NULL REFERENCES assets(id),
+ submission_id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ kind ENUM('problem','refund') NOT NULL, details VARCHAR(1000) NOT NULL, customer_email VARCHAR(254) NULL,
+ UNIQUE(asset_id,submission_id)
+);
+CREATE TABLE IF NOT EXISTS machine_report_notifications (
+ order_id INT PRIMARY KEY REFERENCES work_orders(id), attempts INT UNSIGNED NOT NULL DEFAULT 0,
+ next_attempt_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ lease_token CHAR(64) NULL, lease_until DATETIME NULL, sent_at DATETIME NULL,
+ INDEX(sent_at,next_attempt_at)
+);
+CREATE TABLE IF NOT EXISTS machine_downtime (
+ id INT PRIMARY KEY AUTO_INCREMENT, asset_id INT NOT NULL REFERENCES assets(id),
+ started_at DATETIME NOT NULL, ended_at DATETIME NULL,
+ started_by INT NOT NULL REFERENCES users(id), ended_by INT NULL REFERENCES users(id),
+ reason VARCHAR(200) NOT NULL,
+ active_asset INT AS (IF(ended_at IS NULL,asset_id,NULL)) PERSISTENT,
+ UNIQUE(active_asset), INDEX(asset_id,started_at),
+ CHECK(ended_at IS NULL OR ended_at>=started_at)
+);
