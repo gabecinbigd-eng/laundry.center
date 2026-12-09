@@ -13,6 +13,7 @@ import { createServer } from 'node:http';
 import { addCenter, checkPassword, digest, hashPassword, openStore, token } from './store.mjs';
 
 const db = openStore();
+const logo = readFileSync(new URL('./cms-logo.png', import.meta.url));
 const stylesheet = readFileSync(new URL('./style.css', import.meta.url));
 const origin = process.env.CMS_ORIGIN || 'http://localhost:3080';
 const trackingDb = new DatabaseSync(process.env.CMS_DATABASE);
@@ -26,7 +27,7 @@ const text = (form,key,max=240) => (form.get(key)||'').trim().slice(0,max);
 const stages = ['new','researching','contacted','in_discussion','qualified','closed_won','closed_lost'];
 const channels = ['email','sms','call','linkedin','social','letter','meeting','note'];
 const page = (title,body) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${e(title)} · 4DFW CMS</title><link rel="stylesheet" href="/style.css"><header class="masthead"><div><a href="/">4DFW <span>CMS</span></a></div></header><main><h1>${e(title)}</h1>${body}</main></html>`;
+<title>${e(title)} · 4DFW CMS</title><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/cms-logo.png"><header class="masthead"><div><a href="/"><img src="/cms-logo.png" alt="" width="40" height="40"><span class="brand-name">4DFW <span>CMS</span></span></a></div></header><main><h1>${e(title)}</h1>${body}</main></html>`;
 const input = (label,name,required=true) => `<label>${e(label)}<input name="${name}" ${required?'required':''} maxlength="240"></label>`;
 const select = (label,name,options) => `<label>${label}<select name="${name}">${options.map(value=>`<option>${e(value)}</option>`).join('')}</select></label>`;
 const formStart = (action,csrf='') => `<form method="post" action="${action}"><input type="hidden" name="csrf" value="${e(csrf)}">`;
@@ -75,7 +76,7 @@ async function main(req,res) {
   const url=new URL(req.url,origin);
   const route=url.pathname;
   res.setHeader('Cache-Control','no-store');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
   res.setHeader('X-Content-Type-Options','nosniff');
   // no-referrer can make browsers send Origin: null for a same-origin form POST.
   res.setHeader('Referrer-Policy','same-origin');
@@ -93,6 +94,11 @@ async function main(req,res) {
   if (!posting && route==='/healthz') {
     res.setHeader('Content-Type','application/json');
     return res.end(JSON.stringify({service:'4dfw-cms',status:'ok'}));
+  }
+  if (!posting && route==='/cms-logo.png') {
+    res.setHeader('Content-Type','image/png');
+    res.setHeader('Cache-Control','public, max-age=3600');
+    return res.end(logo);
   }
   if (!posting && route==='/style.css') {
     res.setHeader('Content-Type','text/css');

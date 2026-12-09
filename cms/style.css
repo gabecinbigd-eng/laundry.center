@@ -14,8 +14,9 @@
 body { margin: 0; }
 .masthead { background: var(--ink); color: var(--paper); border-bottom: 5px solid var(--yellow); }
 .masthead div { max-width: 74rem; margin: auto; padding: 1rem clamp(1rem, 5vw, 3rem); }
-.masthead a { color: inherit; font-size: 1.3rem; font-weight: 850; text-decoration: none; }
-.masthead span { color: var(--yellow); }
+.masthead a { display: inline-flex; align-items: center; gap: .65rem; color: inherit; font-size: 1.3rem; font-weight: 850; text-decoration: none; }
+.masthead img { border-radius: .45rem; display: block; }
+.masthead .brand-name > span { color: var(--yellow); }
 main { max-width: 74rem; margin: auto; padding: clamp(1.2rem, 5vw, 3rem); overflow-wrap: anywhere; }
 h1, h2, h3 { line-height: 1.15; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; margin: .1em 0 .65em; }

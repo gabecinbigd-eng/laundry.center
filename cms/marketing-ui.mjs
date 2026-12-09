@@ -39,7 +39,7 @@ export function marketingUi(db,{e,text,input,select,formStart,list,reply,redirec
   function publicForm(res,url,project,slug,embedded,f){
     const form=db.prepare('SELECT * FROM lead_forms WHERE project=? AND slug=? AND published=1').get(project,slug);
     if (!form||embedded&&!form.embed_origin) return notFound(res);
-    if (embedded) res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors ${form.embed_origin}; form-action 'self'`);
+    if (embedded) res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors ${form.embed_origin}; form-action 'self'`);
     if (!f) {
       const parts=['utm_source','utm_medium','utm_campaign'].map(key=>(url.searchParams.get(key)||'').trim().slice(0,80)).filter(Boolean);
       return reply(res,200,form.title,leadMarkup(form,url.pathname,parts.join(' / ')|| (embedded?'embed':'hosted')));
