@@ -475,3 +475,24 @@ CREATE TABLE IF NOT EXISTS location_expenses (
  voided_at DATETIME NULL, voided_by INT NULL REFERENCES users(id),
  INDEX(location_id,expense_date,voided_at,id)
 );
+
+CREATE TABLE IF NOT EXISTS financing_partners (
+ id INT PRIMARY KEY AUTO_INCREMENT,
+ seed_key VARCHAR(70) CHARACTER SET ascii NULL UNIQUE,
+ name VARCHAR(160) NOT NULL UNIQUE,
+ partner_type ENUM('manufacturer','reseller','lender','marketplace') NOT NULL,
+ products VARCHAR(450) NOT NULL DEFAULT '',
+ program_url VARCHAR(700) NULL,
+ application_url VARCHAR(700) NULL,
+ partner_url VARCHAR(700) NULL,
+ api_docs_url VARCHAR(700) NULL,
+ intake ENUM('unknown','distributor','hosted','referral','portal','api') NOT NULL DEFAULT 'unknown',
+ api_status ENUM('unverified','advertised','documented','sandbox','production') NOT NULL DEFAULT 'unverified',
+ relationship ENUM('research','contacted','onboarding','approved','inactive') NOT NULL DEFAULT 'research',
+ compensation ENUM('unknown','referral','revenue_share','broker','none') NOT NULL DEFAULT 'unknown',
+ compensation_status ENUM('unconfirmed','published','discussing','agreed') NOT NULL DEFAULT 'unconfirmed',
+ verified_on DATE NULL,
+ research_notes VARCHAR(1400) NOT NULL DEFAULT '',
+ relationship_notes VARCHAR(1400) NOT NULL DEFAULT '',
+ INDEX(relationship,partner_type,name)
+);

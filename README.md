@@ -109,3 +109,9 @@ Uptime is based on operator-recorded out-of-service intervals against the last 3
 Owners and accounting members can open **Financials** from a location. Import settled payment activity using a stable source key and one unique ID per sale or refund. The generic mapper accepts UTF-8 CSV or TSV, signed amounts, local transaction dates, and optional machine, currency, and turn columns. A source machine identifier can be mapped to a registered machine or matched by its unique serial. Empty machine identifiers remain store-level revenue. The original export is not retained.
 
 Add additional export adapters to the registry in `payment-connectors.mjs`. An adapter supplies an ID, display label, accepted file types, and a `normalize(bytes, options, locationCurrency)` method returning transaction ID, machine identifier, local date, signed amount in minor units, completed turns, and source line number. The shared importer handles machine attribution, transaction deduplication, and atomic writes. Use the location's reporting currency and exclude top-ups or other records that duplicate settled sales.
+
+## Financing partners
+
+Catalog admins can maintain the lender and platform directory at `/catalog/financing`. After applying the schema migration, run `node scripts/seed-financing-directory.mjs` once to add the researched starting list. Running it again preserves admin edits. Provider documentation, public compensation programs, and LaundroCat's own approval are recorded separately.
+
+Use a provider-hosted or tracked referral flow as the starting integration. Confirm eligibility for commercial laundry, state coverage, fee terms, funnel attribution and access to funding-status events before onboarding. For an API integration, use test credentials in the deployment secret store and validate referral attribution plus status events with synthetic applications. Keep borrower and guarantor data with the provider during the hosted flow.
