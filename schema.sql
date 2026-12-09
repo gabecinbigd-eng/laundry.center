@@ -714,3 +714,17 @@ CREATE TABLE IF NOT EXISTS payment_research_queue (
  next_review DATE NULL, notes TEXT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
  PRIMARY KEY(provider_id,topic), FOREIGN KEY(provider_id) REFERENCES payment_providers(id)
 );
+
+CREATE TABLE IF NOT EXISTS payment_savings_leads (
+ id INT PRIMARY KEY AUTO_INCREMENT, submission CHAR(64) NOT NULL UNIQUE, name VARCHAR(150) NOT NULL,
+ business VARCHAR(180) NOT NULL, email VARCHAR(254) NOT NULL, phone VARCHAR(40) NULL,
+ activity VARCHAR(30) NOT NULL, machines INT NOT NULL, locations INT NOT NULL, monthly_sales DECIMAL(14,2) NOT NULL,
+ current_processor VARCHAR(150) NOT NULL, authorized_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ status ENUM('new','reviewing','contacted','closed') NOT NULL DEFAULT 'new',
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS payment_savings_statements (
+ lead_id INT PRIMARY KEY, encrypted_file MEDIUMBLOB NOT NULL, iv BINARY(12) NOT NULL, tag BINARY(16) NOT NULL,
+ received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, expires_at DATETIME NOT NULL,
+ FOREIGN KEY(lead_id) REFERENCES payment_savings_leads(id) ON DELETE CASCADE, INDEX(expires_at)
+);

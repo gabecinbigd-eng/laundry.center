@@ -154,3 +154,11 @@ Record partner responses, certificate references and quotes as dated evidence. U
 The cost comparison covers one US payment channel and card class per run. Use the same ticket sizes, volumes, hardware count and event counts across quotes. Record a sourced zero for a waived or inapplicable charge after confirming it with the provider. Close a superseded rate with a source before entering its replacement. An unpublished start stays blank for a public reference. Cost calculations apply the monthly minimum to the processing, interchange and network components as a group. If a plan uses different minimums, complex tiers, refund treatment or volume discounts, capture the applicable schedule for the scenario before comparing.
 
 Public examples appear as known charges. The financial rank requires a complete dated fee schedule and a recorded, executed recurring payout applicable to the plan. Margin-based residuals remain unknown until the contractual eligible margin can be established. Qualification and queue edits stay internal. Recording an agreement does not send an inquiry, execute a contract or activate processing.
+
+## Payment savings calculator
+
+The public calculator is at `/payment-savings`. Its **Embed this calculator** control provides an iframe for partner sites. The embed exposes calculator inputs, published fee records and PDF estimates. The rate request and statement upload open on the LaundroCat site.
+
+Run `npm run migrate` and ensure the payment research seed is present before enabling the feature. The public calculator reads effective US public-rate records. Internal quotes and contract records stay in the admin module. Use the proposal fields to enter customer-specific terms. Benchmark gaps stay out of savings and payback comparisons.
+
+Rate requests appear under **Catalog administration → Payment partnerships → Review rate requests**. To enable uploads, set `PAYMENT_STATEMENT_KEY` in the server secret configuration to a separate 32-byte hex encryption key. Keep the key private. Schedule `npm run purge:payment-statements` daily to remove expired encrypted uploads. The app blocks downloads after 30 days and deletes the attachment when an admin closes a request or selects **Delete statement**. Statement review is manual.

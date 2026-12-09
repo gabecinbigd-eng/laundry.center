@@ -35,7 +35,7 @@ export function layout({ title, body, brand, user, canonical, maintenance }) {
     <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
   </aside>` : ''}${body}</main>
   <footer><div class="wrap"><div class="footer-brand"><strong>${escape(brand)}</strong><span>Practical systems for thriving laundromat owners</span></div>
-  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}</div></div></footer></body></html>`;
+  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}</div></div></footer></body></html>`;
 }
 
 const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">

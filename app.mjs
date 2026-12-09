@@ -19,6 +19,7 @@ import { registerDocumentVault } from './document-vault-routes.mjs';
 import { renewalCount } from './document-vault.mjs';
 import { registerLocationServices } from './location-services-routes.mjs';
 import { registerEquipmentFinancing } from './equipment-financing-routes.mjs';
+import { registerPaymentSavings } from './payment-savings-routes.mjs';
 import { registerPaymentResearch } from './payment-research-routes.mjs';
 import { registerFinancingDirectory } from './financing-directory-routes.mjs';
 import { registerLocationFinance } from './location-finance-routes.mjs';
@@ -69,7 +70,7 @@ app.get('/healthz', async (req, res) => {
   res.json({ status: 'ok', service: 'laundrocat' });
 });
 app.get('/sitemap.xml', async (req, res) => {
-  const urls = ['/', '/catalog', '/plans', ...(await allSlugs()).map(({ slug }) => '/equipment/' + encodeURIComponent(slug))];
+  const urls = ['/', '/catalog', '/plans', '/payment-savings', ...(await allSlugs()).map(({ slug }) => '/equipment/' + encodeURIComponent(slug))];
   res.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     urls.map(path => '<url><loc>' + view.escape(origin + path) + '</loc></url>').join('') + '</urlset>');
 });
@@ -112,6 +113,7 @@ registerDocumentVault(app,{origin,privatePage,protectedWrite});
 registerLocationServices(app,{origin,privatePage,protectedWrite});
 registerEquipmentFinancing(app,{origin,privatePage,protectedWrite});
 registerFinancingDirectory(app,{origin,privatePage,protectedWrite});
+registerPaymentSavings(app,{origin,privatePage,protectedWrite});
 registerPaymentResearch(app,{origin,privatePage,protectedWrite});
 registerLocationFinance(app,{origin,privatePage,protectedWrite});
 registerMachineSupport(app,{origin,privatePage,protectedWrite});

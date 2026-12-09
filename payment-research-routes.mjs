@@ -37,7 +37,7 @@ function dashboard(providers,input,scenario,results,invalid,user) {
   const costOnly = results.filter(row=>row.cost!==null && row.payout===null);
   const rest = results.filter(row=>row.cost===null);
   const rows = [...ranked,...costOnly,...rest];
-  return `<section class="section">${back}<h1>Payment partnerships</h1>
+  return `<section class="section">${back}<h1>Payment partnerships</h1><p><a href="/catalog/payments/requests">Review rate requests</a> · <a href="/payment-savings">Public savings calculator</a></p>
     <p>Research, qualify and compare payment providers for commercial laundry.</p>
     <h2>Provider research queue</h2>
     ${table(['Priority','Provider','Evaluation focus','Qualification','Open topics','Next review'],providers.map(p=>[
@@ -121,7 +121,7 @@ function providerView(user,p,records,invalid=false) {
       field('effective_to','Last day this agreement applies',{type:'date'})+source):''}
     <h2>Processing plans and fee history</h2>
     ${table(['Plan','Basis','Channel','Card class'],plans.map(row=>[e(row.name),e(heading(row.basis)),e(heading(row.channel)),e(heading(row.card_class))]))}
-    ${entry('plan','Add US processing plan',field('title','Plan name',{max:180})+source+
+    ${entry('plan','Add US processing plan','<p>Public plans and their fee sources appear in the public savings calculator. Use quote or contract for confidential schedules.</p>'+field('title','Plan name',{max:180})+source+
       select('basis','Pricing basis',['quote','contract','public'])+select('channel','Payment channel',channels)+select('card_class','Card class',cardClasses))}
     ${table(['Plan','Fee','Rate','Effective window','Checked','Source'],fees.map(row=>[
       e(planNames.get(row.plan_id)),e(feeKinds[row.kind]?.[0]??row.kind),
