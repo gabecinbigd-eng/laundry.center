@@ -162,3 +162,7 @@ The public calculator is at `/payment-savings`. Its **Embed this calculator** co
 Run `npm run migrate` and ensure the payment research seed is present before enabling the feature. The public calculator reads effective US public-rate records. Internal quotes and contract records stay in the admin module. Use the proposal fields to enter customer-specific terms. Benchmark gaps stay out of savings and payback comparisons.
 
 Rate requests appear under **Catalog administration → Payment partnerships → Review rate requests**. To enable uploads, set `PAYMENT_STATEMENT_KEY` in the server secret configuration to a separate 32-byte hex encryption key. Keep the key private. Schedule `npm run purge:payment-statements` daily to remove expired encrypted uploads. The app blocks downloads after 30 days and deletes the attachment when an admin closes a request or selects **Delete statement**. Statement review is manual.
+
+## Merchant payments
+
+The sandbox uses a separate Stripe Connect adapter, signed webhook endpoint, leased worker, and merchant dashboard under **Workspace → Merchant payments**. See [Merchant payments sandbox](docs/merchant-payments.md) for setup, supported capabilities and deployment gates.

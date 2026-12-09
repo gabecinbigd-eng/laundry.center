@@ -728,3 +728,125 @@ CREATE TABLE IF NOT EXISTS payment_savings_statements (
  received_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, expires_at DATETIME NOT NULL,
  FOREIGN KEY(lead_id) REFERENCES payment_savings_leads(id) ON DELETE CASCADE, INDEX(expires_at)
 );
+
+ALTER TABLE locations ADD UNIQUE INDEX IF NOT EXISTS merchant_location_scope(org_id,id);
+ALTER TABLE assets ADD UNIQUE INDEX IF NOT EXISTS merchant_asset_scope(org_id,id);
+
+CREATE TABLE IF NOT EXISTS merchant_payment_accounts (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL,
+ provider VARCHAR(40) NOT NULL, environment ENUM('sandbox','production') NOT NULL,
+ status ENUM('pending','onboarding','ready','restricted') NOT NULL DEFAULT 'pending',
+ settlement_model ENUM('direct') NOT NULL DEFAULT 'direct', created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(org_id,provider,environment), UNIQUE(org_id,id,environment),
+ FOREIGN KEY(org_id) REFERENCES organizations(id)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_customers (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, environment ENUM('sandbox','production') NOT NULL,
+ display_name VARCHAR(150) NOT NULL, email VARCHAR(254) NULL,
+ UNIQUE(org_id,id,environment), UNIQUE(org_id,environment,email), FOREIGN KEY(org_id) REFERENCES organizations(id)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_points (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, location_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, asset_id INT NOT NULL, access_code CHAR(64) NOT NULL UNIQUE,
+ amount_minor INT UNSIGNED NOT NULL, enabled BOOLEAN NOT NULL DEFAULT TRUE,
+ UNIQUE(asset_id,environment), UNIQUE(org_id,id,merchant_id,environment), CHECK(amount_minor>0),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment),
+ FOREIGN KEY(org_id,asset_id) REFERENCES assets(org_id,id), FOREIGN KEY(org_id,location_id) REFERENCES locations(org_id,id)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_orders (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, location_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, customer_id CHAR(36) NULL,
+ machine_point_id CHAR(36) NULL, service_order_id INT NULL, public_code CHAR(64) NOT NULL UNIQUE,
+ submission_key CHAR(64) NULL UNIQUE,
+ label VARCHAR(150) NOT NULL, total_minor INT UNSIGNED NOT NULL, currency CHAR(3) NOT NULL DEFAULT 'USD',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(org_id,id,environment), UNIQUE(org_id,id,merchant_id,environment), UNIQUE(service_order_id,environment), CHECK(total_minor>0),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment),
+ FOREIGN KEY(org_id,customer_id,environment) REFERENCES merchant_payment_customers(org_id,id,environment),
+ FOREIGN KEY(org_id,machine_point_id,merchant_id,environment) REFERENCES merchant_payment_points(org_id,id,merchant_id,environment),
+ FOREIGN KEY(service_order_id) REFERENCES service_orders(id), FOREIGN KEY(org_id,location_id) REFERENCES locations(org_id,id)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_invoices (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, environment ENUM('sandbox','production') NOT NULL,
+ order_id CHAR(36) NOT NULL UNIQUE, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(org_id,order_id,environment) REFERENCES merchant_payment_orders(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_transactions (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, order_id CHAR(36) NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, submission CHAR(64) NOT NULL,
+ amount_minor INT UNSIGNED NOT NULL, captured_minor INT UNSIGNED NOT NULL DEFAULT 0,
+ refunded_minor INT UNSIGNED NOT NULL DEFAULT 0, fee_minor INT NULL,
+ status ENUM('reserved','checkout','processing','captured','expired','canceled','exception') NOT NULL DEFAULT 'reserved',
+ checkout_url VARCHAR(700) NULL, last_exception VARCHAR(200) NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(order_id,submission), UNIQUE(org_id,id,environment), INDEX(merchant_id,environment),
+ CHECK(amount_minor>0), CHECK(captured_minor<=amount_minor), CHECK(refunded_minor<=captured_minor),
+ FOREIGN KEY(org_id,order_id,merchant_id,environment) REFERENCES merchant_payment_orders(org_id,id,merchant_id,environment),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_external_refs (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL,
+ entity_kind ENUM('organization','location','customer','order','invoice','payment','refund','dispute','settlement','settlement_entry','terminal') NOT NULL,
+ entity_id VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ external_kind VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ external_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ account_binding VARCHAR(160) CHARACTER SET ascii COLLATE ascii_bin NULL UNIQUE,
+ CHECK ((external_kind='account' AND account_binding IS NOT NULL) OR (external_kind<>'account' AND account_binding IS NULL)),
+ UNIQUE(merchant_id,environment,external_kind,external_id),
+ UNIQUE(merchant_id,environment,entity_kind,entity_id,external_kind),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_refunds (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, payment_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, submission CHAR(64) NOT NULL,
+ amount_minor INT UNSIGNED NOT NULL, status ENUM('requested','pending','succeeded','failed','canceled') NOT NULL DEFAULT 'requested',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(payment_id,submission),
+ FOREIGN KEY(org_id,payment_id,environment) REFERENCES merchant_payment_transactions(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_disputes (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, payment_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, amount_minor INT UNSIGNED NOT NULL,
+ status VARCHAR(40) NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(org_id,payment_id,environment) REFERENCES merchant_payment_transactions(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_settlements (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, amount_minor BIGINT NOT NULL,
+ currency CHAR(3) NOT NULL, status VARCHAR(40) NOT NULL, arrival_at DATETIME NULL,
+ reconciliation ENUM('unavailable','waiting','matched','exception') NOT NULL DEFAULT 'unavailable',
+ reconciled_net_minor BIGINT NULL, UNIQUE(org_id,id,environment),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_settlement_entries (
+ id CHAR(36) PRIMARY KEY, org_id INT NOT NULL, settlement_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, source_reference VARCHAR(100) NULL,
+ currency CHAR(3) NOT NULL, gross_minor BIGINT NOT NULL, fee_minor BIGINT NOT NULL, net_minor BIGINT NOT NULL,
+ FOREIGN KEY(org_id,settlement_id,environment) REFERENCES merchant_payment_settlements(org_id,id,environment),
+ INDEX(settlement_id), INDEX(source_reference)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_jobs (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL,
+ kind ENUM('onboard','checkout','refund','webhook','reconcile') NOT NULL,
+ dedupe_key VARCHAR(150) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ target_id VARCHAR(100) NOT NULL, event_type VARCHAR(80) NULL,
+ status ENUM('pending','running','done','exception') NOT NULL DEFAULT 'pending',
+ attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0, lease CHAR(64) NULL, lease_until DATETIME NULL,
+ next_attempt_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ last_error VARCHAR(200) NULL, UNIQUE(merchant_id,environment,kind,dedupe_key),
+ INDEX(environment,status,next_attempt_at,id),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment)
+);
+CREATE TABLE IF NOT EXISTS merchant_payment_audit (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, org_id INT NOT NULL, merchant_id CHAR(36) NOT NULL,
+ environment ENUM('sandbox','production') NOT NULL, event_key VARCHAR(180) NOT NULL,
+ entity_kind VARCHAR(24) NOT NULL, entity_id VARCHAR(100) NOT NULL, action VARCHAR(48) NOT NULL,
+ actor_id INT NULL, detail JSON NOT NULL, occurred_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(merchant_id,environment,event_key), INDEX(org_id,environment,occurred_at),
+ FOREIGN KEY(org_id,merchant_id,environment) REFERENCES merchant_payment_accounts(org_id,id,environment)
+);
+CREATE TRIGGER IF NOT EXISTS merchant_payment_audit_no_update
+ BEFORE UPDATE ON merchant_payment_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Payment audit history is append only';
+CREATE TRIGGER IF NOT EXISTS merchant_payment_audit_no_delete
+ BEFORE DELETE ON merchant_payment_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Payment audit history is append only';

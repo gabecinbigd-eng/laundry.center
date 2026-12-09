@@ -33,3 +33,7 @@ export const canConfigureServices = user => Boolean(user?.is_admin || (paid(user
 
 export const canManageGroupPurchases = user=>canConfigureFinance(user) && workspaceWide(user);
 export const canManageDocumentVault = user => Boolean(user?.is_admin || (paid(user) && user?.role==='owner'));
+
+export const canViewMerchantPayments = canAccessFinance;
+export const canManageMerchantPayments = user => Boolean(user?.is_admin ||
+  (paid(user) && user?.role==='owner' && user.email_verified_at && workspaceWide(user)));

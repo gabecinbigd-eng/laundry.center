@@ -1,6 +1,6 @@
 import { canGrantLocationAccess, workspaceWide } from './location-access.mjs';
 import { purchaseFields } from './fleet-views.mjs';
-import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance, canOperateServices, canManageGroupPurchases, canManageDocumentVault } from './permissions.mjs';
+import { canManageUsers, canManageLocations, canOperate, canViewParts, canEditPurchases, canViewScorecard, canAccessFinance, canOperateServices, canManageGroupPurchases, canManageDocumentVault, canViewMerchantPayments } from './permissions.mjs';
 import { businessTypes, services, amenities, locationFields } from './locations.mjs';
 
 export const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -416,6 +416,7 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
   <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration'):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${workspaceWide(user)?link('/workspace/supplier-cart','Supplier cart and quotes','button outline'):''}
+  ${canViewMerchantPayments(user)?link('/workspace/merchant-payments','Merchant payments','button outline'):''}
   ${canManageGroupPurchases(user)?link('/workspace/group-purchases','Group purchasing','button outline'):''}
   ${canManageDocumentVault(user)?link('/workspace/document-vault',renewals?'Document vault · '+renewals+' renewal'+(renewals===1?'':'s')+' due':'Document vault','button outline'):''}
   ${workspaceLocations(user, locations)}

@@ -17,7 +17,8 @@
     "import:directory": "node scripts/import-equipment-directory.mjs",
     "import:series": "node scripts/import-series.mjs",
     "seed:payment-research": "node scripts/seed-payment-research.mjs",
-    "purge:payment-statements": "node scripts/purge-payment-statements.mjs"
+    "purge:payment-statements": "node scripts/purge-payment-statements.mjs",
+    "process:merchant-payments": "node scripts/process-merchant-payments.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",
