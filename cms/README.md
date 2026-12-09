@@ -13,3 +13,15 @@ Standalone Node 24 service. Data is stored in SQLite outside the web root. Each 
 The directory extract is available using `python export-overture.py 2026-11-18.0` with DuckDB installed. This may scan large remote parquet columns. Source coverage depends on available Overture listings and address quality. See [Overture attribution and licensing](https://docs.overturemaps.org/attribution/). Commercial acquisition workflows and prospecting notes are private to each project.
 
 SMS, LinkedIn and social actions, physical mail delivery, tracking pixels and Zapier are pending integrations. The timeline accepts manual records now. Forwarding generally cannot be inferred reliably from an open-tracking pixel. No tracking code runs in outbound campaigns.
+
+## Marketing and CRM rollout
+
+The additive marketing schema initializes through `openStore`. Before a production update, back up the SQLite database with the SQLite online backup API. Preserve the original app files for code rollback. The existing center, owner, claim, queue, and activity tables retain their IDs and data.
+
+With a project membership, open **Audiences**, **Forms**, **Campaigns**, **Automations**, or **Deal board**. Import previews accept up to 500 contacts per batch. Imports never set marketing consent. Each published lead page is routed to its configured center. The optional embed uses an iframe at the page’s `/embed` URL and restricts framing to the configured HTTPS origin. Saved segments can be changed before scheduling; scheduled recipients and personalized copy are snapshotted, with consent and suppression rechecked at dispatch.
+
+Automations use a structured JSON step editor. To advance automations without activating sends, schedule `node process-workflows.mjs` with `CMS_SEND_ENABLED=false`. Any activated automation may create tasks and queue mail. The legacy workflow worker and new broadcast transport share the existing live-send gate. Campaign test messages are restricted to the operator’s project login email and run through the same gate. Messages with unknown transport results remain held for manual reconciliation. The worker never retries an already claimed send automatically.
+
+Optional delivery, bounce, and click events can be ingested through `POST /events/mail`. A trusted adapter must verify the provider’s event first, then send a JSON body with `id`, `kind`, and `messageId`. Supply `X-CMS-Signature` as a 13-digit Unix millisecond timestamp, a period, and the lowercase HMAC-SHA256 of the timestamp plus period and exact body. Configure `CMS_EVENT_SECRET` privately. No external event adapter or click tracker is enabled by default. Local mail acceptance is tracked independently from delivery. Replies to known threads use the existing cPanel inbox worker.
+
+No live sends were used in the fixture. The service inquiry created a contact, consent record, and follow-up task. The test simulated one send and a reply, then confirmed the later queued email stopped. SMS, LinkedIn, physical mail and Zapier remain future integrations.

@@ -1,3 +1,4 @@
+import { migrateMarketing } from './marketing-schema.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
@@ -73,6 +74,7 @@ export function openStore(file = process.env.CMS_DATABASE) {
       UNIQUE(project,center,owner,step),FOREIGN KEY(project,center) REFERENCES centers(project,id),
       FOREIGN KEY(project,owner) REFERENCES owners(project,id),FOREIGN KEY(project,step) REFERENCES steps(project,id));
   `);
+  migrateMarketing(db);
   return db;
 }
 

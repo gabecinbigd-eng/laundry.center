@@ -1,7 +1,9 @@
+import { advanceAutomations, claimMarketingMail, finishMarketingMail } from './marketing.mjs';
 import { spawnSync } from 'node:child_process';
 import { digest, openStore, token } from './store.mjs';
 
 const db=openStore();
+advanceAutomations(db);
 if (process.env.CMS_SEND_ENABLED!=='true') {
   console.log('Live workflow mail is paused.');
   process.exit(0);
@@ -35,15 +37,7 @@ for (const row of rows) {
     db.exec('COMMIT');
   } catch(error) { db.exec('ROLLBACK'); throw error; }
   const unsubscribe=new URL('/unsubscribe/'+secret,origin).href;
-  const body=[row.body,mailingAddress,'Unsubscribe: '+unsubscribe].join('\n\n');
-  const header=[
-    'From: '+row.sender,'To: '+row.email,
-    'Subject: =?UTF-8?B?'+Buffer.from(row.subject.replace(/[\r\n]+/g,' ')).toString('base64')+'?=',
-    'Date: '+new Date().toUTCString(),'Message-ID: '+mid,'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','List-Unsubscribe: <'+unsubscribe+'>',
-  ];
-  const message=header.join('\r\n')+'\r\n\r\n'+Buffer.from(body).toString('base64').match(/.{1,76}/g).join('\r\n')+'\r\n';
-  const result=spawnSync('/usr/sbin/sendmail',['-i','-f',row.sender,'-t'], { input:message,timeout:20000 });
+  const result=sendMessage(row,mid,unsubscribe);
   const state=result.status===0?'accepted':'needs_review';
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -54,4 +48,33 @@ for (const row of rows) {
     db.exec('COMMIT');
   } catch(error) { db.exec('ROLLBACK'); throw error; }
 }
+for (const candidate of db.prepare(`SELECT m.id FROM marketing_mail m WHERE m.state='queued' AND m.due_at<=?
+  AND (m.enrollment IS NULL OR EXISTS(SELECT 1 FROM automation_enrollments a JOIN automation_definitions d
+    ON d.project=a.project AND d.id=a.definition WHERE a.project=m.project AND a.id=m.enrollment AND d.active=1))
+  ORDER BY m.due_at,m.id LIMIT 25`).all(now)) {
+  const mail=claimMarketingMail(db,candidate.id);
+  if (!mail) continue;
+  const unsubscribe=token();
+  const url=mail.mode==='live'?new URL('/unsubscribe/'+unsubscribe,origin).href:null;
+  if (url) {
+    const hash=digest(unsubscribe);
+    db.prepare('INSERT INTO opt_out VALUES(?,?,?)').run(hash,mail.project,mail.owner);
+    db.prepare('INSERT INTO marketing_unsubscribe_links VALUES(?,?,?)').run(hash,mail.project,mail.id);
+  }
+  const result=sendMessage({...mail,email:mail.recipient},mail.message_id,url);
+  finishMarketingMail(db,mail,result.status===0?'accepted':'needs_review');
+}
 console.log('Workflow processing completed.');
+
+function sendMessage(row,mid,unsubscribe) {
+  if (!emailPattern.test(row.email)||!emailPattern.test(row.sender)) return {status:1};
+  const body=[row.body,mailingAddress,...(unsubscribe?['Unsubscribe: '+unsubscribe]:[])].join('\n\n');
+  const header=[
+    'From: '+row.sender,'To: '+row.email,
+    'Subject: =?UTF-8?B?'+Buffer.from(row.subject.replace(/[\r\n]+/g,' ')).toString('base64')+'?=',
+    'Date: '+new Date().toUTCString(),'Message-ID: '+mid,'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64',...(unsubscribe?['List-Unsubscribe: <'+unsubscribe+'>']:[]),
+  ];
+  const message=header.join('\r\n')+'\r\n\r\n'+Buffer.from(body).toString('base64').match(/.{1,76}/g).join('\r\n')+'\r\n';
+  return spawnSync('/usr/sbin/sendmail',['-i','-f',row.sender,'-t'], { input:message,timeout:20000 });
+}

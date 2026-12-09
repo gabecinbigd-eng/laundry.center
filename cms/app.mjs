@@ -1,3 +1,7 @@
+import { marketingUi, writeDeal } from './marketing-ui.mjs';
+import { recordConsent, recordMailEvent, stopMail } from './marketing.mjs';
+import { transact } from './audiences.mjs';
+import { receiveProviderEvent } from './provider-events.mjs';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { addCenter, checkPassword, digest, hashPassword, openStore, token } from './store.mjs';
@@ -27,17 +31,21 @@ function reply(res,status,title,body) {
 }
 function redirect(res,to) { res.writeHead(303,{Location:to}); res.end(); }
 const notFound = res=>reply(res,404,'Page not found','');
-async function readForm(req) {
-  if (!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')) throw new Error('Invalid form encoding.');
+async function readBody(req,limit) {
   let size=0;
   const chunks=[];
   for await (const chunk of req) {
     size += chunk.length;
-    if (size>32768) throw new Error('Form is too large.');
+    if (size>limit) throw new Error('Form is too large.');
     chunks.push(chunk);
   }
-  return new URLSearchParams(Buffer.concat(chunks).toString());
+  return Buffer.concat(chunks);
 }
+async function readForm(req) {
+  if (!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')) throw new Error('Invalid form encoding.');
+  return new URLSearchParams((await readBody(req,131072)).toString());
+}
+const marketing=marketingUi(db,{e,text,input,select,formStart,list,reply,redirect,notFound,projectNav});
 function limited(req,scope,limit) {
   const now=Date.now();
   for (const [key,value] of loginAttempts) if (value.until<now) loginAttempts.delete(key);
@@ -62,6 +70,12 @@ async function main(req,res) {
   // no-referrer can make browsers send Origin: null for a same-origin form POST.
   res.setHeader('Referrer-Policy','same-origin');
   const posting=req.method==='POST';
+  if (posting && route==='/events/mail') {
+    if (!req.headers['content-type']?.startsWith('application/json')) return reply(res,415,'Unsupported format','');
+    const accepted=receiveProviderEvent(db,await readBody(req,16384),req.headers['x-cms-signature'],process.env.CMS_EVENT_SECRET);
+    res.writeHead(accepted?204:403);
+    return res.end();
+  }
   if (posting && req.headers.origin!==origin) return reply(res,403,'Invalid form origin','');
   if (!posting && req.method!=='GET') return reply(res,405,'Method unavailable','');
   if (!posting && route==='/healthz') {
@@ -77,8 +91,13 @@ async function main(req,res) {
     const key=db.prepare('SELECT project,owner FROM opt_out WHERE token_hash=?').get(digest(unsubscribe[1]));
     if (!key) return notFound(res);
     if (!posting) return reply(res,200,'Unsubscribe from email',formStart(route)+'<button>Stop email</button></form>');
-    db.prepare('UPDATE owners SET suppressed=1 WHERE project=? AND id=?').run(key.project,key.owner);
-    db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(key.project,key.owner);
+    transact(db,()=>{
+      const mail=db.prepare('SELECT mail FROM marketing_unsubscribe_links WHERE token_hash=?').get(digest(unsubscribe[1]));
+      if (mail) recordMailEvent(db,key.project,mail.mail,'unsubscribed','subscription link',digest(unsubscribe[1]));
+      else if (!db.prepare('SELECT suppressed FROM owners WHERE project=? AND id=?').get(key.project,key.owner).suppressed)
+        recordConsent(db,key.project,key.owner,'unsubscribe','subscription link');
+      db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(key.project,key.owner);
+    });
     return reply(res,200,'Unsubscribed','<p>This contact will receive no further workflow emails from this project.</p>');
   }
   if (route==='/login') {
@@ -97,6 +116,11 @@ async function main(req,res) {
     return redirect(res,memberships.length===1?'/p/'+memberships[0].project+'/centers':'/');
   }
 
+  const lead=route.match(/^\/lead\/([a-z0-9_-]+)\/([a-z0-9-]+)(\/embed)?$/);
+  if (lead) {
+    if (posting&&limited(req,'inquiry:'+lead[1],45)) return reply(res,429,'Try again later','');
+    return marketing.publicForm(res,url,lead[1],lead[2],Boolean(lead[3]),posting?await readForm(req):null);
+  }
   const publicClaim=route.match(/^\/directory\/([a-z0-9_-]+)(?:\/(\d+))?$/);
   if (publicClaim) {
     const [,project,id]=publicClaim;
@@ -129,6 +153,15 @@ async function main(req,res) {
     const projects=db.prepare(`SELECT p.* FROM projects p JOIN memberships m ON m.project=p.slug WHERE m.email=? ORDER BY p.name`).all(session.email);
     return reply(res,200,'Your projects',list(projects.map(p=>`<a href="/p/${p.slug}/centers">${e(p.name)}</a>`))+
       formStart('/logout',session.csrf)+'<button>Sign out</button></form>');
+  }
+  const extension=route.match(/^\/p\/([a-z0-9_-]+)\/(audiences|forms|campaigns|automations|deals)$/);
+  if (extension) {
+    const [,project,section]=extension;
+    if (!db.prepare('SELECT 1 FROM memberships WHERE email=? AND project=?').get(session.email,project)) return notFound(res);
+    if (!posting) return marketing.render(res,url,project,section,session);
+    const form=await readForm(req);
+    if (!csrfOk(form,session)) return reply(res,403,'Invalid form','');
+    return marketing.change(res,project,section,session,form);
   }
   const match=route.match(/^\/p\/([a-z0-9_-]+)\/(centers|workflows|contacts|pipeline)(?:\/(\d+|new))?(?:\/([a-z]+))?$/);
   if (!match) return notFound(res);
@@ -163,7 +196,9 @@ async function main(req,res) {
 function projectNav(project) {
   const prefix='/p/'+project;
   return `<nav aria-label="Project"><a href="${prefix}/centers">Centers</a> · <a href="${prefix}/contacts">Contacts</a> ·
-    <a href="${prefix}/pipeline">Opportunities</a> · <a href="${prefix}/workflows">Workflows</a></nav>`;
+    <a href="${prefix}/deals">Deal board</a> · <a href="${prefix}/workflows">Workflows</a> ·
+    <a href="${prefix}/audiences">Audiences</a> · <a href="${prefix}/forms">Forms</a> · <a href="${prefix}/campaigns">Campaigns</a> ·
+    <a href="${prefix}/automations">Automations</a></nav>`;
 }
 
 function relatedRecords(res,url,project,section) {
@@ -182,7 +217,9 @@ function relatedRecords(res,url,project,section) {
       ORDER BY o.name,o.id LIMIT 51 OFFSET ?`).all(project,query,offset).map(row=>{
       const centers=db.prepare(`SELECT c.id,c.name FROM centers c JOIN center_owners link ON link.center=c.id AND link.project=c.project
         WHERE c.project=? AND link.owner=? ORDER BY c.name`).all(project,row.id);
-      return `${e(row.name)} · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
+      const properties=db.prepare('SELECT kind,name,value FROM contact_properties WHERE project=? AND owner=? ORDER BY kind,name').all(project,row.id);
+      return `${e(row.name)} <small>· Contact #${row.id}</small> · ${e(row.email||row.phone||'No contact method')} ${row.verified_at?' · Verified':''}${row.suppressed?' · Suppressed':''}
+        ${properties.length?`<br><small>${properties.map(item=>e(item.kind+' · '+item.name+(item.kind==='field'?' = '+item.value:''))).join(' | ')}</small>`:''}
         <br><small>${centers.map(c=>`<a href="${prefix}/centers/${c.id}">${e(c.name)}</a>`).join(' · ')}</small>`;
     }) :
     db.prepare(`SELECT o.center,o.kind,o.stage,o.notes,c.name,c.city,c.region FROM opportunities o
@@ -231,7 +268,7 @@ function centerPage(res,project,id,csrf) {
     `<input type="hidden" name="kind" value="${kind}"><label>Stage<select name="stage">${stages.map(stage=>`<option${current?.stage===stage?' selected':''}>${stage}</option>`).join('')}</select></label>
       <label>Notes<textarea name="notes">${e(current?.notes)}</textarea></label><button>Save</button></form>`;
   }).join('');
-  return reply(res,200,row.name,`<p><a href="/p/${project}/centers">Laundry Centers</a></p><p>${e([row.street,row.city,row.region,row.postal].join(', '))}</p>
+  return reply(res,200,row.name,`${projectNav(project)}<p>${e([row.street,row.city,row.region,row.postal].join(', '))}</p>
     <p>${e(row.phone)} ${e(row.website)}</p><h2>Services</h2>`+list(query('services').map(s=>e(s.service)))+
     start('service')+input('Additional service','name')+'<button>Add service</button></form>'+
     '<h2>People and ownership</h2>'+list(owners.map(o=>e([o.name,o.role,o.email,o.phone,o.source].filter(Boolean).join(' · '))+
@@ -270,15 +307,16 @@ function changeCenter(res,project,id,action,f,session) {
       db.exec('COMMIT');
     } catch(error) { db.exec('ROLLBACK'); throw error; }
   } else if (action==='opportunity'&&['pitch','acquisition'].includes(get('kind'))&&stages.includes(get('stage'))) {
-    db.prepare(`INSERT INTO opportunities(project,center,kind,stage,notes) VALUES(?,?,?,?,?)
-      ON CONFLICT(project,center,kind) DO UPDATE SET stage=excluded.stage,notes=excluded.notes`)
-      .run(project,id,get('kind'),get('stage'),get('notes',4000));
+    transact(db,()=>writeDeal(db,project,id,get('kind'),get('stage'),get('notes',4000),session.email));
   } else if (action==='activity'&&channels.includes(get('channel'))&&['inbound','outbound','internal'].includes(get('direction'))&&get('notes',4000)&&(!owner||linked)) {
     db.prepare('INSERT INTO activities(project,center,owner,channel,direction,body) VALUES(?,?,?,?,?,?)')
       .run(project,id,owner||null,get('channel'),get('direction'),get('notes',4000));
-    if (owner&&get('direction')==='inbound') db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(project,owner);
+    if (owner&&get('direction')==='inbound') {
+      db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(project,owner);
+      stopMail(db,project,owner,'replied');
+    }
   } else if (action==='suppression'&&linked) {
-    db.prepare('UPDATE owners SET suppressed=1 WHERE project=? AND id=?').run(project,owner);
+    transact(db,()=>recordConsent(db,project,owner,'unsubscribe','Operator suppression'));
     db.prepare("UPDATE queue SET state='stopped' WHERE project=? AND owner=? AND state='scheduled'").run(project,owner);
   } else if (action==='claim'&&['verified','declined'].includes(get('state'))&&get('evidence')) {
     const claim=db.prepare("SELECT id,claimant,email FROM claims WHERE project=? AND center=? AND id=? AND state='pending'").get(project,id,get('claim'));
