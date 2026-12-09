@@ -141,7 +141,7 @@ export function registerPaymentSavings(app,{origin,privatePage,protectedWrite,re
   });
   app.get(savingsPath+'/rates',noStore,throttle('rates',120,60),async(req,res)=>res.json({plans:await publicBenchmarks(read)}));
   app.post(savingsPath+'/proposal',noStore,sameOrigin,throttle('proposal',20,900),async(req,res,next)=>{
-    const s=readScenario(req.body);
+    const s=readScenario({...req.body,economics:false});
     if (!s) return res.sendStatus(422);
     const date=chicagoDay();
     const doc=proposalDocument(s,await publicBenchmarks(read,date),date);

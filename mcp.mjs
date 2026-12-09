@@ -1,4 +1,5 @@
 import { model, search } from './catalog.mjs';
+import { acquisitionMcp } from './provider-acquisition-admin.mjs';
 import Ajv from 'ajv';
 import { digest, safeEqual } from './auth.mjs';
 import { query } from './db.mjs';
@@ -19,6 +20,7 @@ const ajv=new Ajv({allErrors:false});
 const registered=new Map([
   ...legacy.map((definition,index)=>({definition,handler:index?args=>model(args.slug):args=>search(args.query),write:false})),
   ...catalogTools,
+  ...acquisitionMcp,
   ...marketplaceTools.map(entry=>entry.definition.name==='find_laundry_services'?
     {...entry,visible:permission=>Boolean(permission.marketActor||permission.workspace)}:entry),
   ...workspaceMcpTools(),

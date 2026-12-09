@@ -27,6 +27,7 @@ export function calculator({embedded,origin}) {
         <section class="panel"><h2>Business and card sales</h2>
           <label>Business activity<select name="activity">${options(activities)}</select></label>
           ${grid(['machines','locations','sales'],['machines','locations','sales'])}
+          <label>Monthly card sales per machine <input type="number" name="salesPerMachine" min="0" step="0.01"></label>
           <label>Calculate using<select name="basis"><option value="ticket">Average transaction value</option><option value="count">Monthly transaction count</option></select></label>
           ${grid(['ticket','count'],['ticket'])}
           <label class="check-row"><input type="checkbox" name="distributed"> Use my card and ticket-size mix</label>
@@ -58,10 +59,6 @@ export function calculator({embedded,origin}) {
             ${grid(['proposedPercent','proposedFixed','markupPercent','markupFixed','proposedTerminal','proposedConnectivity',
               'proposedLease','proposedGateway','proposedOther'],['markupPercent'])}
             <label class="check-row"><input type="checkbox" name="confirmProposal"> I entered the fees and switching costs for this scenario</label>
-            <details><summary>LaundroCat revenue assumptions</summary>
-              <p>Enter the share of markup that would be payable and estimated servicing costs. Use terms from your proposal.</p>
-              <label class="check-row"><input type="checkbox" name="economics"> Include my revenue and servicing assumptions</label>
-              ${grid(['retained','servicing'])}</details>
           </div></section>
         <details class="panel"><summary>Provider fee event counts</summary>
           ${grid(['authorizations','settlements','refunds','disputes'])}</details>

@@ -37,7 +37,7 @@ function dashboard(providers,input,scenario,results,invalid,user) {
   const costOnly = results.filter(row=>row.cost!==null && row.payout===null);
   const rest = results.filter(row=>row.cost===null);
   const rows = [...ranked,...costOnly,...rest];
-  return `<section class="section">${back}<h1>Payment partnerships</h1><p><a href="/catalog/payments/requests">Review rate requests</a> · <a href="/payment-savings">Public savings calculator</a></p>
+  return `<section class="section">${back}<h1>Payment partnerships</h1><p><a href="/catalog/payments/acquisition">Partnership acquisition</a> · <a href="/catalog/payments/requests">Review rate requests</a> · <a href="/payment-savings">Public savings calculator</a></p>
     <p>Research, qualify and compare payment providers for commercial laundry.</p>
     <h2>Provider research queue</h2>
     ${table(['Priority','Provider','Evaluation focus','Qualification','Open topics','Next review'],providers.map(p=>[

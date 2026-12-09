@@ -42,14 +42,18 @@ add.addEventListener('click',()=>{appendMix('credit',0,4);render();});
 
 function inputValues() {
   const raw={activity:get('activity').value,basis:get('basis').value,distributed:get('distributed').checked,
-    manual:get('manual').checked&&get('confirmProposal').checked,economics:get('economics').checked,quoteType:get('quoteType').value};
-  for (const key of Object.keys(assumptions)) raw[key]=get(key).value;
+    manual:get('manual').checked&&get('confirmProposal').checked,economics:false,quoteType:get('quoteType').value};
+  for (const key of Object.keys(assumptions)) raw[key]=get(key)?.value??assumptions[key][1];
   raw.mix=[...mix.children].map(row=>({
     card:row.querySelector('[data-card]').value,share:row.querySelector('[data-share]').value,ticket:row.querySelector('[data-ticket]').value,
     ...Object.fromEntries([...row.querySelectorAll('[data-tier-fee]')].map(field=>[field.dataset.tierFee,field.value]))
   }));
   return raw;
 }
+
+get('salesPerMachine').addEventListener('input', event => {
+  if (Number(get('machines').value)>0) get('sales').value=(Number(event.target.value)*Number(get('machines').value)).toFixed(2);
+});
 
 function chart(entries,title,metric) {
   const wrapper=node('div',null,'savings-chart');
@@ -102,6 +106,9 @@ function evidence(block,plan) {
 
 function render() {
   const raw=inputValues();
+  if (document.activeElement!==get('salesPerMachine')) {
+    get('salesPerMachine').value=Number(raw.machines)>0 && Number(raw.sales)>0 ? (raw.sales/raw.machines).toFixed(2) : '';
+  }
   const useTickets=raw.basis==='ticket';
   get('ticket').readOnly=!useTickets||raw.distributed;
   get('count').readOnly=useTickets;

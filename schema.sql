@@ -1027,3 +1027,77 @@ CREATE TABLE IF NOT EXISTS customer_mcp_keys (
  approved_minor BIGINT UNSIGNED NULL, expires_at DATETIME NOT NULL,
  UNIQUE(resource_kind,resource_id), INDEX(expires_at)
 );
+
+CREATE TABLE IF NOT EXISTS payment_acquisition_pipeline (
+ provider_id INT PRIMARY KEY, campaign VARCHAR(65) NOT NULL, priority TINYINT UNSIGNED NOT NULL,
+ state VARCHAR(40) NOT NULL DEFAULT 'discovered', route VARCHAR(700) NOT NULL,
+ recipient VARCHAR(254) NULL, verified_on DATE NOT NULL, blocked_reason VARCHAR(500) NULL,
+ suppress_followup BOOLEAN NOT NULL DEFAULT FALSE, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(provider_id) REFERENCES payment_providers(id)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_correspondence (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL,
+ direction ENUM('outbound','inbound','failure') NOT NULL,
+ message_id VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+ in_reply_to VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NULL, contact VARCHAR(254) NOT NULL,
+ subject VARCHAR(260) NOT NULL, transport_status VARCHAR(35) NOT NULL,
+ secure_file VARCHAR(130) NULL, received_at DATETIME NOT NULL,
+ FOREIGN KEY(provider_id) REFERENCES payment_providers(id), INDEX(provider_id,received_at)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_documents (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, correspondence_id BIGINT NULL,
+ source_id INT NULL, title VARCHAR(180) NOT NULL, kind VARCHAR(40) NOT NULL,
+ sha256 CHAR(64) NULL, scan_status VARCHAR(30) NOT NULL, secure_file VARCHAR(130) NULL,
+ observed_on DATE NOT NULL, effective_from DATE NULL, effective_to DATE NULL,
+ UNIQUE(correspondence_id,sha256), FOREIGN KEY(provider_id) REFERENCES payment_providers(id),
+ FOREIGN KEY(correspondence_id) REFERENCES payment_provider_correspondence(id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_requirements (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, correspondence_id BIGINT NULL,
+ topic VARCHAR(60) NOT NULL, reason VARCHAR(600) NOT NULL,
+ state ENUM('open','provided_securely','dismissed') NOT NULL DEFAULT 'open',
+ UNIQUE(provider_id,correspondence_id,topic), FOREIGN KEY(provider_id) REFERENCES payment_providers(id),
+ FOREIGN KEY(correspondence_id) REFERENCES payment_provider_correspondence(id)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_followups (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, campaign VARCHAR(65) NOT NULL,
+ milestone SMALLINT UNSIGNED NOT NULL, due_on DATE NOT NULL,
+ state ENUM('queued','sending','sent','stopped','needs_review','failed') NOT NULL DEFAULT 'queued',
+ draft TEXT NULL, message_id VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NULL,
+ UNIQUE(provider_id,campaign,milestone), FOREIGN KEY(provider_id) REFERENCES payment_providers(id), INDEX(state,due_on)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_notifications (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, correspondence_id BIGINT NOT NULL,
+ event_type VARCHAR(65) NOT NULL, summary VARCHAR(700) NOT NULL, notified_at DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(correspondence_id,event_type), FOREIGN KEY(provider_id) REFERENCES payment_providers(id),
+ FOREIGN KEY(correspondence_id) REFERENCES payment_provider_correspondence(id)
+);
+CREATE TABLE IF NOT EXISTS payment_provider_review_items (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, correspondence_id BIGINT NOT NULL,
+ kind VARCHAR(50) NOT NULL, excerpt VARCHAR(900) NOT NULL, status ENUM('needs_review','recorded','dismissed') NOT NULL DEFAULT 'needs_review',
+ observed_on DATE NOT NULL, effective_from DATE NULL, UNIQUE(correspondence_id,kind),
+ FOREIGN KEY(provider_id) REFERENCES payment_providers(id), FOREIGN KEY(correspondence_id) REFERENCES payment_provider_correspondence(id)
+);
+CREATE TABLE IF NOT EXISTS payment_partner_commissions (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, source_id INT NOT NULL, category VARCHAR(40) NOT NULL,
+ unit ENUM('percent','usd') NOT NULL, amount DECIMAL(14,4) NOT NULL, terms VARCHAR(1000) NOT NULL,
+ effective_from DATE NULL, effective_to DATE NULL, FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_hardware_compatibility (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, hardware_id INT NOT NULL, source_id INT NOT NULL,
+ equipment VARCHAR(180) NOT NULL, interface VARCHAR(60) NOT NULL, details VARCHAR(800) NOT NULL, effective_from DATE NULL,
+ FOREIGN KEY(provider_id,hardware_id) REFERENCES payment_hardware(provider_id,id),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_api_capabilities (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, provider_id INT NOT NULL, source_id INT NOT NULL,
+ capability VARCHAR(70) NOT NULL, status ENUM('documented','sandbox','approved','unknown') NOT NULL,
+ details VARCHAR(800) NOT NULL, effective_from DATE NULL, UNIQUE(provider_id,capability),
+ FOREIGN KEY(provider_id,source_id) REFERENCES payment_research_sources(provider_id,id)
+);
+CREATE TABLE IF NOT EXISTS payment_acquisition_runs (
+ id BIGINT PRIMARY KEY AUTO_INCREMENT, started_at DATETIME NOT NULL, completed_at DATETIME NULL,
+ status ENUM('running','success','failed') NOT NULL, detail VARCHAR(250) NULL
+);
