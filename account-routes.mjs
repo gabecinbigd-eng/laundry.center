@@ -50,6 +50,7 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
   });
 
   app.get('/account/security',privatePage,async (req,res) => {
+    res.set('Referrer-Policy','same-origin');
     const [user] = await query('SELECT totp_secret FROM users WHERE id=?',[req.user.id]);
     page(res,'Account security',
       (req.user.email_verified_at ? '<p>Email verified.</p>' :
@@ -121,6 +122,7 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
   });
 
   app.get('/account/mfa',async (req,res) => {
+    res.set('Referrer-Policy','same-origin');
     if (!await accountToken(challenge(req),'mfa')) return res.redirect(303,'/login');
     return page(res,'Enter your authenticator code',form('/account/mfa',otp,'Sign in'));
   });
@@ -142,8 +144,11 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
         [digest(session),user.id,org,random()],db);
       return {session,next};
     });
-    if (!result) return page(res,'Enter your authenticator code',
-      '<p role="alert">The code was invalid or already used.</p>'+form('/account/mfa',otp,'Sign in'),422);
+    if (!result) {
+      res.set('Referrer-Policy','same-origin');
+      return page(res,'Enter your authenticator code',
+        '<p role="alert">The code was invalid or already used.</p>'+form('/account/mfa',otp,'Sign in'),422);
+    }
     res.clearCookie('lc_mfa',cookie);
     return startSession(res,null,null,nextPage(result.next),result.session);
   });
