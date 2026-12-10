@@ -1101,3 +1101,20 @@ CREATE TABLE IF NOT EXISTS payment_acquisition_runs (
  id BIGINT PRIMARY KEY AUTO_INCREMENT, started_at DATETIME NOT NULL, completed_at DATETIME NULL,
  status ENUM('running','success','failed') NOT NULL, detail VARCHAR(250) NULL
 );
+
+CREATE TABLE IF NOT EXISTS user_social_identities (
+ user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ provider ENUM('google','linkedin','apple') NOT NULL,
+ client_id VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ subject_id VARBINARY(255) NOT NULL,
+ provider_email VARCHAR(254),
+ linked_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(user_id,provider), UNIQUE(provider,client_id,subject_id)
+);
+CREATE TABLE IF NOT EXISTS social_signin_states (
+ state_hash CHAR(64) PRIMARY KEY, browser_hash CHAR(64) NOT NULL,
+ provider ENUM('google','linkedin','apple') NOT NULL,
+ nonce CHAR(64) NOT NULL, verifier CHAR(64) NOT NULL,
+ callback_url VARCHAR(255) NOT NULL, next_path VARCHAR(200) NOT NULL,
+ session_hash CHAR(64), expires_at DATETIME NOT NULL, INDEX(expires_at)
+);

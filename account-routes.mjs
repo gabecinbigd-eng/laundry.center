@@ -40,7 +40,7 @@ async function consume(code,purpose,work) {
 export const mfaChallenge = (user,next,db) =>
   issueAccountToken(user.id,'mfa',300,JSON.stringify([user.org_id,next]),db);
 
-export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedWrite,startSession}) {
+export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedWrite,startSession,social}) {
   const sameOrigin = (req,res,next) => req.headers.origin === origin ? next() : res.sendStatus(403);
   const limited = (req,action,max=20) => withinLimit('account:'+action+':'+req.ip,max,900);
   const challenge = req => req.headers.cookie?.match(/(?:^|;\s*)lc_mfa=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -57,7 +57,8 @@ export function registerAccountRoutes(app, {origin,cookie,privatePage,protectedW
       `<h2>Authenticator app</h2><p>${user.totp_secret?'Two-factor authentication is enabled.':'Add a time-based code to your sign-in.'}</p>` +
       (totpConfigured() ? form(user.totp_secret?'/account/mfa/disable':'/account/mfa/setup',
         hidden('csrf',req.user.csrf)+password+(user.totp_secret?otp:''),user.totp_secret?'Disable MFA':'Set up MFA') :
-        '<p>Authenticator setup is currently unavailable.</p>'));
+        '<p>Authenticator setup is currently unavailable.</p>')+
+      (social?await social.security(req.user,Boolean(user.totp_secret),req.query.social):''));
   });
 
   app.post('/account/verify',sameOrigin,protectedWrite,async (req,res) => {

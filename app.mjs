@@ -1,3 +1,4 @@
+import { registerSocialSignIn } from './social-signin.mjs';
 import { createServer } from 'node:http';
 import express from 'express';
 import { fileURLToPath } from 'node:url';
@@ -137,7 +138,8 @@ function createApplication(origin) {
   registerMachineSupport(app,{origin,privatePage,protectedWrite});
   registerStoreScorecard(app,{origin,privatePage,protectedWrite});
   registerBillingRoutes(app,{origin,privatePage,protectedWrite});
-  registerAccountRoutes(app,{origin,cookie,privatePage,protectedWrite,startSession});
+  const social = registerSocialSignIn(app,{origin,cookie,privatePage,protectedWrite,startSession});
+  registerAccountRoutes(app,{origin,cookie,privatePage,protectedWrite,startSession,social});
 
   app.get('/signup', (req,res) => {
     res.set({ 'Cache-Control':'no-store','X-Robots-Tag':'noindex' });
@@ -254,7 +256,8 @@ function createApplication(origin) {
   });
   app.get('/login', (req, res) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
-    res.page('Sign in', view.login('', input(req.query.next, 170)));
+    const next=input(req.query.next,170);
+    res.page('Sign in', view.login('',next,social.buttons(next)));
   });
   app.post('/login', async (req, res) => {
     if (req.headers.origin !== origin) return res.sendStatus(403);
@@ -264,12 +267,12 @@ function createApplication(origin) {
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
     if (password.length > 512) return res.sendStatus(400);
     if (!(await withinLimit('login:ip:' + req.ip, 60, 900)) || !(await withinLimit('login:email:' + email, 8, 900))) {
-      return res.status(429).page('Sign in', view.login('Too many attempts. Try again later.', next));
+      return res.status(429).page('Sign in', view.login('Too many attempts. Try again later.', next,social.buttons(next)));
     }
     const [user] = await query(`SELECT u.id,u.password_hash,u.account_status,m.org_id FROM users u
       JOIN memberships m ON m.user_id=u.id WHERE u.email=? ORDER BY m.org_id LIMIT 1`, [email]);
     const hash = passwordHash(password, user?.password_hash.split(':')[0] || 'unused');
-    if (!safeEqual(hash,user?.password_hash) || !userMaySignIn(user)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next));
+    if (!safeEqual(hash,user?.password_hash) || !userMaySignIn(user)) return res.status(401).page('Sign in', view.login('Email or password is incorrect.', next,social.buttons(next)));
     const login = await transaction(async db => {
       const [locked] = await query('SELECT password_hash,totp_secret,account_status FROM users WHERE id=? FOR UPDATE',[user.id],db);
       if (!userMaySignIn(locked) || locked.password_hash!==user.password_hash) return null;
@@ -279,7 +282,7 @@ function createApplication(origin) {
         [digest(token),user.id,user.org_id,random()],db);
       return {token};
     });
-    if (!login) return res.status(401).page('Sign in',view.login('Sign in again.',next));
+    if (!login) return res.status(401).page('Sign in',view.login('Sign in again.',next,social.buttons(next)));
     if (login.challenge) return res.cookie('lc_mfa',login.challenge,{...cookie,maxAge:300000}).redirect(303,'/account/mfa');
     return startSession(res,null,null,next,login.token);
   });
