@@ -50,8 +50,15 @@ export function registerSocialSignIn(app,{origin,cookie,privatePage,protectedWri
     await query(`INSERT INTO social_signin_states(state_hash,browser_hash,provider,nonce,verifier,callback_url,next_path,session_hash,expires_at)
       VALUES(?,?,?,?,?,?,?,?,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 10 MINUTE))`,
       [digest(state),digest(browser),settings.provider,nonce,verifier,callback,nextPage(next),sessionHash]);
-    return res.cookie('lc_social',browser,{...browserOptions(settings),maxAge:600000})
-      .redirect(303,authorizationUrl(settings,state,nonce,verifier,callback));
+    const target=authorizationUrl(settings,state,nonce,verifier,callback);
+    res.cookie('lc_social',browser,{...browserOptions(settings),maxAge:600000});
+    if (!sessionHash) return res.redirect(303,target);
+    // Chrome can apply form-action to a POST's redirect chain. Commit a same-origin page first.
+    return res.page('Continue to '+settings.name,
+      '<section class="section narrow"><h1>Continue to '+settings.name+'</h1>'+
+      '<p>Authorize Laundry Center to use your '+settings.name+' account to sign in.</p>'+
+      '<a class="button" data-social-handoff href="'+escape(target)+'">Continue to '+settings.name+'</a>'+
+      '<script src="/social-handoff.js" defer></script></section>');
   }
   async function reauthenticate(req,db) {
     const [user]=await query('SELECT password_hash,account_status,totp_secret,totp_counter FROM users WHERE id=? FOR UPDATE',[req.user.id],db);
