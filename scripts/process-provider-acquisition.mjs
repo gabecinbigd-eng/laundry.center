@@ -1,3 +1,4 @@
+import { publicOrigin } from '../public-origin.mjs';
 import { createCipheriv, createHash, randomBytes } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -167,9 +168,9 @@ async function notify() {
     GROUP BY n.correspondence_id,n.provider_id,p.name,p.slug ORDER BY n.correspondence_id LIMIT 40`);
   for (const item of notices) {
     const outcome = send({ slug: item.slug, recipient: process.env.PROVIDER_NOTIFY_TO || mailbox,
-      campaign: campaign + ':notification:' + item.correspondence_id, source: 'https://laundrocat.4dfw.biz/catalog/payments/acquisition',
+      campaign: campaign + ':notification:' + item.correspondence_id, source: publicOrigin()+'/catalog/payments/acquisition',
       subject: 'LaundroCat partnership update: ' + item.name,
-      body: `Review ${item.name}: ${item.events}.\n\nNext step: verify the correspondence and any terms or requests in the admin portal.\nhttps://laundrocat.4dfw.biz/catalog/payments/acquisition/${item.provider_id}` });
+      body: `Review ${item.name}: ${item.events}.\n\nNext step: verify the correspondence and any terms or requests in the admin portal.\n${publicOrigin()}/catalog/payments/acquisition/${item.provider_id}` });
     if (outcome?.status === 'accepted') await query('UPDATE payment_provider_notifications SET notified_at=UTC_TIMESTAMP() WHERE correspondence_id=?', [item.correspondence_id]);
   }
 }

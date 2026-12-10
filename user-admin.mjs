@@ -1,3 +1,4 @@
+import { publicOrigin } from './public-origin.mjs';
 import { random, digest } from './auth.mjs';
 import { query, transaction } from './db.mjs';
 import { accountRoles, teamRoles, canManageUsers, permitsStaffSeat } from './permissions.mjs';
@@ -249,7 +250,7 @@ export function registerUserAdmin(app,privatePage,protectedWrite) {
       return 201;
     });
     if (result!==201) return bad(res,result,result===409?'Check the existing membership or available paid staff seats.':'Check your role and the selected locations.');
-    const link=new URL('/workspace/invite/'+code,process.env.PUBLIC_URL||'http://localhost:3000').href;
+    const link=new URL('/workspace/invite/'+code,publicOrigin()).href;
     const sent=await sendAccountMail(email,'LaundroCat workspace invitation',
       'Hello '+name+',\n\nSign in or create an account with this email address, then accept your invitation within seven days:\n'+link);
     res.set('Referrer-Policy','no-referrer');

@@ -1,3 +1,4 @@
+import { canonicalRedirect,laundryOrigin,legacyOrigin,publicOrigin } from './public-origin.mjs';
 import { termsPage,privacyPage } from './legal-pages.mjs';
 import { registerSocialSignIn } from './social-signin.mjs';
 import { createServer } from 'node:http';
@@ -48,8 +49,8 @@ import { estimateValuation, readValuation } from './valuation.mjs';
 import { valuationPage } from './valuation-views.mjs';
 import { valuationPdf } from './valuation-pdf.mjs';
 
-const primaryOrigin = new URL(process.env.PUBLIC_URL || 'http://localhost:3000').origin;
 const production = process.env.NODE_ENV === 'production';
+const primaryOrigin = publicOrigin();
 if (production && !primaryOrigin.startsWith('https://')) throw new Error('PUBLIC_URL must use HTTPS in production.');
 const configuredBrand = process.env.BRAND_NAME;
 const brand = configuredBrand && configuredBrand !== 'LaundroCat' ? configuredBrand : 'Laundry Center';
@@ -561,14 +562,18 @@ function createApplication(origin) {
 }
 
 const app = createApplication(primaryOrigin);
-const newDomain = 'https://laundry.center';
-const newDomainApp = production && primaryOrigin === 'https://laundrocat.4dfw.biz'
-  ? createApplication(newDomain) : null;
+const legacyApp = production && primaryOrigin === laundryOrigin
+  ? createApplication(legacyOrigin) : null;
 
 export default app;
 createServer((req, res) => {
   const host = req.headers.host?.toLowerCase();
-  const appForHost = newDomainApp && (host === 'laundry.center' || host === 'laundry.center:443')
-    ? newDomainApp : app;
+  const target=production&&canonicalRedirect(host,req.method,req.url,primaryOrigin);
+  if (target) {
+    res.writeHead(308,{Location:target});
+    return res.end();
+  }
+  const appForHost = legacyApp && (host === 'laundrocat.4dfw.biz' || host === 'laundrocat.4dfw.biz:443')
+    ? legacyApp : app;
   appForHost(req, res);
 }).listen(process.env.PORT || 3000, process.env.BIND_HOST || '127.0.0.1');
