@@ -16,6 +16,8 @@ Apply the additive schema with `npm run migrate` after backing up MariaDB. Store
 
 For Google, you can also install the downloaded Web client JSON outside the document root with mode 0600. On the production cPanel account, the default is `~/private/laundrocat-auth/google-client.json`. Override the path with `AUTH_GOOGLE_CONFIG_FILE`. Explicit Google client ID and secret settings take precedence as a pair.
 
+LinkedIn also accepts a private JSON file with `client_id` and `client_secret` fields. Its default production path is `~/private/laundrocat-auth/linkedin-client.json`; use `AUTH_LINKEDIN_CONFIG_FILE` to override it.
+
 Provider client IDs must be the ones issued to the configured app. Keep the Apple key file outside the document root and repository. When the Apple key and Team ID are configured, the app signs short-lived Apple client secrets on demand. If reusing a provider app, register the new redirect URI first and verify that the app's provider policy allows both sites. Provider subject identifiers can be app-specific, so users connect separately in Laundry Center.
 
 After restarting, test each enabled provider with a password-backed account. Verify connect, sign-out, provider sign-in, MFA, rejection of an unconnected identity, and disconnect. Remote provider registration and live sign-in were not part of the local test fixtures.
