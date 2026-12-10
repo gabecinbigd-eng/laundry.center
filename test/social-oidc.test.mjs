@@ -57,3 +57,33 @@ test('token exchange is pinned to provider endpoints and sends only the code bou
   assert.equal(calls[0][1].body.get('redirect_uri'),'https://laundry.center/account/social/google/callback');
   assert.equal(calls[0][1].body.get('code_verifier'),'pkce');
 });
+
+test('Apple key configuration signs a short-lived ES256 client secret and uses the registered callback',async t=>{
+  const {mkdtempSync,writeFileSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const {verify}=await import('node:crypto');
+  const dir=mkdtempSync(join(tmpdir(),'laundry-apple-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const pair=generateKeyPairSync('ec',{namedCurve:'prime256v1'});
+  const path=join(dir,'test.p8');
+  writeFileSync(path,pair.privateKey.export({format:'pem',type:'pkcs8'}),{mode:0o600});
+  const settings=socialConfig('apple',{AUTH_APPLE_CLIENT_ID:'center.laundry.web',AUTH_APPLE_KEY_FILE:path,
+    AUTH_APPLE_TEAM_ID:'ABCDE12345',AUTH_APPLE_KEY_ID:'ABCDE67890'});
+  const callback='https://laundry.center/account/social/apple/callback';
+  const result=await exchangeIdentity(settings,{callback_url:callback,nonce:'nonce'},'test-code',async(url,options)=>{
+    if (url===settings.keys) return Response.json({keys:[jwk]});
+    assert.equal(url,'https://appleid.apple.com/auth/token');
+    assert.equal(options.body.get('redirect_uri'),callback);
+    const [header,payload,signature]=options.body.get('client_secret').split('.');
+    const claims=JSON.parse(Buffer.from(payload,'base64url'));
+    assert.deepEqual(JSON.parse(Buffer.from(header,'base64url')),{alg:'ES256',kid:'ABCDE67890'});
+    assert.equal(claims.iss,'ABCDE12345');
+    assert.equal(claims.sub,'center.laundry.web');
+    assert.equal(claims.aud,'https://appleid.apple.com');
+    assert.equal(claims.exp-claims.iat,600);
+    assert.ok(verify('sha256',Buffer.from(header+'.'+payload),{key:pair.publicKey,dsaEncoding:'ieee-p1363'},Buffer.from(signature,'base64url')));
+    return Response.json({id_token:token({iss:'https://appleid.apple.com',aud:'center.laundry.web'})});
+  });
+  assert.equal(result.subject,'provider-subject');
+});

@@ -18,6 +18,8 @@ For Google, you can also install the downloaded Web client JSON outside the docu
 
 LinkedIn also accepts a private JSON file with `client_id` and `client_secret` fields. Its default production path is `~/private/laundrocat-auth/linkedin-client.json`; use `AUTH_LINKEDIN_CONFIG_FILE` to override it.
 
+Apple also supports a private `~/private/laundrocat-auth/apple-client.json` file with `client_id`, `team_id`, and `key_id`. Keep `AuthKey_<key_id>.p8` alongside it with mode 0600. Use `AUTH_APPLE_CONFIG_FILE` to override the JSON location.
+
 Provider client IDs must be the ones issued to the configured app. Keep the Apple key file outside the document root and repository. When the Apple key and Team ID are configured, the app signs short-lived Apple client secrets on demand. If reusing a provider app, register the new redirect URI first and verify that the app's provider policy allows both sites. Provider subject identifiers can be app-specific, so users connect separately in Laundry Center.
 
 After restarting, test each enabled provider with a password-backed account. Verify connect, sign-out, provider sign-in, MFA, rejection of an unconnected identity, and disconnect. Remote provider registration and live sign-in were not part of the local test fixtures.

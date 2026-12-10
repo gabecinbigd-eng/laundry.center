@@ -1,7 +1,7 @@
 import { createHash,createPrivateKey,createPublicKey,sign,verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname,join } from 'node:path';
 
 export const socialProviders={
   google:{name:'Google',authorization:'https://accounts.google.com/o/oauth2/v2/auth',token:'https://oauth2.googleapis.com/token',
@@ -16,7 +16,10 @@ function readClientCredentials(path,provider) {
   try {
     const document=JSON.parse(readFileSync(path,'utf8'));
     const web=provider==='google'?document.web:document;
-    return {client:web?.client_id,secret:web?.client_secret};
+    const appleKey=provider==='apple'&&/^[A-Z0-9]{10}$/.test(document.team_id||'')&&
+      /^[A-Z0-9]{10}$/.test(document.key_id||'')
+      ?{path:join(dirname(path),'AuthKey_'+document.key_id+'.p8'),team:document.team_id,id:document.key_id}:null;
+    return {client:web?.client_id,secret:web?.client_secret,appleKey};
   } catch (error) {
     if (error.code!=='ENOENT') console.error(provider+' OAuth credential file could not be loaded.');
     return {};
@@ -35,13 +38,13 @@ function serverCredentials(provider,prefix) {
 export function socialConfig(provider,env=process.env) {
   if (!Object.hasOwn(socialProviders,provider)) return null;
   const prefix='AUTH_'+provider.toUpperCase();
-  const hosted=['google','linkedin'].includes(provider)&&env===process.env?serverCredentials(provider,prefix):{};
-  const hasExplicit=env[prefix+'_CLIENT_ID']||env[prefix+'_CLIENT_SECRET'];
+  const hosted=env===process.env?serverCredentials(provider,prefix):{};
+  const hasExplicit=env[prefix+'_CLIENT_ID']||env[prefix+'_CLIENT_SECRET']||(provider==='apple'&&env.AUTH_APPLE_KEY_FILE);
   const client=hasExplicit?env[prefix+'_CLIENT_ID']:hosted.client;
   const secret=hasExplicit?env[prefix+'_CLIENT_SECRET']:hosted.secret;
   if (!client||client.length>255||! /^[\x21-\x7e]+$/.test(client)) return null;
   const appleKey=provider==='apple'&&env.AUTH_APPLE_KEY_FILE&&env.AUTH_APPLE_TEAM_ID&&env.AUTH_APPLE_KEY_ID
-    ?{path:env.AUTH_APPLE_KEY_FILE,team:env.AUTH_APPLE_TEAM_ID,id:env.AUTH_APPLE_KEY_ID}:null;
+    ?{path:env.AUTH_APPLE_KEY_FILE,team:env.AUTH_APPLE_TEAM_ID,id:env.AUTH_APPLE_KEY_ID}:hasExplicit?null:hosted.appleKey;
   return secret||appleKey?{...socialProviders[provider],provider,client,secret,appleKey}:null;
 }
 const encoded=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
