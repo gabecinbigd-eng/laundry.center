@@ -1,3 +1,4 @@
+import { termsPage,privacyPage } from './legal-pages.mjs';
 import { registerSocialSignIn } from './social-signin.mjs';
 import { createServer } from 'node:http';
 import express from 'express';
@@ -82,7 +83,7 @@ function createApplication(origin) {
   });
   app.get('/sitemap.xml', async (req, res) => {
     const [equipment,providers]=await Promise.all([allSlugs(),marketSlugs()]);
-    const urls = ['/', '/catalog', '/plans', '/payment-savings', '/laundry-services',
+    const urls = ['/', '/catalog', '/plans', '/payment-savings', '/laundry-services', '/terms', '/privacy',
       ...equipment.map(({slug})=>'/equipment/'+encodeURIComponent(slug)),
       ...providers.map(({slug})=>'/laundry-services/'+encodeURIComponent(slug))];
     res.type('xml').send('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
@@ -99,6 +100,8 @@ function createApplication(origin) {
     res.page = (title, body, path = '') => res.send(view.layout({ title, body, brand, user: req.user, canonical: path && origin + path, maintenance: req.maintenance && maintenanceAlert(req.maintenance) }));
     next();
   });
+  app.get('/terms',(req,res)=>res.page('Terms of Use',termsPage,'/terms'));
+  app.get('/privacy',(req,res)=>res.page('Privacy Policy',privacyPage,'/privacy'));
   const privatePage = (req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
     if (!req.user) return res.redirect(303, '/login');

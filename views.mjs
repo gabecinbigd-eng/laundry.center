@@ -36,7 +36,7 @@ export function layout({ title, body, brand, user, canonical, maintenance }) {
     <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
   </aside>` : ''}${body}</main>
   <footer><div class="wrap"><div class="footer-brand"><strong>${escape(brand)}</strong><span>Practical systems for thriving laundromat owners</span></div>
-  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}${link('/laundry-services','Laundry services')}</div></div></footer></body></html>`;
+  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}${link('/laundry-services','Laundry services')}${link('/terms','Terms of Use')}${link('/privacy','Privacy Policy')}</div></div></footer></body></html>`;
 }
 
 const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">
@@ -402,6 +402,7 @@ export function signup(error='',next='/workspace') {
       <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
       ${nextPage(next).startsWith('/workspace/invite/') ? '<p>Use the email address that received the invitation.</p>' : '<label>Workspace name<input name="organization" maxlength="150" required></label>'}
       <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="512" required></label>
+      <p>By creating an account, you agree to the <a href="/terms">Terms of Use</a> and acknowledge the <a href="/privacy">Privacy Policy</a>.</p>
       <button>Create account</button>
     </form><p>${link('/login?next='+encodeURIComponent(next),'Sign in')}</p></section>`;
 }
