@@ -1,5 +1,7 @@
 import { createHash,createPrivateKey,createPublicKey,sign,verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 
 export const socialProviders={
   google:{name:'Google',authorization:'https://accounts.google.com/o/oauth2/v2/auth',token:'https://oauth2.googleapis.com/token',
@@ -9,10 +11,30 @@ export const socialProviders={
   apple:{name:'Apple',authorization:'https://appleid.apple.com/auth/authorize',token:'https://appleid.apple.com/auth/token',
     keys:'https://appleid.apple.com/auth/keys',issuers:['https://appleid.apple.com'],scope:'email',formPost:true}
 };
+function googleCredentials(path) {
+  if (!path) return {};
+  try {
+    const {web}=JSON.parse(readFileSync(path,'utf8'));
+    return {client:web?.client_id,secret:web?.client_secret};
+  } catch (error) {
+    if (error.code!=='ENOENT') console.error('Google OAuth credential file could not be loaded.');
+    return {};
+  }
+}
+let hostedGoogle;
+function serverGoogleCredentials() {
+  if (!hostedGoogle) hostedGoogle=googleCredentials(process.env.AUTH_GOOGLE_CONFIG_FILE||
+    (process.env.NODE_ENV==='production'?join(homedir(),'private','laundrocat-auth','google-client.json'):null));
+  return hostedGoogle;
+}
+
 export function socialConfig(provider,env=process.env) {
   if (!Object.hasOwn(socialProviders,provider)) return null;
   const prefix='AUTH_'+provider.toUpperCase();
-  const client=env[prefix+'_CLIENT_ID'],secret=env[prefix+'_CLIENT_SECRET'];
+  const google=provider==='google'&&env===process.env?serverGoogleCredentials():{};
+  const hasExplicit=env[prefix+'_CLIENT_ID']||env[prefix+'_CLIENT_SECRET'];
+  const client=hasExplicit?env[prefix+'_CLIENT_ID']:google.client;
+  const secret=hasExplicit?env[prefix+'_CLIENT_SECRET']:google.secret;
   if (!client||client.length>255||! /^[\x21-\x7e]+$/.test(client)) return null;
   const appleKey=provider==='apple'&&env.AUTH_APPLE_KEY_FILE&&env.AUTH_APPLE_TEAM_ID&&env.AUTH_APPLE_KEY_ID
     ?{path:env.AUTH_APPLE_KEY_FILE,team:env.AUTH_APPLE_TEAM_ID,id:env.AUTH_APPLE_KEY_ID}:null;
