@@ -389,10 +389,11 @@ function partsForm(record, user) {
 
 export function login(error = '', next = '/workspace', social = '') {
   return `<section class="section narrow"><p class="eyebrow">Workspace access</p><h1>Sign in</h1>
+  ${social?'<div class="social-login" role="group" aria-label="Sign in with a connected account">'+social+'</div><p class="sign-in-divider">or sign in with email</p>':''}
   <form class="panel stack" method="post" action="/login"><input type="hidden" name="next" value="${nextPage(next)}">${error ? `<p role="alert">${escape(error)}</p>` : ''}
   <label>Email<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
   <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-  <button>Sign in</button></form>${social?'<p>'+social+'</p>':''}<p>${link('/signup?next='+encodeURIComponent(nextPage(next)),'Create an account')} · ${link('/account/reset','Forgot password?')}</p></section>`;
+  <button>Sign in</button></form><p>${link('/signup?next='+encodeURIComponent(nextPage(next)),'Create an account')} · ${link('/account/reset','Forgot password?')}</p></section>`;
 }
 
 export function signup(error='',next='/workspace') {

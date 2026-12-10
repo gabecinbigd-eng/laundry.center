@@ -6,6 +6,11 @@ import { authorizationUrl,exchangeIdentity,socialConfig,socialProviders } from '
 import { userMaySignIn } from './user-subscriptions.mjs';
 import { escape,login,nextPage } from './views.mjs';
 
+const providerIcons = {
+  google: '<path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.89-1.74 2.98-4.3 2.98-7.36Z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.24-2.51c-.9.6-2.05.97-3.38.97-2.6 0-4.81-1.76-5.6-4.13H3.06v2.59A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 13.92A6 6 0 0 1 6.09 12c0-.67.11-1.32.31-1.92V7.49H3.06A10 10 0 0 0 2 12c0 1.61.39 3.14 1.06 4.51Z"/><path fill="#EA4335" d="M12 5.95c1.47 0 2.79.51 3.83 1.51L18.7 4.6A9.63 9.63 0 0 0 12 2a10 10 0 0 0-8.94 5.49l3.34 2.59C7.19 7.71 9.4 5.95 12 5.95Z"/>',
+  linkedin: '<rect width="24" height="24" rx="3" fill="#0A66C2"/><path fill="white" d="M5 9h3v10H5zm1.5-5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10 9h3v1.4c.5-.9 1.5-1.7 3.2-1.7 3.2 0 3.8 2.1 3.8 4.8V19h-3v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v5H10Z"/>',
+  apple: '<path fill="currentColor" d="M17.1 12.3c0-2 1.6-3 1.7-3.1-1-1.5-2.5-1.7-3.1-1.7-1.3-.2-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.6 2.3 2.8 2.3 1.1 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.7-2.2c.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.8-1.1-2.8-3.8ZM14.8 6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/>',
+};
 const root='/account/social';
 const opaque=/^[a-f\d]{64}$/;
 const hidden=(name,value)=>'<input type="hidden" name="'+name+'" value="'+escape(value)+'">';
@@ -21,7 +26,9 @@ export function registerSocialSignIn(app,{origin,cookie,privatePage,protectedWri
   };
   const brands=Object.entries(socialProviders);
   const buttons=next=>brands.filter(([key])=>config(key)).map(([key,{name}])=>
-    '<a class="button outline" href="'+root+'/'+key+'/start?next='+encodeURIComponent(nextPage(next))+'">Sign in with '+name+'</a>').join(' ');
+    '<a class="button outline social-login-button" href="'+root+'/'+key+'/start?next='+encodeURIComponent(nextPage(next))+
+    '"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+providerIcons[key]+
+    '</svg><span>Sign in with '+name+'</span></a>').join('');
   const security=async (user,hasMfa,notice)=>{
     const links=await query('SELECT provider,client_id,subject_id,provider_email FROM user_social_identities WHERE user_id=?',[user.id]);
     return '<h2>Connected sign-in accounts</h2><p>Connect a provider to verify its account ID. Your Laundry Center password remains available.</p>'+
