@@ -5,9 +5,9 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {openWorkflow} from '../agent-workflow.mjs';
-import {run,reserve} from '../scripts/ticket-command.mjs';
+import {run,reserve,transport,route} from '../scripts/ticket-command.mjs';
 import {saveIntake} from '../scripts/ticket-intake.mjs';
-import {readFileSync,statSync} from 'node:fs';
+import {readFileSync,statSync,writeFileSync} from 'node:fs';
 import {choose,windowAt} from '../delivery-window.mjs';
 
 const origin='https://github.com/gabecinbigd-eng/laundry.center.git';
@@ -27,7 +27,7 @@ test('an intake retry reuses one record and changes conflict',t=>{
   const requestId=reserve(dir);
   assert.equal(readFileSync(join(dir,requestId),'utf8'),requestId);
   assert.equal(statSync(join(dir,requestId)).mode&0o077,0);
-  const create=input=>run('create',{requestId,...input},{origin,send});
+  const create=input=>run('create',{requestId,...input},{origin,send,directory:dir});
   assert.throws(()=>saveIntake({requestId,need,role:'owner'},board,db));
   const first=create({need});
   assert.equal(first.state,'Suggested Improvement');
@@ -115,4 +115,42 @@ test('project routes require a user command and preserve duplicate checks',()=>{
   const rows=[3,2,1].map(id=>({id,priority:id===1?2:1,state:'Ready for Development'}));
   assert.equal(choose(rows,null,window).id,2);
   assert.equal(choose(rows,null,windowAt(new Date('2026-12-26T13:00:00Z'))),null);
+});
+test('only reserved normalized records reach fixed SSH and private validation',t=>{
+  const directory=mkdtempSync(join(tmpdir(),'reservation-'));
+  t.after(()=>rmSync(directory,{force:true,recursive:true}));
+  writeFileSync(join(directory,'transport.json'),'["-T","fixture"]',{mode:0o600});
+  let count=0;
+  const requestId=reserve(directory);
+  const send=(cmd,body)=>transport(cmd,body,directory,(file,args,options)=>{
+    count++;
+    assert.equal(file,'/usr/bin/ssh');
+    assert.deepEqual(args,['-T','fixture','cd ~/private/laundry-center-agents/runner && /opt/alt/alt-nodejs24/root/usr/bin/node scripts/ticket-intake.mjs']);
+    assert.deepEqual(options.env,{PATH:'/usr/bin:/bin'});
+    assert.deepEqual(JSON.parse(options.input),{requestId,need:'sample',title:'sample',kind:'ticket'});
+    return '{}';
+  });
+  const create=input=>run('create',{requestId,need:' sample ',...input},{origin,directory,send});
+  assert.throws(()=>create({requestId:'intake-'+'c'.repeat(64)}));
+  for(const need of ['tenant ID 42','account: private','person'+'@example.invalid']) assert.throws(()=>create({need}));
+  assert.equal(count,0);
+  create({});
+  assert.equal(count,1);
+  const parent={id:9,releaseId:'release-nine'};
+  const bug={requestId,kind:'bug',impact:'core',parentId:'LC-9',need:'show detail'};
+  for(const sourceRelease of [undefined,'release-eight'])
+    assert.throws(()=>saveIntake({...bug,sourceRelease},{list:()=>[parent]}),/matching release/);
+});
+test('reject lookalikes and resume any existing work',()=>{
+  for(const name of ['create-ticket','process-tickets']){
+    assert.equal(route('/'+name+' now'),name);
+    assert.equal(route('/'+name),name);
+    for(const text of ['/'+name+'x','/'+name+';','quoted /'+name]) assert.equal(route(text),undefined);
+  }
+  const empty={local:0,remote:0,worktrees:0,open:0,merged:0};
+  for(const key of Object.keys(empty))
+    assert.equal(run('work-check',{...empty,[key]:1},{origin}).result,key==='merged'?'verify':'resume');
+  assert.throws(()=>run('work-check',{local:0},{origin}));
+  for(const state of ['Deferred','Blocked','Closed'])
+    assert.equal(choose([{id:1,state}],null,windowAt(new Date('2026-12-24T13:00:00Z'))),null);
 });

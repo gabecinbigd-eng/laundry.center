@@ -326,3 +326,15 @@ test('ticket processing cannot skip a predecessor or reuse changed evidence',t=>
     step(stage);
   }
 });
+test('ticket release denies individual stale, missing or mismatched controls',t=>{
+  const {store,step}=fixture(t);
+  for(const stage of Object.keys(roles).slice(0,-1)) step(stage);
+  const review=store.read(1);
+  for(const field of ['ci','masterSha','artifact','sha']) assert.throws(()=>releaseCheck(store,1,{...context,[field]:''}));
+  for(const key of Object.keys(review.passes)){
+    const passes={...review.passes};
+    delete passes[key];
+    assert.throws(()=>releaseCheck({read:()=>({...review,passes})},1,context));
+  }
+  assert.throws(()=>releaseCheck({read:()=>({...review,time:Date.now()-3600001})},1,context),/Repeat MASTER/);
+});
