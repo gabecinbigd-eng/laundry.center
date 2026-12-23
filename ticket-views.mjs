@@ -37,9 +37,21 @@ function field(key,optional=false,value=''){
   return `<label>${e(fieldLabel(key))}${optional?' (optional)':''}
     ${short?`<input ${options} value="${e(value)}">`:`<textarea ${options} rows="${key==='need'?4:2}">${e(value)}</textarea>`}</label>`;
 }
+export const signedActions=['screen','mastercheck','monitor'];
+export function signatureForm(user,claim){
+  const {action,ticket,version,fields}=claim;
+  return `<section class="lc-board"><h1>Bruce · LC-${ticket}</h1>
+    <p>Review the evidence for ${e(labels[action])}. Copy the entire request and open Bruce Approvals in your Mac’s Applications folder. Verify the ticket and fields before signing.</p>
+    <label>Review request<textarea readonly rows="9">${e(JSON.stringify(claim))}</textarea></label>
+    <form method="post" action="${base}">
+    ${Object.entries({csrf:user.csrf,request:randomUUID(),action,ticket,version,...fields}).map(([k,v])=>hidden(k,v)).join('')}
+    <label>Paste the signed receipt within four minutes<textarea name="receipt" required rows="5" autocomplete="off"></textarea></label>
+    <button type="submit">Verify and record</button></form><a href="?id=${ticket}">Cancel</a></section>`;
+}
 export function ticketForm(user,action,t,config){
   const create=['suggest','bug'].includes(action);
-  const label=labels[action];
+  const signing=user.bruceSigner && signedActions.includes(action);
+  const label=(signing?'Bruce · ':'')+labels[action];
   let content;
   if(action==='configure'){
     content=`<label>Launch date<input type="date" name="launch" value="${e(config.launch)}"></label>
@@ -54,7 +66,7 @@ export function ticketForm(user,action,t,config){
   const ids=create?'':action==='configure'?hidden('version',config.id):hidden('ticket',t.id)+hidden('version',t.version);
   return `<details class="lc-action"><summary>${e(label)}</summary><form method="post" action="${base}">
     ${hidden('csrf',user.csrf)}${hidden('request',randomUUID())}${hidden('action',action)}${ids}${content}
-    <button type="submit">${create?(action==='bug'?'Create bug':'Create ticket'):'Save'}</button></form></details>`;
+    <button type="submit">${create?(action==='bug'?'Create bug':'Create ticket'):signing?'Prepare for signature':'Save'}</button></form></details>`;
 }
 
 function link(t){
@@ -91,6 +103,7 @@ export function ticketDetail(t,rows,history,role,user,config){
   const handoff={ticket:'LC-'+t.id,version:t.version,state:t.state,status,candidate:t.sha,
     events:data.map(({version,role,action,fields})=>({version,role,action,fields}))};
   const options=choices(role,t.state).filter(a=>a!=='queue' && !(a==='cancel'&&t.impact==='core') && (a!=='changed'||t.author===String(user.id)));
+  if(user.bruceSigner) options.push(...choices('sec',t.state).filter(a=>signedActions.includes(a)));
   const source=t.sourceRelease||t.releaseId;
   return `<p class="eyebrow">LC-${t.id} · ${isBug(t)?'Bug · '+e(t.impact):'Ticket'} · v${t.version}</p>
     <h2>${e(t.title)}</h2><p><strong>${e(status)}</strong> · ${e(assignedTo(t))}

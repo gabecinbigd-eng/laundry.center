@@ -1,5 +1,5 @@
-import {evidenceReader} from './ticket-evidence.mjs';
-import {ticketDetail,ticketForm,ticketList} from './ticket-views.mjs';
+import {evidenceReader,ownerReceipt} from './ticket-evidence.mjs';
+import {signedActions,signatureForm,ticketDetail,ticketForm,ticketList} from './ticket-views.mjs';
 import {statusOf,workOrder} from './ticket-flow.mjs';
 import { isAbsolute } from 'node:path';
 import { choices, openWorkflow, team, WorkflowError } from './agent-workflow.mjs';
@@ -46,6 +46,19 @@ function report(store,day) {
   ].join('\n\n');
 }
 const localDay = date => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(date);
+// A preparation aborts the transaction. The signed submission runs all checks again.
+class PrepareSignature extends Error {
+  constructor(claim){super();this.claim=claim;}
+}
+function applySecurityReview(env,agent,body){
+  const review=openWorkflow(env.LC_AGENT_DATABASE,claim=>{
+    if(!body.receipt) throw new PrepareSignature(claim);
+    return ownerReceipt(env.LC_BRUCE_PUBLIC_KEY,claim,body.receipt);
+  });
+  try {return review.apply({principal:agent.principal,role:'sec'},body);}
+  finally {review.close();}
+}
+
 export function registerAgentAdmin(app,privatePage,protectedWrite,env=process.env) {
   if(!env.LC_AGENT_DATABASE || !isAbsolute(env.LC_AGENT_DATABASE)) return;
   let store;
@@ -56,14 +69,19 @@ export function registerAgentAdmin(app,privatePage,protectedWrite,env=process.en
   });
   app.use(root,privatePage,(req,res,next)=>{
     if(!req.agent) return res.sendStatus(403);
+    res.set('Cache-Control','private, no-store');
+    req.user.bruceSigner=req.agent.role==='owner' && env.LC_BRUCE_OWNER_ID===req.agent.principal &&
+      Boolean(env.LC_BRUCE_PUBLIC_KEY) && !env.LC_AGENT_SEC_ID;
     store??=openWorkflow(env.LC_AGENT_DATABASE,evidenceReader(env.LC_TICKET_EVIDENCE));
     next();
   });
   app.post(root,protectedWrite,(req,res,next)=>{
     try {
-      const ticket=store.apply(req.agent,req.body);
+      const ticket=req.user.bruceSigner && signedActions.includes(req.body.action)
+        ? applySecurityReview(env,req.agent,req.body) : store.apply(req.agent,req.body);
       res.redirect(303,root+(req.body.action==='configure'?'':'?id='+ticket.id));
     } catch(err) {
+      if(err instanceof PrepareSignature) return res.page('Bruce approval',signatureForm(req.user,err.claim));
       if(err instanceof WorkflowError) return res.status(409).type('text').send(err.message);
       next(err);
     }
