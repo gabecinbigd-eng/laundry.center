@@ -12,7 +12,7 @@ from pathlib import Path
 
 os.umask(0o077)
 directory = Path.home() / 'private/laundry-center-agents'
-actors = dict(pm='Sam', pdm='John', po='Maria', ba='Mike', dev='Tom', qa='Vicki', ops='Sarah')
+actors = dict(pm='Sam', pdm='John', sec='Bruce', po='Maria', ba='Mike', dev='Tom', qa='Vicki', ops='Sarah')
 role, reference = sys.argv[1:]
 name = actors[role]
 if not re.fullmatch(r'LC-[A-Za-z0-9-]{1,70}', reference):

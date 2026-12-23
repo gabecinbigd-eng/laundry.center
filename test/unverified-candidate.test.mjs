@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
-import { actions, openWorkflow, WorkflowError } from '../agent-workflow.mjs';
+import { actions, openWorkflow } from '../agent-workflow.mjs';
 
 test('unverified evidence must never achieve release readiness', t => {
-  const db = openWorkflow(':memory:');
+  let verifiedScreen=false;
+  const db = openWorkflow(':memory:', ({action})=>verifiedScreen && action==='screen');
   t.after(() => db.close());
   db.apply({role:'owner', principal:'owner'}, {
     action:'configure', request:randomUUID(), paused:'0', launch:'', version:0
@@ -18,14 +19,16 @@ test('unverified evidence must never achieve release readiness', t => {
       ...input, priority:'1', checksPassed:'yes', sha:'b'.repeat(40), ...extra
     });
   }
-  for (const pair of ['po suggest','po discover','pdm prioritize','ba refine','ba ready',
-    'dev claim','dev submit','pdm accept','qa test','qa pass']) {
-    try {step(...pair.split(' '));}
-    catch (error) {
-      if (!(error instanceof WorkflowError) || !['dev submit','pdm accept','qa test','qa pass'].includes(pair)) throw error;
-      break;
-    }
-  }
-  t.diagnostic(JSON.stringify({state:current.state,sha:current.sha,pr:current.pr}));
-  assert.notEqual(current.state,'Ready for Release');
+  step('po','suggest');
+  step('po','discover');
+  step('pdm','prioritize');
+  assert.throws(()=>step('sec','screen'),/Verified security review required/);
+  assert.throws(()=>step('ba','refine'),/denied/);
+  verifiedScreen=true;
+  step('sec','screen');
+  step('ba','refine');
+  step('ba','ready');
+  step('dev','claim');
+  assert.throws(()=>step('dev','submit'),/Verified candidate evidence required/);
+  assert.equal(current.state,'In Development');
 });

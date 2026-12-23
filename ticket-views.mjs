@@ -8,6 +8,8 @@ const hidden=(key,value)=>`<input type="hidden" name="${key}" value="${e(value)}
 const labels={
   suggest:'New ticket',bug:'Report a bug',clarify:'Add information',discover:'Complete intake',
   research:'Record research',prioritize:'Approve business justification',refine:'Review dependencies',
+  screen:'Clear prompt for analysis',sendback:'Return unsafe prompt to Product',
+  mastercheck:'Clear tested MASTER for promotion',monitor:'Record read-only production security check',
   ready:'Confirm definition of ready',claim:'Start development',submit:'Request product acceptance',
   accept:'Accept for QA',return:'Return for fixes',test:'Begin testing',reject:'Reject and file core bug',
   pass:'Record QA pass',preflight:'Check release readiness',merge:'Record STAGING to MASTER merge',
@@ -16,6 +18,8 @@ const labels={
   cancel:'Cancel ticket',changed:'Invalidate changed submission',revise:'Revisit justification',configure:'Workflow settings'
 };
 const fieldNames={
+  risk:'Security risks reviewed',safeguards:'Required safeguards for analysis and development',
+  outcome:'MASTER security results and evidence',observations:'Production security observations and evidence',
   title:'Title',need:'Prompt',parentId:'Related ticket (LC number)',sourceRelease:'Release ID',reproduction:'Steps to reproduce',
   priority:'Priority (1 is highest)',evidence:'Business justification',criteria:'Acceptance criteria',roi:'ROI estimate and assumptions',
   ttr:'Time to return (TTR)',window:'Measurement window',sha:'Reviewed Git SHA',pr:'Pull request URL',
@@ -33,9 +37,21 @@ function field(key,optional=false,value=''){
   return `<label>${e(fieldLabel(key))}${optional?' (optional)':''}
     ${short?`<input ${options} value="${e(value)}">`:`<textarea ${options} rows="${key==='need'?4:2}">${e(value)}</textarea>`}</label>`;
 }
+export const signedActions=['screen','mastercheck','monitor'];
+export function signatureForm(user,claim){
+  const {action,ticket,version,fields}=claim;
+  return `<section class="lc-board"><h1>Bruce · LC-${ticket}</h1>
+    <p>Review the evidence for ${e(labels[action])}. Copy the entire request and open Bruce Approvals in your Mac’s Applications folder. Verify the ticket and fields before signing.</p>
+    <label>Review request<textarea readonly rows="9">${e(JSON.stringify(claim))}</textarea></label>
+    <form method="post" action="${base}">
+    ${Object.entries({csrf:user.csrf,request:randomUUID(),action,ticket,version,...fields}).map(([k,v])=>hidden(k,v)).join('')}
+    <label>Paste the signed receipt within four minutes<textarea name="receipt" required rows="5" autocomplete="off"></textarea></label>
+    <button type="submit">Verify and record</button></form><a href="?id=${ticket}">Cancel</a></section>`;
+}
 export function ticketForm(user,action,t,config){
   const create=['suggest','bug'].includes(action);
-  const label=labels[action];
+  const signing=user.bruceSigner && signedActions.includes(action);
+  const label=(signing?'Bruce · ':'')+labels[action];
   let content;
   if(action==='configure'){
     content=`<label>Launch date<input type="date" name="launch" value="${e(config.launch)}"></label>
@@ -44,13 +60,13 @@ export function ticketForm(user,action,t,config){
     content=field('need')+field('title',true)+(action==='bug'?field('impact')+field('reproduction',true)+
       (t?hidden('parentId',t.id)+'<p>Linked to LC-'+t.id+'</p>':field('parentId',true))+field('sourceRelease',true,t?.releaseId):'');
   }else{
-    content=actions[action][3].split(' ').map(key=>field(key,false,t?.[key])).join('');
+    content=actions[action][3].split(' ').map(key=>field(key,false,key==='artifact'?t.reviewedArtifact:t?.[key])).join('');
     if(action==='prioritize') content+=['roi','ttr','metric','baseline','target','window'].map(k=>field(k,true)).join('');
   }
   const ids=create?'':action==='configure'?hidden('version',config.id):hidden('ticket',t.id)+hidden('version',t.version);
   return `<details class="lc-action"><summary>${e(label)}</summary><form method="post" action="${base}">
     ${hidden('csrf',user.csrf)}${hidden('request',randomUUID())}${hidden('action',action)}${ids}${content}
-    <button type="submit">${create?(action==='bug'?'Create bug':'Create ticket'):'Save'}</button></form></details>`;
+    <button type="submit">${create?(action==='bug'?'Create bug':'Create ticket'):signing?'Prepare for signature':'Save'}</button></form></details>`;
 }
 
 function link(t){
@@ -87,6 +103,7 @@ export function ticketDetail(t,rows,history,role,user,config){
   const handoff={ticket:'LC-'+t.id,version:t.version,state:t.state,status,candidate:t.sha,
     events:data.map(({version,role,action,fields})=>({version,role,action,fields}))};
   const options=choices(role,t.state).filter(a=>a!=='queue' && !(a==='cancel'&&t.impact==='core') && (a!=='changed'||t.author===String(user.id)));
+  if(user.bruceSigner) options.push(...choices('sec',t.state).filter(a=>signedActions.includes(a)));
   const source=t.sourceRelease||t.releaseId;
   return `<p class="eyebrow">LC-${t.id} · ${isBug(t)?'Bug · '+e(t.impact):'Ticket'} · v${t.version}</p>
     <h2>${e(t.title)}</h2><p><strong>${e(status)}</strong> · ${e(assignedTo(t))}
@@ -99,6 +116,10 @@ export function ticketDetail(t,rows,history,role,user,config){
     <h3>Business justification</h3><p class="lc-text">${e(t.evidence||'Awaiting product review')}</p>
     ${t.criteria?`<p class="lc-text">Acceptance criteria · ${e(t.criteria)}</p>`:''}
     <p>ROI · ${e(t.roi||'Not estimated')} &nbsp; Time to return · ${e(t.ttr||'Not estimated')}</p>
+    <h3>Security review · Bruce</h3>
+    <p class="lc-text">Prompt · ${t.screenedBy?e(t.risk)+'<br>Safeguards · '+e(t.safeguards):'No clearance recorded'}</p>
+    <p class="lc-text">MASTER · ${t.masterReviewer?e(t.outcome)+'<br>'+e(t.masterSha)+' · '+e(t.reviewedArtifact):'No clearance recorded'}</p>
+    ${t.observations?'<p class="lc-text">Production · '+e(t.observations)+'</p>':''}
     ${bugs.length?'<h3>Linked bugs</h3>'+bugs.map(link).join(''):''}
     ${config.paused?'':ticketForm(user,'bug',t,config)+options.map(a=>ticketForm(user,a,t,config)).join('')}
     <details><summary>Codex handoff</summary><label>Review and redact before sharing<textarea readonly rows="10">${e(JSON.stringify(handoff,null,2))}</textarea></label></details>

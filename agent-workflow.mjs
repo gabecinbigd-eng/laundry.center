@@ -10,12 +10,14 @@ function check(ok, message='Invalid workflow request') {
 
 export const actions = {
   suggest: ['owner po pdm', '', 'Suggested Improvement', 'title need'],
-  bug: ['owner pm po pdm ba dev qa ops','','Suggested Improvement','title need impact'],
+  bug: ['owner pm po pdm sec ba dev qa ops','','Suggested Improvement','title need impact'],
   clarify: ['owner po pdm','Suggested Improvement|Discovery',null,'note'],
   discover: ['owner po pdm','Suggested Improvement','Discovery','source'],
   research: ['po pdm','Discovery','Discovery','finding assumptions'],
   prioritize: ['pdm','Discovery','Prioritized Backlog','priority evidence criteria'],
-  refine: ['ba','Prioritized Backlog','Refinement','dependencies'],
+  screen: ['sec','Prioritized Backlog','Prompt Cleared','risk safeguards'],
+  sendback: ['sec','Prioritized Backlog','Discovery','reason'],
+  refine: ['ba','Prompt Cleared','Refinement','dependencies'],
   ready: ['ba','Refinement','Ready for Development','prompt security estimate scenarios rollout rollback'],
   claim: ['dev','Ready for Development|Returned for Fix','In Development','branch'],
   submit: ['dev','In Development','Ready for Acceptance','pr sha checksPassed tests mapping'],
@@ -26,12 +28,14 @@ export const actions = {
   pass: ['qa','In Testing','Ready for Release','sha checksPassed regression telemetry'],
   preflight: ['ops','Ready for Release','Ready for Release','sha provenance recovery blockers'],
   merge: ['ops','Ready for Release','Merged','sha masterSha stagingEvidence mergeEvidence'],
-  release: ['ops','Merged','Released','sha masterSha releaseId artifact health'],
+  mastercheck: ['sec','Merged','MASTER Cleared','sha masterSha artifact outcome'],
+  monitor: ['sec','Released|Production Verification|Done',null,'sha masterSha releaseId observations'],
+  release: ['ops','MASTER Cleared','Released','sha masterSha releaseId artifact health'],
   verify: ['qa','Released','Production Verification','sha releaseId'],
   done: ['qa','Production Verification','Done','sha releaseId smoke sanity'],
   fail: ['qa','Production Verification','Blocked','sha releaseId defect reproduction'],
   queue: ['ops','Ready for Release','Release Queued','sha ci'],
-  revise: ['pdm','Prioritized Backlog|Refinement|Ready for Development|In Development|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release|Returned for Fix','Discovery','reason'],
+  revise: ['pdm','Prioritized Backlog|Prompt Cleared|Refinement|Ready for Development|In Development|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release|Returned for Fix','Discovery','reason'],
   changed: ['dev','Blocked|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release','Returned for Fix','reason'],
   plan: ['pm','*',null,'milestone due dependencies'],
   cancel: ['pdm','*','Canceled','reason'],
@@ -42,7 +46,7 @@ const active = state => state && !['Done','Closed','Canceled','Blocked','Rollbac
 export function choices(role,state='') {
   return Object.keys(actions).filter(key=>{
     const [roles,from] = actions[key];
-    if(key==='cancel' && ['Merged','Released','Production Verification'].includes(state)) return false;
+    if(key==='cancel' && ['Merged','MASTER Cleared','Released','Production Verification'].includes(state)) return false;
     return roles.split(' ').includes(role) && (from==='*'?active(state):from.split('|').includes(state));
   });
 }
@@ -124,24 +128,57 @@ export function openWorkflow(path, verifyCandidate = () => false) {
       const next=old?{...old}:{id:nextId,version:0,kind:action==='bug'?'bug':'ticket'};
       next.version++;
       next.state=actions[action][2] || old.state;
+      if(action==='prioritize') next.justifier=principal;
+      if(['screen','sendback'].includes(action)) {
+        const author=old.justifier || history(old.id).find(ev=>ev.action==='prioritize')?.principal;
+        check(author && author!==principal,'Independent prompt reviewer required');
+        if(action==='screen') {
+          check(verifyCandidate({ticket:old.id,version:old.version,role,principal,action,fields})===true,
+            'Verified security review required');
+          Object.assign(next,{screenedBy:principal,safeguards:fields.safeguards,risk:fields.risk});
+        }
+      }
+      if(['revise','sendback'].includes(action)) {
+        for(const key of ['justifier','screenedBy','risk','safeguards','analyst']) delete next[key];
+      }
+      if(['refine','ready','claim','submit','accept','test','pass','preflight','merge','mastercheck','release'].includes(action)){
+        check(old.screenedBy,'Prompt security review required. Return to Product for revision.');
+        check(action==='mastercheck'||old.screenedBy!==principal,'Security reviewer must remain independent');
+      }
+      if(action==='refine') next.analyst=principal;
+      if(['mastercheck','monitor'].includes(action)){
+        check(old.masterSha===fields.masterSha,'Master commit mismatch');
+        check(![old.justifier,old.analyst,old.author,old.product,old.qa,old.preflight,old.merger,old.deployer,old.verifier].includes(principal),
+          'Independent security reviewer required');
+        if(action==='mastercheck'){
+          check(/^[a-f0-9]{64}$/.test(fields.artifact) && !/^0+$/.test(fields.artifact),'Expected SHA-256 artifact digest');
+          check(old.qa && old.preflight && old.merger,'Tested MASTER required');
+          Object.assign(next,{masterReviewer:principal,reviewedArtifact:fields.artifact,outcome:fields.outcome});
+        }else{
+          check(old.releaseId===fields.releaseId && old.artifact,'Release mismatch');
+          next.observations=fields.observations;
+        }
+      }
       if(action==='cancel') check(old.impact!=='core','Core bugs require verification');
       if(action==='queue') throw new WorkflowError('Legacy release queue unavailable. Use verified merge.');
-      if(['merge','release','done'].includes(action))
+      if(['merge','mastercheck','release','done'].includes(action))
         check(!coreBlockers(records,action==='release'?{...old,releaseId:fields.releaseId}:old).length,'Resolve linked core bugs first');
       if(action==='merge'){
         check(old.qa&&old.product&&old.preflight,'QA pass and operations preflight required');
         check(/^[a-f0-9]{40}$/.test(fields.masterSha)&&!/^0+$/.test(fields.masterSha),'Invalid master commit');
       }
       if(action==='release') {
+        check(old.masterReviewer && old.masterReviewer!==principal && old.reviewedArtifact===fields.artifact,
+          'Independent MASTER clearance for this artifact required');
         check(old.masterSha===fields.masterSha,'Master commit mismatch');
         check(!records.some(t=>t.releaseId===fields.releaseId && (t.masterSha!==fields.masterSha||t.artifact!==fields.artifact)),'Release artifact mismatch');
       }
       if(['verify','done','fail'].includes(action)) {
         check(old.releaseId===fields.releaseId && old.masterSha && old.artifact,'Release mismatch');
-        check(![old.author,old.product,old.deployer].includes(principal),'Independent production QA required');
+        check(![old.author,old.product,old.deployer,old.masterReviewer,old.screenedBy].includes(principal),'Independent production QA required');
         if(action!=='verify') check(old.verifier===principal,'Assigned production QA required');
       }
-      if(['submit','accept','test','pass','preflight','merge','release','verify','done'].includes(action)) {
+      if(['submit','accept','test','pass','preflight','merge','mastercheck','release','monitor','verify','done'].includes(action)) {
         check(!/^0+$/.test(fields.sha) && verifyCandidate({
           ticket:old.id,version:old.version,action,sha:fields.sha,pr:fields.pr || old.pr,principal,role,fields,artifact:fields.artifact||old.artifact,masterSha:fields.masterSha||old.masterSha,releaseId:fields.releaseId||old.releaseId
         })===true,'Verified candidate evidence required');
@@ -156,6 +193,10 @@ export function openWorkflow(path, verifyCandidate = () => false) {
       }
       if(action==='block') {
         next.previous=old.state;
+        if(old.state==='MASTER Cleared'){
+          next.previous='Merged';
+          for(const key of ['masterReviewer','outcome','reviewedArtifact']) delete next[key];
+        }
         Object.assign(next,fields);
       }
       if(action==='resume') {
@@ -177,10 +218,10 @@ export function openWorkflow(path, verifyCandidate = () => false) {
       }
       if(['preflight','merge','release'].includes(action)) check(![old.author,old.product,old.qa].includes(principal),'Independent operations review required');
       if(action==='preflight') next.preflight=principal;
-      if(action==='merge') next.masterSha=fields.masterSha;
+      if(action==='merge') Object.assign(next,{masterSha:fields.masterSha,merger:principal});
       if(action==='release') Object.assign(next,{releaseId:fields.releaseId,artifact:fields.artifact,deployer:principal});
       if(action==='verify') next.verifier=principal;
-      if(action==='revise') {
+      if(action==='revise'||action==='sendback') {
         for(const key of ['priority','metric','target','baseline','window','evidence','criteria','roi','ttr','prompt']) delete next[key];
       }
       if(action==='submit') check(principal===old.author,'Claim required');

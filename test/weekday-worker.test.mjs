@@ -14,7 +14,7 @@ test('hosted assignment honors pause and cutoff and requires signed exact-versio
   mkdirSync(root,{recursive:true});
   const {privateKey,publicKey}=generateKeyPairSync('ed25519');
   writeFileSync(join(root,'implementation.pub'),publicKey.export({type:'spki',format:'pem'}));
-  const store=openWorkflow(join(root,'workflow.sqlite'));
+  const store=openWorkflow(join(root,'workflow.sqlite'),proof=>proof.action==='screen');
   t.after(()=>{store.close();rmSync(home,{recursive:true,force:true});});
   const now=Date.parse('2026-12-24T12:00:00Z');
   function run(cmd,body={},time=now){
@@ -30,6 +30,13 @@ test('hosted assignment honors pause and cutoff and requires signed exact-versio
   assert.equal(JSON.parse(run('status').stdout).active.id,1);
   let version=1;
   for(const action of ['discover','prioritize','refine','ready','claim']){
+    if(action==='refine'){
+      assert.match(JSON.parse(run('status').stdout).active.assignedTo,/Bruce/);
+      assert.notEqual(run('record',{action:'screen',ticket:1,version,risk:'fixture',safeguards:'fixture'}).status,0);
+      assert.notEqual(run('record',{action:'refine',ticket:1,version,dependencies:'fixture'}).status,0);
+      store.apply({role:'sec',principal:'reviewer'},{action:'screen',ticket:1,version,request:'fixture-screen',risk:'fixture',safeguards:'fixture'});
+      version++;
+    }
     const fields=Object.fromEntries(actions[action][3].split(' ').map(k=>[k,'fixture']));
     const result=run('record',{action,version,ticket:1,...fields,priority:'1'});
     assert.equal(result.status,0,result.stderr);

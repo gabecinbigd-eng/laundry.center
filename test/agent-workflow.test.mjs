@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
 import { once } from 'node:events';
-import { randomUUID } from 'node:crypto';
+import { randomUUID,generateKeyPairSync,sign } from 'node:crypto';
 import { actions, openWorkflow, team } from '../agent-workflow.mjs';
 import { countdown, identify, registerAgentAdmin } from '../agent-admin.mjs';
 
@@ -16,8 +16,8 @@ function fixture(t) {
 }
 const owner={role:'owner',principal:'1'};
 const configure={action:'configure',paused:'0',launch:'',version:0,request:randomUUID()};
-test('seven project profiles, separate admin identities and Chicago launch date',()=>{
-  assert.equal(Object.keys(team).length,7);
+test('eight project profiles, separate admin identities and Chicago launch date',()=>{
+  assert.equal(Object.keys(team).length,8);
   for(const [id,p] of Object.entries(team)) {
     const file=readFileSync(new URL('../.codex/agents/'+id+'.toml',import.meta.url),'utf8');
     assert.ok(file.includes(p.email)&&file.includes('name = "'+id+'"'));
@@ -32,7 +32,7 @@ test('seven project profiles, separate admin identities and Chicago launch date'
 
 test('persistent manual lifecycle, blocked work, replay, stale review and release denial',t=>{
   const file=fixture(t);
-  let store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
+  let store=openWorkflow(file, ({sha,pr,action})=>action==='screen'||sha==='a'.repeat(40) && pr==='fixture');
   t.after(()=>store.close());
   let current;
   const sha='a'.repeat(40);
@@ -51,6 +51,9 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   run('discover','po');
   assert.throws(()=>run('prioritize','po'),/denied/);
   run('prioritize','pdm');
+  assert.throws(()=>run('refine','ba'),/denied/);
+  assert.throws(()=>run('screen','sec',{},'pdm'),/Independent/);
+  run('screen','sec');
   run('refine','ba');
   run('block','ba');
   assert.throws(()=>run('ready','ba'),/denied/);
@@ -73,7 +76,7 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   run('preflight','ops');
   assert.throws(()=>run('queue','ops'),/unavailable/);
   store.close();
-  store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
+  store=openWorkflow(file, ({sha,pr,action})=>action==='screen'||sha==='a'.repeat(40) && pr==='fixture');
   const [defect,reopened]=store.list();
   assert.deepEqual(reopened,current);
   assert.equal(defect.kind,'bug');
@@ -116,4 +119,29 @@ test('admin endpoints restrict access, escape content and export report',async t
   assert.match(bugs,/&lt;broken&gt;/);
   assert.doesNotMatch(bugs,/&lt;hi&gt;|<broken>/);
   assert.match(await (await fetch(url+'/report',{headers})).text(),/No release/);
+  const db=openWorkflow(env.LC_AGENT_DATABASE);
+  t.after(()=>db.close());
+  db.apply(owner,{action:'discover',ticket:1,version:1,request:randomUUID(),source:'fixture'});
+  db.apply({role:'pdm',principal:'3'},{action:'prioritize',ticket:1,version:2,request:randomUUID(),
+    priority:'1',evidence:'fixture',criteria:'fixture'});
+  const input={csrf:'test',ticket:'1',version:'3',action:'screen',risk:'fixture',safeguards:'fixture',request:randomUUID()};
+  assert.equal((await post(input)).status,409);
+  const {privateKey,publicKey}=generateKeyPairSync('ed25519');
+  env.LC_BRUCE_PUBLIC_KEY=Buffer.from(publicKey.export({format:'pem',type:'spki'})).toString('base64');
+  env.LC_BRUCE_OWNER_ID='2';
+  assert.equal((await post(input)).status,409);
+  env.LC_BRUCE_OWNER_ID='1';
+  assert.match(await read('?id=1'),/Prepare for signature/);
+  const page=await (await post(input)).text();
+  const claim=JSON.parse(page.match(/<textarea readonly rows="9">([^<]+)<\/textarea>/)[1].replaceAll('&quot;','"'));
+  assert.deepEqual(claim,{principal:'1',role:'sec',action:'screen',ticket:1,version:3,fields:{risk:'fixture',safeguards:'fixture'}});
+  assert.equal(db.history(1).length,3);
+  const payload=JSON.stringify({claim,expires:Date.now()+240000});
+  const receipt=JSON.stringify({payload,signature:sign(null,Buffer.from(payload),privateKey).toString('base64')});
+  assert.equal((await post({...input,receipt,risk:'modified'})).status,409);
+  assert.equal((await post({...input,receipt})).status,303);
+  assert.equal(db.history(1)[0].principal,'1');
+  assert.equal(db.history(1)[0].role,'sec');
+  assert.equal((await post({...input,receipt,request:randomUUID()})).status,409);
+  assert.match(await read('?id=1'),/Mike · Analyst/);
 });
