@@ -1,0 +1,37 @@
+{
+  "pm": {
+    "name": "Sam",
+    "role": "Project Manager",
+    "email": "sam@laundry.center"
+  },
+  "pdm": {
+    "name": "John",
+    "role": "Product Manager",
+    "email": "john@laundry.center"
+  },
+  "po": {
+    "name": "Maria",
+    "role": "Product Owner",
+    "email": "maria@laundry.center"
+  },
+  "ba": {
+    "name": "Mike",
+    "role": "Business Analyst",
+    "email": "mike@laundry.center"
+  },
+  "dev": {
+    "name": "Tom",
+    "role": "Developer",
+    "email": "tom@laundry.center"
+  },
+  "qa": {
+    "name": "Vicki",
+    "role": "Quality Assurance",
+    "email": "vicki@laundry.center"
+  },
+  "ops": {
+    "name": "Sarah",
+    "role": "DevOps",
+    "email": "sarah@laundry.center"
+  }
+}
