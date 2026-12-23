@@ -25,11 +25,3 @@ function validReceipt(key,expected,receipt) {
   return Number.isSafeInteger(expires)&&Date.now()<expires&&expires<=Date.now()+300000 &&
     isDeepStrictEqual(claim,JSON.parse(JSON.stringify(expected)));
 }
-
-export function ownerReceipt(pinnedKey,expected,receipt) {
-  try {
-    if(expected.role!=='sec'||typeof receipt!=='string') return false;
-    const key=createPublicKey(Buffer.from(pinnedKey,'base64'));
-    return validReceipt(key,expected,receipt);
-  } catch { return false; }
-}

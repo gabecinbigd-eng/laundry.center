@@ -56,7 +56,7 @@ if(command==='status'){
   if(!active || active.id!==signed.ticket || !windowAt(new Date())) throw Error('No active assignment');
   console.log(JSON.stringify(store.apply({role:'dev',principal:'supervisor/dev'},signed)));
 } else if(command==='tick'){
-  for(const blocked of rows.filter(row=>row.state==='Blocked')){
+  for(const blocked of rows.filter(row=>row.state==='Blocked' && row.reviewDecision!=='rework')){
     const reason=store.history(blocked.id).find(e=>['block','fail'].includes(e.action));
     notify('pm','LC-'+blocked.id+'-blocked-v'+reason.version,
       'A dependency is blocking LC-'+blocked.id+'. Review the reason and responsible party in https://laundry.center/admin/agents?id='+blocked.id);
