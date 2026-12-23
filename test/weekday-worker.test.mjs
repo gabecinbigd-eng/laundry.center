@@ -45,5 +45,15 @@ test('hosted assignment honors pause and cutoff and requires signed exact-versio
   assert.equal(JSON.parse(result.stdout).state,'Ready for Acceptance');
   assert.notEqual(run('submit',{payload,signature}).status,0);
   assert.equal(JSON.parse(run('status').stdout).active,null);
-  assert.equal(JSON.parse(run('status',{},now+7*3600000).stdout).active.id,2);
+  const pm=now+7*3600000;
+  const owner={role:'owner',principal:'owner'};
+  for(const n of [3,4]) store.apply(owner,{action:'bug',request:'fixture-'+n,impact:'non-core',need:'Bug '+n});
+  assert.equal(JSON.parse(run('status').stdout).active,null);
+  assert.equal(JSON.parse(run('status',{},pm).stdout).active.id,2);
+  for(const id of [2,3]){
+    store.apply(owner,{action:'block',ticket:id,version:1,request:'block-id-'+id,reason:'waiting',responsible:'owner',dependency:'info'});
+    const next=JSON.parse(run('status',{},pm).stdout).active;
+    assert.equal(next.id,id+1);
+    assert.equal(next.status,'Gathering Info');
+  }
 });

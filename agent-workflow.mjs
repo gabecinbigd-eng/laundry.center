@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import team from './agent-team.json' with {type:'json'};
+import {coreBlockers, workOrder, isBug, actionable} from './ticket-flow.mjs';
 export {team};
 
 export class WorkflowError extends Error {}
@@ -9,9 +10,11 @@ function check(ok, message='Invalid workflow request') {
 
 export const actions = {
   suggest: ['owner po pdm', '', 'Suggested Improvement', 'title need'],
-  discover: ['po pdm','Suggested Improvement','Discovery','source'],
+  bug: ['owner pm po pdm ba dev qa ops','','Suggested Improvement','title need impact'],
+  clarify: ['owner po pdm','Suggested Improvement|Discovery',null,'note'],
+  discover: ['owner po pdm','Suggested Improvement','Discovery','source'],
   research: ['po pdm','Discovery','Discovery','finding assumptions'],
-  prioritize: ['pdm','Discovery','Prioritized Backlog','priority evidence roi ttr criteria metric baseline target window'],
+  prioritize: ['pdm','Discovery','Prioritized Backlog','priority evidence criteria'],
   refine: ['ba','Prioritized Backlog','Refinement','dependencies'],
   ready: ['ba','Refinement','Ready for Development','prompt security estimate scenarios rollout rollback'],
   claim: ['dev','Ready for Development|Returned for Fix','In Development','branch'],
@@ -22,25 +25,24 @@ export const actions = {
   reject: ['qa','In Testing','Returned for Fix','sha defect severity reproduction'],
   pass: ['qa','In Testing','Ready for Release','sha checksPassed regression telemetry'],
   preflight: ['ops','Ready for Release','Ready for Release','sha provenance recovery blockers'],
+  merge: ['ops','Ready for Release','Merged','sha masterSha stagingEvidence mergeEvidence'],
+  release: ['ops','Merged','Released','sha masterSha releaseId artifact health'],
+  verify: ['qa','Released','Production Verification','sha releaseId'],
+  done: ['qa','Production Verification','Done','sha releaseId smoke sanity'],
+  fail: ['qa','Production Verification','Blocked','sha releaseId defect reproduction'],
   queue: ['ops','Ready for Release','Release Queued','sha ci'],
-  stage: ['ops','Release Queued','Deploying','sha artifact backup releaseId'],
-  smoke: ['qa','Deploying','Deploying','sha artifact evidence'],
-  release: ['ops','Deploying','Released','sha artifact health'],
-  incident: ['ops','Deploying|Released|Monitoring','Rollback / Incident','defect runbook'],
-  restored: ['qa','Rollback / Incident','Returned for Fix','health'],
-  monitor: ['pdm','Released','Monitoring','observations'],
-  close: ['pdm','Monitoring','Closed','outcome'],
   revise: ['pdm','Prioritized Backlog|Refinement|Ready for Development|In Development|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release|Returned for Fix','Discovery','reason'],
   changed: ['dev','Blocked|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release','Returned for Fix','reason'],
   plan: ['pm','*',null,'milestone due dependencies'],
   cancel: ['pdm','*','Canceled','reason'],
-  block: [Object.keys(team).join(' '),'*','Blocked','reason dependency responsible'],
-  resume: ['pm','Blocked',null,'resolution'],
+  block: [['owner',...Object.keys(team)].join(' '),'*','Blocked','reason dependency responsible'],
+  resume: ['owner pm','Blocked',null,'resolution'],
 };
-const active = state => state && !['Closed','Canceled','Blocked','Rollback / Incident','Deploying','Released','Monitoring'].includes(state);
+const active = state => state && !['Done','Closed','Canceled','Blocked','Rollback / Incident','Deploying','Monitoring'].includes(state);
 export function choices(role,state='') {
   return Object.keys(actions).filter(key=>{
     const [roles,from] = actions[key];
+    if(key==='cancel' && ['Merged','Released','Production Verification'].includes(state)) return false;
     return roles.split(' ').includes(role) && (from==='*'?active(state):from.split('|').includes(state));
   });
 }
@@ -61,10 +63,16 @@ export function openWorkflow(path, verifyCandidate = () => false) {
     );
     CREATE TRIGGER IF NOT EXISTS immutable_update BEFORE UPDATE ON events BEGIN SELECT RAISE(ABORT,'immutable'); END;
     CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON events BEGIN SELECT RAISE(ABORT,'immutable'); END;`);
-  const list = () => db.prepare('SELECT snapshot FROM events JOIN (SELECT ticket,max(version) version FROM events GROUP BY ticket) USING(ticket,version) ORDER BY ticket DESC')
-    .all().map(row=>JSON.parse(row.snapshot));
+  const list = () => db.prepare(`SELECT e.snapshot,first.payload AS intake
+    FROM events e JOIN (SELECT ticket,max(version) version FROM events GROUP BY ticket) USING(ticket,version)
+    JOIN events first ON first.ticket=e.ticket AND first.version=1 ORDER BY e.ticket DESC`)
+    .all().map(row=>({kind:'ticket',need:JSON.parse(row.intake).need,...JSON.parse(row.snapshot)}));
   const history = ticket => db.prepare('SELECT version,recorded,principal,role,action,payload FROM events WHERE ticket=? ORDER BY version DESC').all(ticket);
   const settings = () => db.prepare('SELECT * FROM controls ORDER BY id DESC LIMIT 1').get() || {id:0,paused:1,launch:''};
+  function append(next,request,principal,role,action,fields) {
+    db.prepare('INSERT INTO events(ticket,version,request,principal,role,action,payload,snapshot) VALUES(?,?,?,?,?,?,?,?)')
+      .run(next.id,next.version,request,String(principal),role,action,JSON.stringify(fields),JSON.stringify(next));
+  }
   function apply({role,principal}, {action,request,ticket,version,...body}) {
     check(typeof request==='string' && /^[\w-]{8,80}$/.test(request) && principal);
     db.exec('BEGIN IMMEDIATE');
@@ -82,7 +90,8 @@ export function openWorkflow(path, verifyCandidate = () => false) {
       check(!config.paused,'Workflow paused');
       const records=list();
       const old=records.find(t=>t.id===Number(ticket));
-      const creating=action==='suggest';
+      const creating=action==='suggest'||action==='bug';
+      if(creating && (body.title==null || (typeof body.title==='string'&&!body.title.trim())) && typeof body.need==='string') body.title=body.need.trim().split('\n')[0].slice(0,96);
       check(creating ? !ticket && !version : old && old.version===Number(version),'Stale or missing ticket');
       check(choices(role,old?.state).includes(action),'Action denied');
       const fields={};
@@ -90,15 +99,51 @@ export function openWorkflow(path, verifyCandidate = () => false) {
         check(typeof body[key]==='string' && body[key].trim() && body[key].length<=3000,'Required field: '+key);
         fields[key]=body[key].trim();
       }
+      const optional={prioritize:['roi','ttr','metric','baseline','target','window'],bug:['parentId','sourceRelease','reproduction']};
+      for(const key of optional[action]||[]) {
+        if(body[key]==null||body[key]==='') continue;
+        check(typeof body[key]==='string'&&body[key].length<=3000,'Invalid '+key);
+        if(body[key].trim()) fields[key]=body[key].trim();
+      }
+      if(action==='bug'){
+        check(['core','non-core'].includes(fields.impact),'Choose core or non-core');
+        if(fields.parentId){
+          const parent=records.find(t=>String(t.id)===fields.parentId.replace(/^LC-/i,''));
+          check(parent,'Unknown parent ticket');
+          fields.parentId=parent.id;
+          if(parent.releaseId) {
+            check(!fields.sourceRelease||fields.sourceRelease===parent.releaseId,'Release does not match parent');
+            fields.sourceRelease=parent.releaseId;
+          }
+        }
+      }
       if(fields.priority) check(/^[1-9]\d{0,3}$/.test(fields.priority),'Use priority 1 to 9999');
       if(fields.checksPassed) check(fields.checksPassed==='yes','Checks must pass');
       if(fields.sha) check(/^[a-f0-9]{40}$/.test(fields.sha) && (action==='submit'||fields.sha===old.sha),'Candidate mismatch');
-      const next=old?{...old}:{id:(records[0]?.id||0)+1,version:0};
+      const nextId=(records[0]?.id||0)+1;
+      const next=old?{...old}:{id:nextId,version:0,kind:action==='bug'?'bug':'ticket'};
       next.version++;
       next.state=actions[action][2] || old.state;
-      if(['submit','accept','test','pass','preflight'].includes(action)) {
+      if(action==='cancel') check(old.impact!=='core','Core bugs require verification');
+      if(action==='queue') throw new WorkflowError('Legacy release queue unavailable. Use verified merge.');
+      if(['merge','release','done'].includes(action))
+        check(!coreBlockers(records,action==='release'?{...old,releaseId:fields.releaseId}:old).length,'Resolve linked core bugs first');
+      if(action==='merge'){
+        check(old.qa&&old.product&&old.preflight,'QA pass and operations preflight required');
+        check(/^[a-f0-9]{40}$/.test(fields.masterSha)&&!/^0+$/.test(fields.masterSha),'Invalid master commit');
+      }
+      if(action==='release') {
+        check(old.masterSha===fields.masterSha,'Master commit mismatch');
+        check(!records.some(t=>t.releaseId===fields.releaseId && (t.masterSha!==fields.masterSha||t.artifact!==fields.artifact)),'Release artifact mismatch');
+      }
+      if(['verify','done','fail'].includes(action)) {
+        check(old.releaseId===fields.releaseId && old.masterSha && old.artifact,'Release mismatch');
+        check(![old.author,old.product,old.deployer].includes(principal),'Independent production QA required');
+        if(action!=='verify') check(old.verifier===principal,'Assigned production QA required');
+      }
+      if(['submit','accept','test','pass','preflight','merge','release','verify','done'].includes(action)) {
         check(!/^0+$/.test(fields.sha) && verifyCandidate({
-          ticket:old.id,version:old.version,action,sha:fields.sha,pr:fields.pr || old.pr,principal
+          ticket:old.id,version:old.version,action,sha:fields.sha,pr:fields.pr || old.pr,principal,role,fields,artifact:fields.artifact||old.artifact,masterSha:fields.masterSha||old.masterSha,releaseId:fields.releaseId||old.releaseId
         })===true,'Verified candidate evidence required');
       }
       if(action==='changed') {
@@ -109,25 +154,34 @@ export function openWorkflow(path, verifyCandidate = () => false) {
           next.previous='Returned for Fix';
         }
       }
-      if(action==='block') next.previous=old.state;
+      if(action==='block') {
+        next.previous=old.state;
+        Object.assign(next,fields);
+      }
       if(action==='resume') {
+        if(old.previous==='Released') check(!coreBlockers(records,old).length,'Resolve linked core bugs first');
         if(old.previous==='In Development') check(!records.some(t=>t.state==='In Development'),'Development busy');
         // A block interrupts review. Require a new submission even if the head appears unchanged.
         next.state=['Ready for Acceptance','Ready for Testing','In Testing','Ready for Release'].includes(old.previous)
           ? 'Returned for Fix' : old.previous;
-        delete next.previous;
+        for(const key of ['previous','reason','responsible','dependency']) delete next[key];
       }
       if(action==='refine'||action==='claim') {
-        const eligible=records.filter(t=>choices(role,t.state).includes(action)).sort((a,b)=>a.priority-b.priority||a.id-b.id);
+        const eligible=records.filter(t=>choices(role,t.state).includes(action)).sort(workOrder);
+        if(isBug(old)) check(!records.some(t=>!isBug(t)&&actionable(t)),'Regular work comes first');
         check(eligible[0].id===old.id,'Take the highest priority ticket first');
       }
       if(action==='claim') {
         check(!records.some(t=>t.state==='In Development'),'Development busy');
         next.author=principal;
       }
-      if(action==='preflight') check(![old.author,old.product,old.qa].includes(principal),'Independent operations review required');
+      if(['preflight','merge','release'].includes(action)) check(![old.author,old.product,old.qa].includes(principal),'Independent operations review required');
+      if(action==='preflight') next.preflight=principal;
+      if(action==='merge') next.masterSha=fields.masterSha;
+      if(action==='release') Object.assign(next,{releaseId:fields.releaseId,artifact:fields.artifact,deployer:principal});
+      if(action==='verify') next.verifier=principal;
       if(action==='revise') {
-        for(const key of ['priority','metric','target','baseline','window']) delete next[key];
+        for(const key of ['priority','metric','target','baseline','window','evidence','criteria','roi','ttr','prompt']) delete next[key];
       }
       if(action==='submit') check(principal===old.author,'Claim required');
       if(['accept','pass','test'].includes(action)) check(principal!==old.author,'Self review denied');
@@ -135,15 +189,22 @@ export function openWorkflow(path, verifyCandidate = () => false) {
       if(action==='test') next.tester=principal;
       if(['test','pass','reject'].includes(action)) check(old.product!==principal && (action==='test'||old.tester===principal),'Independent QA required');
       if(action==='pass') next.qa=principal;
-      if(['queue','stage','smoke','release','incident','restored','monitor','close'].includes(action))
-        throw new WorkflowError('Release adapter unavailable. Protected CI and staging evidence required.');
-      if(action==='changed'||(['Returned for Fix','Discovery'].includes(next.state) && action!=='research')) {
-        for(const key of ['sha','author','product','tester','qa','pr']) delete next[key];
+      if(action==='reject'||action==='fail'){
+        const production=action==='fail';
+        const bug={kind:'bug',id:nextId,version:1,state:'Suggested Improvement',
+          parentId:old.id,impact:'core',title:fields.defect.slice(0,96),need:fields.defect,
+          reproduction:fields.reproduction,...(production?{sourceRelease:old.releaseId}:{})};
+        append(bug,request+'-bug',principal,role,'bug',bug);
+        fields.bugId=nextId;
+        if(production) Object.assign(next,{previous:'Released',reason:fields.defect,dependency:'LC-'+nextId,responsible:'QA'});
       }
-      for(const key of ['title','priority','milestone','due','sha','pr','metric','target','baseline','window'])
-        if(fields[key]) next[key]=fields[key];
-      db.prepare('INSERT INTO events(ticket,version,request,principal,role,action,payload,snapshot) VALUES(?,?,?,?,?,?,?,?)')
-        .run(next.id,next.version,request,String(principal),role,action,JSON.stringify(fields),JSON.stringify(next));
+      if(action==='changed'||(['Returned for Fix','Discovery'].includes(next.state) && action!=='research')) {
+        for(const key of ['sha','author','product','tester','qa','pr','preflight']) delete next[key];
+      }
+      if(creating||action==='prioritize') Object.assign(next,fields);
+      for(const key of ['milestone','due','sha','pr','prompt'])
+        if(fields[key] && !['reject','return'].includes(action)) next[key]=fields[key];
+      append(next,request,principal,role,action,fields);
       db.exec('COMMIT');
       return next;
     } catch(error) {

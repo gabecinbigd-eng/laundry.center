@@ -417,7 +417,7 @@ export function workspace(user, assets, kits, history, locations, renewals=0) {
   }
   const grouped = Map.groupBy(kits, kit => kit.id);
   return `<section class="section"><p class="eyebrow">Organization workspace</p><h1>${escape(user.name)}</h1>
-  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration')+(user.agentRole?' · '+link('/admin/agents','Agent operations'):''):''}</p>
+  <p>${link('/workspace/switch','Switch workspace')} · ${link('/account/profile','Profile')} · ${link('/account/security','Account security')}${user.role==='owner' && workspaceWide(user) && user.account_status!=='demo'?' · '+link('/workspace/billing','Subscription billing'):''}${canManageUsers(user)?' · '+link('/workspace/users','Users and permissions'):''}${user.is_admin?' · '+link('/catalog/admin','Catalog administration')+(user.agentRole?' · '+link('/admin/agents','Tickets and agent operations'):''):''}</p>
   ${canEditPurchases(user)?`<p>${link('/workspace/valuation','Business valuator','button outline')} ${link('/workspace/equipment-financing','Equipment financing','button outline')}</p>`:''}
   ${workspaceWide(user)?link('/workspace/supplier-cart','Supplier cart and quotes','button outline'):''}
   ${canOperate(user)?link('/workspace/laundry-driver','Assigned laundry stops','button outline'):''}
