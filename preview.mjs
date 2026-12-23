@@ -11,6 +11,7 @@ export function previewMode(env) {
 export function previewGuard(name) {
   return (req,res,next) => {
     res.set({'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','X-Laundry-Environment':name});
+    if (process.env.LC_BUILD) res.set("X-Laundry-Build",process.env.LC_BUILD);
     if (req.hostname !== name+'.laundry.center') return res.sendStatus(421);
     if (!['GET','HEAD'].includes(req.method)) return res.sendStatus(405);
     if (req.path==='/robots.txt') return res.type('text').send('User-agent: *\nDisallow: /\n');
