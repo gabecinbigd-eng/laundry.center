@@ -42,12 +42,26 @@ test('an intake retry reuses one record and changes conflict',t=>{
   assert.throws(()=>create({...bug,sourceRelease:undefined}),/Conflicting/);
   assert.equal(board.list().length,2);
 });
-test('dry runs and invalid input never reach private transport',()=>{
+const sensitiveCases=['pass'+'word: synthetic','person'+'@example.invalid','tenant ID: 987'];
+test('dry runs and invalid input never reach private transport',t=>{
+  const directory=mkdtempSync(join(tmpdir(),'isolated-'));
+  t.after(()=>rmSync(directory,{recursive:true,force:true}));
+  const requestId=reserve(directory);
   let calls=0;
-  const send=()=>{calls++;return '{}';};
+  const send=()=>{
+    calls++;
+    return JSON.stringify({requestId,id:1,version:1,state:'Suggested Improvement',reused:false,paused:false});
+  };
+  assert.equal(run('create',{requestId,need:'sample'},{origin,directory,send}).id,1);
+  assert.equal(calls,1);
+  calls=0;
+  for(const need of sensitiveCases){
+    assert.throws(()=>run('create',{requestId,need},{origin,directory,send}),/Redaction required|Remove private identifiers/);
+    assert.equal(calls,0);
+  }
   for(const input of [{need:'Private',tenantId:4},{need:'workspace: private'},{need:'555-555-0100'},{need:'Customer ID: 87'},{need:'person'+'@example.invalid'},
     {need:'unsafe',action:'release'},{need:'bad',role:'ops'},{need:'unsafe',kind:'bug'},{need:'two',requestId:'invalid'}])
-    assert.throws(()=>run('create',{requestId:'intake-'+'a'.repeat(64),...input},{origin,send}));
+    assert.throws(()=>run('create',{requestId,...input},{origin,directory,send}));
   assert.throws(()=>run('create',{need:'ok'},{origin:'another project',send}));
   assert.equal(run('create',{need:'sample'},{origin,send,dry:true}).dry,true);
   assert.equal(run('next',null,{origin,send,dry:true}).reserved,false);
@@ -89,7 +103,7 @@ test('private command revalidates stdin in a fixture without inherited credentia
   const submit=body=>spawnSync(process.execPath,['scripts/ticket-intake.mjs'],{
     cwd,env:{},input:JSON.stringify({requestId,...body}),encoding:'utf8'
   });
-  for(const need of ['Tenant ID: 7','person'+'@example.invalid','account: private'])
+  for(const need of [...sensitiveCases,'account: private'])
     assert.notEqual(submit({need}).status,0);
   assert.equal(board.list().length,0);
   const need='Show queue /process-tickets';
@@ -194,7 +208,7 @@ test('review CLI submits only accepted stdout to an isolated broker stdin',async
   for(const key of ['story','plan','tests']){
     const common=key==='story'?{sourceVersion:2}:{};
     const before=captured.length;
-    for(const value of ['tenant ID: 987','person'+'@example.invalid'])
+    for(const value of sensitiveCases)
       submit({...common,[key]:value});
     assert.equal(captured.length,before);
     const payload={...common,[key]:'Sanitized review text'};
