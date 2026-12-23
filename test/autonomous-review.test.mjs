@@ -316,3 +316,13 @@ test('credential references cannot hide longer sensitive identifiers',async()=>{
   assert.throws(()=>sanitize(JSON.stringify({raw})),/Redaction/);
   assert.ok(safeDiff('+const label=credentials.match(sample)'));
 });
+test('ticket processing cannot skip a predecessor or reuse changed evidence',t=>{
+  const {store,step}=fixture(t);
+  const stages=Object.keys(roles);
+  for(const [index,stage] of stages.entries()){
+    if(index+1<stages.length) assert.throws(()=>step(stages[index+1]),/Missing independent/);
+    if(index>=3) assert.throws(()=>begin(store,1,stage,{...context,sha:'f'.repeat(40)}),/Changed candidate/);
+    if(index<5) assert.throws(()=>releaseCheck(store,1,context));
+    step(stage);
+  }
+});
