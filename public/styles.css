@@ -256,3 +256,7 @@ footer .wrap{padding-block:20px}
 .finance-pnl dd {margin: 0; text-align: right}
 .location-finance details {margin-block: .75rem}
 .weekday-revenue meter {display: block; width: min(100%,10rem)}
+.environment{text-align:center;padding:.32rem 1rem;font:800 .88rem/1.5 system-ui;letter-spacing:.16em;color:white}
+.environment-dev{background:#b91c1c}
+.environment-staging{background:#facc15;color:#241f00}
+.environment-master{background:#14743a}

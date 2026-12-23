@@ -1,0 +1,42 @@
+name: Laundry Center delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'feature/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run check:source
+      - run: npm test -- --test-concurrency=2
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Build versioned source archive
+        run: |
+          git archive --format=tar.gz -o laundry-center.tar.gz HEAD
+          sha256sum laundry-center.tar.gz > SHA256SUMS
+          git rev-parse HEAD > COMMIT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laundry-center-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            laundry-center.tar.gz
+            SHA256SUMS
+            COMMIT
+          retention-days: 30

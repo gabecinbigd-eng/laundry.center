@@ -19,7 +19,8 @@ const source = (record, label = record.title) => {
   return `<a href="${escape(url.href)}" rel="noopener noreferrer">${escape(label)} ↗</a>`;
 };
 
-export function layout({ title, body, brand, user, canonical, maintenance }) {
+export function layout({ title, body, brand, user, canonical, maintenance, preview }) {
+  if (preview) body=body.replace(/<form\b[^>]*method="post"[^>]*>[\s\S]*?<\/form>/gi,'<p>Submissions are disabled in this preview.</p>').replaceAll('href="/signup"','href="/plans"').replaceAll('href="/workspace"','href="/catalog"');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${escape(title ? title + ' | ' + brand : brand + ' — Laundromat Owner Playbook & Management Portal')}</title>
@@ -28,15 +29,15 @@ export function layout({ title, body, brand, user, canonical, maintenance }) {
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script><script src="/equipment.js" defer></script></head><body>
   <a class="skip" href="#content">Skip to content</a>
-  <header><div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
-  <nav aria-label="Main navigation">${link('/#playbook','Owner playbook')}${link('/catalog','Equipment catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}</nav>
-  <div class="nav-actions">${user ? link('/workspace','Workspace','button') : `${link('/login','Sign in','button outline')}${link('/signup','Get started','button')}`}</div></div></header>
+  <header>${preview?`<div class="environment environment-${escape(preview)}">${escape(preview.toUpperCase())}</div>`:''}<div class="wrap navbar"><a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>${escape(brand)}</a>
+  <nav aria-label="Main navigation">${link('/#playbook','Owner playbook')}${link('/catalog','Equipment catalog')}${preview?'':link('/ask','Ask AI')}${link('/plans','Plans')}</nav>
+  <div class="nav-actions">${preview ? '<strong>Read-only preview</strong>' : user ? link('/workspace','Workspace','button') : `${link('/login','Sign in','button outline')}${link('/signup','Get started','button')}`}</div></div></header>
   <main class="wrap" id="content">${maintenance ? `<aside class="maintenance-notice" aria-label="Maintenance notice">
     <a href="/workspace/maintenance">Maintenance calendar</a>
     <span>${maintenance.due || maintenance.upcoming ? `${maintenance.due} due now or overdue · ${maintenance.upcoming} due in the next 30 days` : 'No scheduled maintenance due in the next 30 days'}</span>
   </aside>` : ''}${body}</main>
   <footer><div class="wrap"><div class="footer-brand"><strong>${escape(brand)}</strong><span>Practical systems for thriving laundromat owners</span></div>
-  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}${link('/laundry-services','Laundry services')}${link('/terms','Terms of Use')}${link('/privacy','Privacy Policy')}</div></div></footer></body></html>`;
+  <div class="footer-links">${link('/#playbook','Playbook')}${link('/catalog','Catalog')}${preview?'':link('/ask','Ask AI')}${link('/plans','Plans')}${link('/payment-savings','Payment savings')}${link('/laundry-services','Laundry services')}${link('/terms','Terms of Use')}${link('/privacy','Privacy Policy')}</div></div></footer></body></html>`;
 }
 
 const searchBox = (term = '', groups = [], active = '') => `<form class="search" action="/catalog">

@@ -32,7 +32,7 @@ test('seven project profiles, separate admin identities and Chicago launch date'
 
 test('persistent manual lifecycle, blocked work, replay, stale review and release denial',t=>{
   const file=fixture(t);
-  let store=openWorkflow(file);
+  let store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
   t.after(()=>store.close());
   let current;
   const sha='a'.repeat(40);
@@ -73,7 +73,7 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   run('preflight','ops');
   assert.throws(()=>run('queue','ops'),/unavailable/);
   store.close();
-  store=openWorkflow(file);
+  store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
   assert.deepEqual(store.list(),[current]);
   assert.equal(store.history(current.id).length,current.version);
   run('changed','dev');
