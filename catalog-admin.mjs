@@ -378,7 +378,7 @@ export function registerCatalogAdmin(app, privatePage, protectedWrite) {
       ${part.is_kit?`<h2>Kit components</h2>${list(relations.components,row=>`${row.quantity} × ${partLink(row.part_id,row.name+' · '+row.part_number)}`)}`:''}
       </section></div></section>`);
   });
-  app.get('/catalog/admin',privatePage,adminOnly,(req,res)=>res.page('Catalog administration',`<section class="section"><h1>Catalog administration</h1>${menu()}</section>`));
+  app.get('/catalog/admin',privatePage,adminOnly,(req,res)=>res.page('Catalog administration',`<section class="section"><h1>Catalog administration</h1>${req.user.agentRole?'<p><a href="/admin/agents">Tickets</a></p>':''}${menu()}</section>`));
   app.get('/catalog/admin/:type',privatePage,adminOnly,async(req,res)=>{
     const type=req.params.type;
     if (!Object.hasOwn(definitions,type)) return res.sendStatus(404);

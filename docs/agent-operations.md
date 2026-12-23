@@ -4,7 +4,7 @@
 
 The hosted scheduler uses the same private ticket database as Admin. Owners can pause dispatch in Agent Operations. An existing run must checkpoint before further writes. The cPanel cron runs kick.sh every five minutes, checks the Chicago clock and selects a ticket only on weekdays from 06:00 inclusive to 18:00 exclusive. It starts on December 24. The separate scheduled Codex coordinator checks work hourly from 06:00 through 17:00. It needs the configured local checkout, GitHub credentials and SSH transport. The server can assign work and send delay notices if that workstation is offline. It cannot run Codex itself.
 
-Morning work continues across noon and overnight. A second assignment may start in the afternoon slot from 13:00 if the first implementation has reached a verified PR handoff. This does not grant product acceptance or release. The next slot reuses any unfinished assignment. A blocked ticket stays assigned. Sam alerts the owner once per block event and at most once per ticket per day for a 75-minute stall. Do not re-send a pending SMTP attempt until delivery has been reconciled.
+Morning work continues across noon and overnight. A second assignment may start in the afternoon slot from 13:00 if the first implementation has reached a verified PR handoff. This does not grant product acceptance or release. The next slot reuses any unfinished assignment. A blocked ticket keeps its dependency and responsible party but leaves dispatch. Once regular implementation work clears, recheck status immediately for bugs in the same window. Each bug gets its own dispatch record. Include ticket-flow.mjs when installing the private runner. Sam alerts the owner once per block event and at most once per ticket per day for a 75-minute stall. Do not re-send a pending SMTP attempt until delivery has been reconciled.
 
 The private host directory is ~/private/laundry-center-agents. Run the following commands through the verified cPanel SSH helper from the trusted checkout. Use the server's Node 24 executable. The status command can reserve the current slot. Never transmit personal information, secrets, or raw email as a handoff.
 
@@ -57,8 +57,29 @@ The expected response shape is shown below. Proposals require review by the assi
 
 1. Use the pinned Node version and install dependencies. Create a private directory accessible only to the application account. Set LC_AGENT_DATABASE to an absolute path for a new SQLite file there. Never point it at the CMS store. On the first authorized visit, controls and events are created idempotently. The initial state is paused.
 2. In the server environment, assign LC_AGENT_OWNER_ID to the sponsor's verified active platform admin user ID. For each role use a distinct authorized active admin operator ID in LC_AGENT_PM_ID, LC_AGENT_PDM_ID, LC_AGENT_PO_ID, LC_AGENT_BA_ID, LC_AGENT_DEV_ID, LC_AGENT_QA_ID and LC_AGENT_OPS_ID. Missing or multiply assigned identities cannot act. Do not grant global admin access to bots. Leave missing roles unassigned. These operators record reviewed work on behalf of profiles. This is a global product board. All assigned operators can read the board. Never store raw customer messages, secrets or tenant data here.
-3. Restart the private instance. Open Workspace → Agent operations at /admin/agents. As owner, expand configure, optionally enter the launch date and select Open. Save, then use suggest. Each ticket lists only the acting operator’s available actions. Expand History to inspect earlier evidence. Refresh after conflicts. The server checks the session, CSRF token, role, ticket version, unique submission ID and required fields.
+3. Restart the private instance. Open Workspace → Tickets and agent operations at /admin/agents. As owner, expand configure, optionally enter the launch date and select Open. Save, then use suggest. Each ticket lists only the acting operator’s available actions. Expand History to inspect earlier evidence. Refresh after conflicts. The server checks the session, CSRF token, role, ticket version, unique submission ID and required fields.
 4. Download the current Chicago day’s live Markdown summary at /admin/agents/report. Archive a reviewed copy privately if needed. It is generated on demand. No delivery, historical snapshot or customer adoption measurement is implied. Countdown includes today and excludes launch day.
+
+## Admin tickets
+
+Start with New ticket and a prompt. Title defaults to the first line. Use Report a bug for a system issue, a release ID or a linked defect from a ticket. Record reproduction steps and classify the impact. Review the original prompt, product assessment, linked issues and immutable activity on the detail page. Historical snapshots use the same display stages without rewriting events.
+
+| Stage | Handoff |
+|---|---|
+| Gathering Info | Owner or Maria clarifies the request and completes intake. |
+| Business Justification | John has recorded the reason, priority and acceptance criteria. Mike reviews dependencies. |
+| Meets DOR | Mike has verified readiness, development prompt, test scenarios and recovery plan. |
+| WIP | Tom claims one branch and implements the change. |
+| RFA | John validates the submitted commit against the criteria. |
+| RFT | Vicki tests that commit. Sarah checks preflight after QA passes. |
+| Merged | Sarah records the tested STAGING to MASTER merge with both commits. |
+| Release | Sarah records production promotion with the release ID, artifact and health evidence. |
+| Production Verification | Independent QA starts checks on that release. |
+| Done | QA confirms smoke and sanity tests. Open non-core defects remain separate tickets. |
+
+Bugs follow the same stages. Choose regular work before bugs, then priority and oldest ID. Core bugs prevent merge, release and completion. QA rejection files a linked core bug and returns the work for fresh review. Failed production verification files a linked core bug and marks the original Blocked. Resolve the dependency before resuming and repeat verification. For minor findings file a non-core bug instead of rejecting. Blocked work records the reason, dependency and responsible party.
+
+The hosted implementation broker still handles submit only. For Admin actions requiring proof, provision LC_TICKET_EVIDENCE as a private absolute directory readable but not writable by the app. A separate trusted issuer must check the actual provider evidence and write the role's Ed25519 public PEM as ROLE.pub and a receipt named LC-ID-vVERSION-ACTION.json using the current numeric ticket ID and version. The receipt holds payload (a JSON string containing expires in Unix milliseconds and claim) and signature (base64 Ed25519 over the UTF-8 payload). The claim is the exact verification object in agent-workflow.mjs with undefined values omitted. Use a maximum five-minute lifetime. Keep signing keys outside the app. Never issue receipts from form contents alone. Without role mappings and independent issuers, stop at the first missing approval.
 
 ## Role checklist
 
@@ -68,15 +89,15 @@ The times below are examples for manual reviews. The active scheduler uses the C
 |---|---|---|
 | 07:00 | Sam · pm | Reconcile open work, checks and risks. Use plan to record milestone, date and dependencies. Block with a reason, dependency and responsible party. Resume only after documenting resolution. |
 | 07:10 | Maria · po | Suggest or discover, then record research findings with dated sources, consent and assumptions. Use redacted summaries. Outreach stays in draft. |
-| 07:10 | John · pdm | Discover or research, then prioritize. Include criteria, ROI range, time to return, metric, baseline, target and window. Label unknowns. Priority 1 goes first, then oldest ticket. |
+| 07:10 | John · pdm | Discover or research, then prioritize. Include justification and acceptance criteria. Add ROI, time to return, metric, baseline, target and window when useful. Label unknowns. Priority 1 goes first, then oldest ticket. |
 | 08:00 | Mike · ba | Refine the highest priority item, then record prompt, access rules, estimate, scenarios and recovery plan with ready. Seek clarification for missing facts. |
 | After ready | Tom · dev | Claim one ticket, use an isolated branch, run checks, submit PR, full SHA, test results and acceptance mapping. Use changed if a reviewed commit moves. |
 | After submit | John · pdm | Verify the exact SHA against each criterion. Accept with a walkthrough or return with reasons. Use revise to restart discovery on material scope changes. |
 | After acceptance | Vicki · qa | Test a clean checkout of the same SHA. Reject with defect reference, severity and reproduction or pass with regression and telemetry evidence. A fix requires fresh reviews. |
-| 15:00 | Sarah · ops | Record preflight provenance, recovery evidence and blockers. Ready for Release is the current ceiling. No merge or deployment occurs. |
+| 15:00 | Sarah · ops | Record preflight provenance, recovery evidence and blockers. Record Merged after tested STAGING reaches MASTER, then Release after promotion. These actions record evidence and never deploy. |
 | 17:00 | John and Sam | Review the daily report, add measured evidence, rank tomorrow’s work and identify decisions for Gabe. Record no release when appropriate. |
 
-The server serializes writes with BEGIN IMMEDIATE. The latest event snapshot defines the current state. SQLite triggers reject event edits and deletes through ordinary SQL. The host administrator still controls the file. Manual evidence is self-reported. No provider verifies PR heads or CI. The code reserves release states but rejects promotion until trusted integrations exist. Never interpret a recorded pass as remote CI success.
+The server serializes writes with BEGIN IMMEDIATE. The latest event snapshot defines the current state. SQLite triggers reject event edits and deletes through ordinary SQL. The host administrator still controls the file. Independent receipts are required from submission through production verification. Missing integrations prevent those transitions. Never interpret a recorded pass as remote CI success.
 
 ## Pause and recovery
 

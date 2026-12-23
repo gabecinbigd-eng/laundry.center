@@ -1,3 +1,4 @@
+import {actionable,isBug,workOrder} from './ticket-flow.mjs';
 const clock = new Intl.DateTimeFormat('en-US', {
   timeZone:'America/Chicago', weekday:'short', year:'numeric', month:'2-digit', day:'2-digit',
   hour:'2-digit', minute:'2-digit', hourCycle:'h23'
@@ -10,9 +11,14 @@ export function windowAt(now) {
 }
 export function choose(rows,prior,window) {
   if (!window) return null;
-  const active=rows.filter(t=>!['Closed','Canceled','Released','Monitoring','Ready for Acceptance','Ready for Testing','In Testing','Ready for Release','Release Queued','Deploying'].includes(t.state));
+  const active=rows.filter(actionable).sort(workOrder);
   const previous=active.find(t=>t.id===prior?.ticket);
-  if(previous) return previous;
-  if(prior?.date===window.date && prior.slot===window.slot) return null;
-  return active.sort((a,b)=>(a.priority??Infinity)-(b.priority??Infinity)||a.id-b.id)[0]??null;
+  // Never abandon a current development claim. A blocked ticket frees the queue.
+  const wip=active.find(t=>t.state==='In Development');
+  if(wip) return wip;
+  const regular=active.find(t=>!isBug(t));
+  if(previous && (!isBug(previous)||!regular)) return previous;
+  if(!regular) return active[0]??null;
+  const slotUsed=prior?.date===window.date && prior.slot.split(':')[0]===window.slot;
+  return slotUsed ? null : regular;
 }

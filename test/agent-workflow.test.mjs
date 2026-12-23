@@ -74,7 +74,11 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   assert.throws(()=>run('queue','ops'),/unavailable/);
   store.close();
   store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
-  assert.deepEqual(store.list(),[current]);
+  const [defect,reopened]=store.list();
+  assert.deepEqual(reopened,current);
+  assert.equal(defect.kind,'bug');
+  assert.equal(defect.parentId,current.id);
+  assert.equal(defect.reproduction,'fixture');
   assert.equal(store.history(current.id).length,current.version);
   run('changed','dev');
   assert.equal(current.qa,undefined);
@@ -103,5 +107,13 @@ test('admin endpoints restrict access, escape content and export report',async t
   assert.equal((await post({...configure,csrf:'test'})).status,303);
   assert.equal((await post({csrf:'test',action:'suggest',title:'<hi>',need:'test',request:randomUUID()})).status,303);
   assert.match(await (await fetch(url,{headers})).text(),/&lt;hi&gt;/);
+  const response=await post({csrf:'test',action:'bug',need:'<broken>',parentId:'LC-1',impact:'core',request:randomUUID()});
+  assert.equal(response.headers.get('location'),'/admin/agents?id=2');
+  const read=async path=>(await fetch(url+path,{headers})).text();
+  assert.match(await read('?id=1'),/Core bugs prevent completion · LC-2/);
+  assert.match(await read('?id=2'),/Parent LC-1/);
+  const bugs=await read('?filter=bug&q=broken');
+  assert.match(bugs,/&lt;broken&gt;/);
+  assert.doesNotMatch(bugs,/&lt;hi&gt;|<broken>/);
   assert.match(await (await fetch(url+'/report',{headers})).text(),/No release/);
 });

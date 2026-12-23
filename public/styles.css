@@ -260,3 +260,30 @@ footer .wrap{padding-block:20px}
 .environment-dev{background:#b91c1c}
 .environment-staging{background:#facc15;color:#241f00}
 .environment-master{background:#14743a}
+
+/* Private ticket board */
+.lc-board{max-width:960px;margin:3rem auto;overflow-wrap:anywhere}
+.lc-board h1{font-size:clamp(2rem,5vw,3.3rem);margin:0}
+.lc-board h2{font-size:1.65rem}
+.lc-board h3{margin:1.5rem 0 .5rem}
+.lc-board details,.lc-board aside{border-top:1px solid var(--line);padding:.85rem 0}
+.lc-board aside{margin-top:2rem;border:0}
+.lc-board summary{font-weight:650;cursor:pointer;color:var(--accent)}
+.lc-board .lc-action{background:white;border:1px solid var(--line);border-radius:.75rem;margin:.5rem 0;padding:1rem}
+.lc-board form,.lc-board label{display:grid;gap:.45rem;min-width:0;font-weight:600}
+.lc-board form{gap:1rem;margin:1rem 0 .25rem}
+.lc-board input,.lc-board textarea,.lc-board select{padding:.72rem;width:100%;min-width:0;border:1px solid #8c999d;border-radius:.45rem;font:inherit;font-weight:400;background:white;color:var(--ink)}
+.lc-board form button{justify-self:start}
+.lc-board .lc-filters{grid-template-columns:1fr 12rem auto;align-items:end;margin:1.8rem 0 1rem}
+.lc-row{display:grid;align-items:center;grid-template-columns:8rem 1fr auto;gap:1rem;padding:1rem;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lc-row:hover{background:var(--accent-soft)}
+.lc-row small{display:block;color:var(--muted)}
+.lc-number{font-weight:650;color:var(--accent)}
+.lc-state,.lc-progress li{font-size:.84rem;padding:.32rem .72rem;background:var(--accent-soft);color:#07515a;border-radius:.45rem}
+.lc-progress{list-style:none;display:flex;flex-wrap:wrap;padding:0;gap:.35rem}
+.lc-progress li{background:#edeae5;color:#414e54}
+.lc-progress [aria-current]{background:var(--accent);color:white;font-weight:700}
+.lc-alert{background:#ffe9dc;color:#852a11;padding:.65rem;border-radius:.5rem}
+.lc-text{white-space:pre-wrap;margin:0 0 .6rem}
+.lc-board dt{font-weight:700}
+@media(max-width:650px){.lc-board .lc-filters,.lc-row{grid-template-columns:1fr;gap:.5rem}.lc-state{justify-self:start}.lc-board{margin:1.5rem auto}}
