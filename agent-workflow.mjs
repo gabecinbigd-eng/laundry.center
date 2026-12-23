@@ -31,7 +31,7 @@ export const actions = {
   monitor: ['pdm','Released','Monitoring','observations'],
   close: ['pdm','Monitoring','Closed','outcome'],
   revise: ['pdm','Prioritized Backlog|Refinement|Ready for Development|In Development|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release|Returned for Fix','Discovery','reason'],
-  changed: ['dev','Ready for Acceptance|Ready for Testing|In Testing|Ready for Release','Returned for Fix','reason'],
+  changed: ['dev','Blocked|Ready for Acceptance|Ready for Testing|In Testing|Ready for Release','Returned for Fix','reason'],
   plan: ['pm','*',null,'milestone due dependencies'],
   cancel: ['pdm','*','Canceled','reason'],
   block: [Object.keys(team).join(' '),'*','Blocked','reason dependency responsible'],
@@ -45,7 +45,8 @@ export function choices(role,state='') {
   });
 }
 
-export function openWorkflow(path) {
+// Only a trusted adapter can provide an attestation. Form values never supply this callback.
+export function openWorkflow(path, verifyCandidate = () => false) {
   const db = new DatabaseSync(path);
   db.exec(`PRAGMA busy_timeout=3000;
     CREATE TABLE IF NOT EXISTS controls (
@@ -95,10 +96,26 @@ export function openWorkflow(path) {
       const next=old?{...old}:{id:(records[0]?.id||0)+1,version:0};
       next.version++;
       next.state=actions[action][2] || old.state;
+      if(['submit','accept','test','pass','preflight'].includes(action)) {
+        check(!/^0+$/.test(fields.sha) && verifyCandidate({
+          ticket:old.id,version:old.version,action,sha:fields.sha,pr:fields.pr || old.pr,principal
+        })===true,'Verified candidate evidence required');
+      }
+      if(action==='changed') {
+        check(old.author===principal,'Original developer required');
+        if(old.state==='Blocked') {
+          check(['Ready for Acceptance','Ready for Testing','In Testing','Ready for Release'].includes(old.previous));
+          next.state='Blocked';
+          next.previous='Returned for Fix';
+        }
+      }
       if(action==='block') next.previous=old.state;
       if(action==='resume') {
         if(old.previous==='In Development') check(!records.some(t=>t.state==='In Development'),'Development busy');
-        next.state=old.previous;
+        // A block interrupts review. Require a new submission even if the head appears unchanged.
+        next.state=['Ready for Acceptance','Ready for Testing','In Testing','Ready for Release'].includes(old.previous)
+          ? 'Returned for Fix' : old.previous;
+        delete next.previous;
       }
       if(action==='refine'||action==='claim') {
         const eligible=records.filter(t=>choices(role,t.state).includes(action)).sort((a,b)=>a.priority-b.priority||a.id-b.id);
@@ -120,7 +137,7 @@ export function openWorkflow(path) {
       if(action==='pass') next.qa=principal;
       if(['queue','stage','smoke','release','incident','restored','monitor','close'].includes(action))
         throw new WorkflowError('Release adapter unavailable. Protected CI and staging evidence required.');
-      if(['Returned for Fix','Discovery'].includes(next.state) && action!=='research') {
+      if(action==='changed'||(['Returned for Fix','Discovery'].includes(next.state) && action!=='research')) {
         for(const key of ['sha','author','product','tester','qa','pr']) delete next[key];
       }
       for(const key of ['title','priority','milestone','due','sha','pr','metric','target','baseline','window'])

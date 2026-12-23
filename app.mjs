@@ -1,3 +1,4 @@
+import {previewMode,previewGuard} from './preview.mjs';
 import { canonicalRedirect,laundryOrigin,legacyOrigin,publicOrigin } from './public-origin.mjs';
 import { termsPage,privacyPage } from './legal-pages.mjs';
 import { registerSocialSignIn } from './social-signin.mjs';
@@ -51,6 +52,7 @@ import { valuationPage } from './valuation-views.mjs';
 import { valuationPdf } from './valuation-pdf.mjs';
 
 const production = process.env.NODE_ENV === 'production';
+const preview = previewMode(process.env);
 const primaryOrigin = publicOrigin();
 if (production && !primaryOrigin.startsWith('https://')) throw new Error('PUBLIC_URL must use HTTPS in production.');
 const configuredBrand = process.env.BRAND_NAME;
@@ -71,6 +73,7 @@ function createApplication(origin) {
     });
     next();
   });
+  if (preview) app.use(previewGuard(preview));
   app.use(express.static(fileURLToPath(new URL('./public/', import.meta.url))));
   app.all('/mcp', express.json({ limit:'256kb' }), (req,res)=>handleMcp(req,res,origin));
   app.post('/billing/stripe/webhook',express.raw({type:'application/json',limit:'256kb'}),stripeWebhook);
@@ -99,7 +102,7 @@ function createApplication(origin) {
     if (eligible) {
       req.maintenance = (await fleetMaintenance(req.user.org_id)).filter(row=>locationAllowed(req.user,row.location_id));
     }
-    res.page = (title, body, path = '') => res.send(view.layout({ title, body, brand, user: req.user, canonical: path && origin + path, maintenance: req.maintenance && maintenanceAlert(req.maintenance) }));
+    res.page = (title, body, path = '') => res.send(view.layout({ title, body, brand, preview, user: req.user, canonical: path && origin + path, maintenance: req.maintenance && maintenanceAlert(req.maintenance) }));
     next();
   });
   app.get('/terms',(req,res)=>res.page('Terms of Use',termsPage,'/terms'));
