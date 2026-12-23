@@ -1,0 +1,4 @@
+interface:
+  display_name: "Process Tickets"
+  short_description: "Run eligible Laundry.center work through verification"
+  default_prompt: "Use $process-tickets to select and complete eligible Laundry.center work."
