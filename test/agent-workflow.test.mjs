@@ -16,8 +16,8 @@ function fixture(t) {
 }
 const owner={role:'owner',principal:'1'};
 const configure={action:'configure',paused:'0',launch:'',version:0,request:randomUUID()};
-test('seven project profiles, separate admin identities and Chicago launch date',()=>{
-  assert.equal(Object.keys(team).length,7);
+test('eight project profiles, separate admin identities and Chicago launch date',()=>{
+  assert.equal(Object.keys(team).length,8);
   for(const [id,p] of Object.entries(team)) {
     const file=readFileSync(new URL('../.codex/agents/'+id+'.toml',import.meta.url),'utf8');
     assert.ok(file.includes(p.email)&&file.includes('name = "'+id+'"'));
@@ -32,7 +32,7 @@ test('seven project profiles, separate admin identities and Chicago launch date'
 
 test('persistent manual lifecycle, blocked work, replay, stale review and release denial',t=>{
   const file=fixture(t);
-  let store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
+  let store=openWorkflow(file, ({sha,pr,action})=>action==='screen'||sha==='a'.repeat(40) && pr==='fixture');
   t.after(()=>store.close());
   let current;
   const sha='a'.repeat(40);
@@ -51,6 +51,9 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   run('discover','po');
   assert.throws(()=>run('prioritize','po'),/denied/);
   run('prioritize','pdm');
+  assert.throws(()=>run('refine','ba'),/denied/);
+  assert.throws(()=>run('screen','sec',{},'pdm'),/Independent/);
+  run('screen','sec');
   run('refine','ba');
   run('block','ba');
   assert.throws(()=>run('ready','ba'),/denied/);
@@ -73,7 +76,7 @@ test('persistent manual lifecycle, blocked work, replay, stale review and releas
   run('preflight','ops');
   assert.throws(()=>run('queue','ops'),/unavailable/);
   store.close();
-  store=openWorkflow(file, ({sha,pr})=>sha==='a'.repeat(40) && pr==='fixture');
+  store=openWorkflow(file, ({sha,pr,action})=>action==='screen'||sha==='a'.repeat(40) && pr==='fixture');
   const [defect,reopened]=store.list();
   assert.deepEqual(reopened,current);
   assert.equal(defect.kind,'bug');

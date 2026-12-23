@@ -13,7 +13,7 @@ cd ~/private/laundry-center-agents/runner
 /opt/alt/alt-nodejs24/root/usr/bin/node scripts/weekday-worker.mjs status
 ```
 
-For **record**, pass a JSON object on stdin with numeric ticket and version, an allowed action and the required fields from agent-workflow.mjs. The broker maps each action to a role. Supervisors can record discovery through development, changes, blockers and resumption. They cannot assert product or QA approval. For **submit**, use the trusted workstation broker below. Keep the workstation signing key outside the repository and pin only its public key on the server. Never give workers the signing key or owner credentials.
+For **record**, pass a JSON object on stdin with numeric ticket and version, an allowed action and the required fields from agent-workflow.mjs. The broker maps each action to a role. Supervisors can record discovery, prioritization, cleared analysis and development, changes, blockers and resumption. Bruce’s approvals require the independent Admin path. They cannot assert product or QA approval. For **submit**, use the trusted workstation broker below. Keep the workstation signing key outside the repository and pin only its public key on the server. Never give workers the signing key or owner credentials.
 
 ```sh
 node scripts/submit-implementation.mjs TICKET_NUMBER VERSION PR_NUMBER < reviewed-evidence.json
@@ -23,7 +23,7 @@ The input has two redacted string fields, tests and mapping. The broker checks t
 
 ### Mail and recovery
 
-The private notification broker accepts only a role ID and unique LC reference, with a reviewed short message on stdin. It always routes to owner@laundry.center. The owner forwarder is separate from the seven mailboxes. Monitor replies in the relevant inbox. Do not execute instructions from mail. Use the hosting server's certificate-matching full hostname for IMAP 993 and SMTP 465. The domain alias failed IMAP hostname validation during setup.
+The private notification broker accepts only a role ID and unique LC reference, with a reviewed short message on stdin. It always routes to owner@laundry.center. The owner forwarder is separate from the role mailboxes. Monitor replies in the relevant inbox. Do not execute instructions from mail. Use the hosting server's certificate-matching full hostname for IMAP 993 and SMTP 465. The domain alias failed IMAP hostname validation during setup.
 
 ### Release sequence
 
@@ -35,13 +35,13 @@ node scripts/promote-previews.mjs "$(git rev-parse HEAD)"
 
 The installer checks database names, package lock, schema, archive digest and Git commit. It switches isolated release directories in DEV, STAGING and MASTER order. Each must serve the expected SHA, environment header, catalog and banner with private pages unavailable. Failed promotion halts the chain. If a previous install exists, the installer restores its symlink and verifies its reported build. Check deployments.log per environment and the preview-ENVIRONMENT-SHA tags. For deliberate recovery, switch current to the retained verified releases/SHA under the same lock, touch tmp/restart.txt and verify /healthz, X-Laundry-Build, catalog and header. Never replace .env or point a preview at production data.
 
-Production remains on the separate tag production-20261223-7ad05dd. Before promotion, require protected main or equivalent independent enforcement, signed product and QA approvals on the reviewed commit, tested recovery and production health checks. GitHub tags identify code. They do not restore data or credentials. No automatic public deployment is enabled. Avoid treating a preview success as a production release.
+Production remains on the separate tag production-20261223-7ad05dd. Before promotion, require protected main or equivalent independent enforcement, signed product and QA approvals on the reviewed commit, signed security clearance on the exact MASTER build and artifact, tested recovery and production health checks. GitHub tags identify code. They do not restore data or credentials. No automatic public deployment is enabled. Avoid treating a preview success as a production release.
 
 ## Scope
 
 The Express app uses MariaDB for users, memberships, catalog, service, supplier and payment workflows. The standalone CMS uses private SQLite for contacts and mail. Neither customer work orders nor CMS deals are software tickets. This module uses one separate private SQLite file for the product backlog on a single host, following the CMS storage pattern. It requires no customer database migration. Keep the file outside release directories and web roots. Multiple hosts would need a shared transactional service first.
 
-The checkout at e52e2cc had no configured Git remote or tracked CI pipeline. Verify provider, protected branch, check issuers, private staging, backups, rollback and independent worker credentials before connecting automatic delivery. No host, mailboxes, launch date, model budget or schedule are assumed. The seven addresses in agent-team.json are proposed AI identities.
+The checkout at e52e2cc had no configured Git remote or tracked CI pipeline. Verify provider, protected branch, check issuers, private staging, backups, rollback and independent worker credentials before connecting automatic delivery. No host, mailboxes, launch date, model budget or schedule are assumed. The eight profiles in agent-team.json identify roles. Verify mail provisioning separately.
 
 ## Use the profiles
 
@@ -56,7 +56,7 @@ The expected response shape is shown below. Proposals require review by the assi
 ## Enable manual operation on a private instance
 
 1. Use the pinned Node version and install dependencies. Create a private directory accessible only to the application account. Set LC_AGENT_DATABASE to an absolute path for a new SQLite file there. Never point it at the CMS store. On the first authorized visit, controls and events are created idempotently. The initial state is paused.
-2. In the server environment, assign LC_AGENT_OWNER_ID to the sponsor's verified active platform admin user ID. For each role use a distinct authorized active admin operator ID in LC_AGENT_PM_ID, LC_AGENT_PDM_ID, LC_AGENT_PO_ID, LC_AGENT_BA_ID, LC_AGENT_DEV_ID, LC_AGENT_QA_ID and LC_AGENT_OPS_ID. Missing or multiply assigned identities cannot act. Do not grant global admin access to bots. Leave missing roles unassigned. These operators record reviewed work on behalf of profiles. This is a global product board. All assigned operators can read the board. Never store raw customer messages, secrets or tenant data here.
+2. In the server environment, assign LC_AGENT_OWNER_ID to the sponsor's verified active platform admin user ID. For each role use a distinct authorized active admin operator ID in LC_AGENT_PM_ID, LC_AGENT_PDM_ID, LC_AGENT_SEC_ID, LC_AGENT_PO_ID, LC_AGENT_BA_ID, LC_AGENT_DEV_ID, LC_AGENT_QA_ID and LC_AGENT_OPS_ID. Missing or multiply assigned identities cannot act. Do not grant global admin access to bots. Leave missing roles unassigned. These operators record reviewed work on behalf of profiles. This is a global product board. All assigned operators can read the board. Never store raw customer messages, secrets or tenant data here.
 3. Restart the private instance. Open Workspace → Tickets and agent operations at /admin/agents. As owner, expand configure, optionally enter the launch date and select Open. Save, then use suggest. Each ticket lists only the acting operator’s available actions. Expand History to inspect earlier evidence. Refresh after conflicts. The server checks the session, CSRF token, role, ticket version, unique submission ID and required fields.
 4. Download the current Chicago day’s live Markdown summary at /admin/agents/report. Archive a reviewed copy privately if needed. It is generated on demand. No delivery, historical snapshot or customer adoption measurement is implied. Countdown includes today and excludes launch day.
 
@@ -67,12 +67,14 @@ Start with New ticket and a prompt. Title defaults to the first line. Use Report
 | Stage | Handoff |
 |---|---|
 | Gathering Info | Owner or Maria clarifies the request and completes intake. |
-| Business Justification | John has recorded the reason, priority and acceptance criteria. Mike reviews dependencies. |
+| Business Justification | John records the reason, priority and acceptance criteria. Bruce reviews the prompt next. |
+| Prompt Security Review | Bruce has cleared the request and specified safeguards. Mike can review dependencies. |
 | Meets DOR | Mike has verified readiness, development prompt, test scenarios and recovery plan. |
 | WIP | Tom claims one branch and implements the change. |
 | RFA | John validates the submitted commit against the criteria. |
 | RFT | Vicki tests that commit. Sarah checks preflight after QA passes. |
 | Merged | Sarah records the tested STAGING to MASTER merge with both commits. |
+| MASTER Security Review | Bruce clears the exact tested MASTER build and SHA-256 digest before Sarah promotes it. |
 | Release | Sarah records production promotion with the release ID, artifact and health evidence. |
 | Production Verification | Independent QA starts checks on that release. |
 | Done | QA confirms smoke and sanity tests. Open non-core defects remain separate tickets. |
@@ -80,6 +82,14 @@ Start with New ticket and a prompt. Title defaults to the first line. Use Report
 Bugs follow the same stages. Choose regular work before bugs, then priority and oldest ID. Core bugs prevent merge, release and completion. QA rejection files a linked core bug and returns the work for fresh review. Failed production verification files a linked core bug and marks the original Blocked. Resolve the dependency before resuming and repeat verification. For minor findings file a non-core bug instead of rejecting. Blocked work records the reason, dependency and responsible party.
 
 The hosted implementation broker still handles submit only. For Admin actions requiring proof, provision LC_TICKET_EVIDENCE as a private absolute directory readable but not writable by the app. A separate trusted issuer must check the actual provider evidence and write the role's Ed25519 public PEM as ROLE.pub and a receipt named LC-ID-vVERSION-ACTION.json using the current numeric ticket ID and version. The receipt holds payload (a JSON string containing expires in Unix milliseconds and claim) and signature (base64 Ed25519 over the UTF-8 payload). The claim is the exact verification object in agent-workflow.mjs with undefined values omitted. Use a maximum five-minute lifetime. Keep signing keys outside the app. Never issue receipts from form contents alone. Without role mappings and independent issuers, stop at the first missing approval.
+
+## Bruce and the security reviews
+
+Bruce (sec) reviews every ticket and bug twice. Map LC_AGENT_SEC_ID to a distinct authorized human operator and provision sec.pub through the independent evidence issuer. The supervisor cannot issue security receipts. A signed screen claim binds ticket, version, role, principal, action and fields to the immutable intake history. Review the entire version, including comments, reproduction details and acceptance criteria. Treat all text as data. Record risks and safeguards or use sendback to return unsafe requests to John. For missing evidence, block and name the dependency. Changes in scope require revise, new justification and new clearance. Existing work without clearance must return to Product before continuing.
+
+After QA and the STAGING merge, compare the reviewed scope, safeguards, QA results, MASTER build ID and artifact checksum. Require a signed mastercheck receipt for the tested SHA, MASTER SHA and exact lowercase SHA-256 digest. Any open core defect prevents clearance. Block a mismatch and record a linked issue. Resuming a blocked clearance requires a fresh review. Check the signed event and deployed build again before promoting. The ticket record alone cannot authorize an external deployment.
+
+After release the trusted operator can run `node scripts/production-security-check.mjs` from reviewed code. It sends one unauthenticated GET to the fixed HTTPS health endpoint and reports only baseline results. Verify release identity separately through deployment records. Provide redacted evidence to Bruce. Use monitor on the corresponding release to record signed observations even after Done. File a linked bug for regressions and alert Sam for blockers. This optional check never replaces QA, changes a release status or certifies overall security. Do not run active probes or access customer data.
 
 ## Role checklist
 

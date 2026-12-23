@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { actions, openWorkflow, WorkflowError } from '../agent-workflow.mjs';
 
 test('a changed candidate reported while blocked cannot retain release approval', t => {
-  const db = openWorkflow(':memory:', ({sha})=>sha==='a'.repeat(40));
+  const db = openWorkflow(':memory:', ({sha,action})=>action==='screen'||sha==='a'.repeat(40));
   t.after(() => db.close());
   db.apply({role:'owner', principal:'owner'}, {
     action:'configure', request:randomUUID(), paused:'0', launch:'', version:0
@@ -18,7 +18,7 @@ test('a changed candidate reported while blocked cannot retain release approval'
       ...input, priority:'1', checksPassed:'yes', sha:'a'.repeat(40), ...extra
     });
   }
-  for (const pair of ['po suggest','po discover','pdm prioritize','ba refine','ba ready',
+  for (const pair of ['po suggest','po discover','pdm prioritize','sec screen','ba refine','ba ready',
     'dev claim','dev submit','pdm accept','qa test','qa pass','pm block']) {
     step(...pair.split(' '));
   }

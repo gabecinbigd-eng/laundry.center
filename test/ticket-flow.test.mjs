@@ -19,12 +19,12 @@ function fixture(t,kind='suggest'){
     const role=actions[action][0].split(' ')[0];
     const fields=Object.fromEntries(actions[action][3].split(' ').map(k=>[k,'fixture']));
     row=store.apply({role,principal:role},{action,ticket:row.id,version:row.version,request:randomUUID(),
-      ...fields,priority:'1',sha:'a'.repeat(40),masterSha:'b'.repeat(40),checksPassed:'yes',releaseId:'R1',...extra});
+      ...fields,artifact:'d'.repeat(64),priority:'1',sha:'a'.repeat(40),masterSha:'b'.repeat(40),checksPassed:'yes',releaseId:'R1',...extra});
     return row;
   }
   return {run,create,store,current:()=>row};
 }
-const path=['discover','prioritize','refine','ready','claim','submit','accept','test','pass','preflight','merge','release','verify'];
+const path=['discover','prioritize','screen','refine','ready','claim','submit','accept','test','pass','preflight','merge','mastercheck','release','verify'];
 for(const kind of ['suggest','bug']) test(kind+' follows the full audited path with non-core defects',t=>{
   const {run,create,store,current}=fixture(t,kind);
   assert.equal(current().title,'Test prompt');
@@ -80,4 +80,56 @@ test('private approval binds fields and version and expires',t=>{
   assert.equal(check({...claim,version:11}),false);
   issue(Date.now()-1);
   assert.equal(check(claim),false);
+});
+
+test('security returns unsafe scope to Product and revision voids clearance',t=>{
+  const {run,current}=fixture(t);
+  run('discover');
+  run('prioritize');
+  assert.throws(()=>run('refine'),/denied/);
+  run('sendback');
+  assert.equal(current().criteria,undefined);
+  assert.throws(()=>run('screen'),/denied/);
+  run('prioritize');
+  run('screen');
+  run('refine');
+  run('revise');
+  assert.equal(current().screenedBy,undefined);
+  assert.equal(current().safeguards,undefined);
+  run('prioritize');
+  assert.throws(()=>run('refine'),/denied/);
+});
+test('MASTER security binds QA outcome and artifact and a blocker forces renewed clearance',t=>{
+  const {run,current}=fixture(t,'bug');
+  for(const action of path.slice(0,path.indexOf('mastercheck'))) run(action);
+  assert.throws(()=>run('release'),/denied/);
+  assert.throws(()=>run('mastercheck',{masterSha:'f'.repeat(40)}),/mismatch/);
+  assert.throws(()=>run('mastercheck',{artifact:'unknown'}),/digest/);
+  run('mastercheck');
+  assert.throws(()=>run('release',{artifact:'e'.repeat(64)}),/clearance/);
+  run('block');
+  run('resume');
+  assert.equal(current().masterReviewer,undefined);
+  assert.throws(()=>run('release'),/denied/);
+  run('mastercheck');
+  run('release');
+  assert.throws(()=>run('monitor',{releaseId:'other'}),/mismatch/);
+  assert.equal(run('monitor').state,'Released');
+  run('verify');
+  run('done');
+  assert.equal(run('monitor').state,'Done');
+});
+test('read-only production checklist reports missing response controls',async()=>{
+  const {checkBaseline}=await import('../scripts/production-security-check.mjs');
+  const headers=new Headers({
+    'content-security-policy':"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'
+  });
+  const health={status:'ok',service:'laundrocat'};
+  assert.ok(Object.values(checkBaseline(headers,health)).every(Boolean));
+  headers.delete('content-security-policy');
+  headers.set('x-powered-by','fixture');
+  const checks=checkBaseline(headers,health);
+  assert.equal(checks.contentPolicy,false);
+  assert.equal(checks.frameworkHidden,false);
 });

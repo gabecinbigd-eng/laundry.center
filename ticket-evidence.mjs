@@ -10,7 +10,7 @@ export function evidenceReader(directory) {
     try {
       const {ticket,version,role,action}=expected;
       if(!Number.isSafeInteger(ticket)||!Number.isSafeInteger(version)||
-         !['dev','qa','ops','pdm'].includes(role)||!/^[a-z]+$/.test(action)) return false;
+         !['dev','qa','ops','pdm','sec'].includes(role)||!/^[a-z]+$/.test(action)) return false;
       const key=createPublicKey(readFileSync(join(directory,role+'.pub')));
       const file=join(directory,'LC-'+ticket+'-v'+version+'-'+action+'.json');
       const {payload,signature}=JSON.parse(readFileSync(file,'utf8'));
