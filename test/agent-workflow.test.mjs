@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import express from 'express';
+import { once } from 'node:events';
+import { randomUUID } from 'node:crypto';
+import { actions, openWorkflow, team } from '../agent-workflow.mjs';
+import { countdown, identify, registerAgentAdmin } from '../agent-admin.mjs';
+
+function fixture(t) {
+  const dir=mkdtempSync(join(tmpdir(),'lc-team-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  return join(dir,'team.sqlite');
+}
+const owner={role:'owner',principal:'1'};
+const configure={action:'configure',paused:'0',launch:'',version:0,request:randomUUID()};
+test('seven project profiles, separate admin identities and Chicago launch date',()=>{
+  assert.equal(Object.keys(team).length,7);
+  for(const [id,p] of Object.entries(team)) {
+    const file=readFileSync(new URL('../.codex/agents/'+id+'.toml',import.meta.url),'utf8');
+    assert.ok(file.includes(p.email)&&file.includes('name = "'+id+'"'));
+  }
+  const user={id:1,is_admin:1,account_status:'active'};
+  assert.deepEqual(identify(user,{LC_AGENT_OWNER_ID:'1'}),owner);
+  assert.equal(identify(user,{LC_AGENT_OWNER_ID:'1',LC_AGENT_QA_ID:'1'}),undefined);
+  assert.equal(identify({...user,is_admin:0},{LC_AGENT_OWNER_ID:'1'}),undefined);
+  assert.match(countdown('2027-03-15','2027-03-12'),/3 calendar days \/ 1 weekdays/);
+  assert.equal(countdown('','2027-03-12'),'Not set');
+});
+
+test('persistent manual lifecycle, blocked work, replay, stale review and release denial',t=>{
+  const file=fixture(t);
+  let store=openWorkflow(file);
+  t.after(()=>store.close());
+  let current;
+  const sha='a'.repeat(40);
+  function run(action,role,extra={},principal=role) {
+    const fields=Object.fromEntries(actions[action][3].split(' ').map(key=>[key,'fixture']));
+    current=store.apply({role,principal},{ticket:current?.id,version:current?.version,action,request:randomUUID(),
+      ...fields,priority:'1',checksPassed:'yes',sha,...extra});
+  }
+  assert.throws(()=>run('suggest','po'),/paused/);
+  store.apply(owner,configure);
+  const request=randomUUID();
+  run('suggest','po',{request});
+  run('plan','pm');
+  assert.throws(()=>run('discover','po',{request}),/Duplicate/);
+  assert.throws(()=>run('discover','po',{version:1}),/Stale/);
+  run('discover','po');
+  assert.throws(()=>run('prioritize','po'),/denied/);
+  run('prioritize','pdm');
+  run('refine','ba');
+  run('block','ba');
+  assert.throws(()=>run('ready','ba'),/denied/);
+  run('resume','pm');
+  run('ready','ba');
+  run('claim','dev');
+  assert.throws(()=>run('submit','dev',{checksPassed:'no'}),/pass/);
+  run('submit','dev');
+  assert.throws(()=>run('accept','pdm',{},'dev'),/Self/);
+  assert.throws(()=>run('accept','pdm',{sha:'b'.repeat(40)}),/mismatch/);
+  run('accept','pdm');
+  run('test','qa');
+  run('reject','qa');
+  assert.equal(current.product,undefined);
+  run('claim','dev');
+  run('submit','dev');
+  run('accept','pdm');
+  run('test','qa');
+  run('pass','qa');
+  run('preflight','ops');
+  assert.throws(()=>run('queue','ops'),/unavailable/);
+  store.close();
+  store=openWorkflow(file);
+  assert.deepEqual(store.list(),[current]);
+  assert.equal(store.history(current.id).length,current.version);
+  run('changed','dev');
+  assert.equal(current.qa,undefined);
+  assert.throws(()=>run('queue','ops'),/denied/);
+});
+
+test('admin endpoints restrict access, escape content and export report',async t=>{
+  const env={LC_AGENT_DATABASE:fixture(t),LC_AGENT_OWNER_ID:'1'};
+  const app=express();
+  app.use(express.urlencoded({extended:false}));
+  app.use((req,res,next)=>{
+    req.user={id:req.headers.account,is_admin:1,account_status:'active',csrf:'test'};
+    res.page=(_,body)=>res.send(body);
+    next();
+  });
+  registerAgentAdmin(app,(_req,_res,next)=>next(),(req,res,next)=>req.body.csrf==='test'?next():res.sendStatus(403),env);
+  const server=app.listen(0,'127.0.0.1');
+  t.after(()=>server.close());
+  await once(server,'listening');
+  const url='http://127.0.0.1:'+server.address().port+'/admin/agents';
+  const headers={account:'1'};
+  const post=body=>fetch(url,{method:'POST',headers,body:new URLSearchParams(body),redirect:'manual'});
+  assert.equal((await fetch(url,{headers:{account:'2'}})).status,403);
+  assert.equal((await fetch(url+'/report')).status,403);
+  assert.equal((await post(configure)).status,403);
+  assert.equal((await post({...configure,csrf:'test'})).status,303);
+  assert.equal((await post({csrf:'test',action:'suggest',title:'<hi>',need:'test',request:randomUUID()})).status,303);
+  assert.match(await (await fetch(url,{headers})).text(),/&lt;hi&gt;/);
+  assert.match(await (await fetch(url+'/report',{headers})).text(),/No release/);
+});

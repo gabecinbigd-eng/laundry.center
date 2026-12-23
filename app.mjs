@@ -39,6 +39,7 @@ import { registerBillingRoutes, stripeWebhook } from './billing-routes.mjs';
 import { registerAccountRoutes, emailVerification, mfaChallenge } from './account-routes.mjs';
 import { validEmail, validPassword } from './account-security.mjs';
 import { userMaySignIn } from './user-subscriptions.mjs';
+import { registerAgentAdmin } from './agent-admin.mjs';
 import { registerUserAdmin } from './user-admin.mjs';
 import { registerMcpAccess } from './mcp-access.mjs';
 import { registerCatalogAdmin } from './catalog-admin.mjs';
@@ -113,6 +114,7 @@ function createApplication(origin) {
     next();
   };
 
+  registerAgentAdmin(app, privatePage, protectedWrite);
   registerUserAdmin(app, privatePage, protectedWrite);
   registerCatalogAdmin(app, privatePage, protectedWrite);
   registerRepairKits(app, privatePage, protectedWrite);
