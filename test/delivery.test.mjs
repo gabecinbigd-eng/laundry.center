@@ -18,6 +18,9 @@ test('Chicago windows, weekends, DST and work carried across days',()=>{
   const rows=[{id:1,state:'In Development'},{id:2,state:'Suggested Improvement',priority:1}];
   assert.equal(choose(rows,prior,pm).id,1);
   assert.equal(choose(rows,prior,at('2026-12-24T12:00Z')).id,1);
+  rows[0].state='Ready for Acceptance';
+  assert.equal(choose(rows,prior,am),null);
+  assert.equal(choose(rows,prior,pm).id,2);
   rows[0].state='Closed';
   assert.equal(choose(rows,prior,am),null);
   assert.equal(choose(rows,prior,pm).id,2);

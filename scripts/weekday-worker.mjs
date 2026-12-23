@@ -3,7 +3,8 @@ import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import { randomUUID, verify } from 'node:crypto';
 import { windowAt, choose } from '../delivery-window.mjs';
 import { openWorkflow, team } from '../agent-workflow.mjs';
 
@@ -12,7 +13,17 @@ const file=join(root,'workflow.sqlite');
 const command=process.argv[2] || 'tick';
 const window=windowAt(new Date());
 if (!window) { if(command!=='tick') console.log('Outside Central weekday hours'); process.exit(0); }
-const store=openWorkflow(file);
+let signed;
+if(command==='submit'){
+  const {payload,signature}=JSON.parse(readFileSync(0,'utf8'));
+  if(!verify(null,Buffer.from(payload),readFileSync(join(root,'implementation.pub')),Buffer.from(signature,'base64')))
+    throw Error('Untrusted implementation evidence');
+  signed=JSON.parse(payload);
+  if(signed.action!=='submit'|| !Number.isSafeInteger(signed.expires)||signed.expires<Date.now()||signed.expires>Date.now()+120000)
+    throw Error('Expired implementation evidence');
+}
+const store=openWorkflow(file,check=>Boolean(signed && check.action==='submit' && check.ticket===signed.ticket &&
+  check.version===signed.version && check.pr===signed.pr && check.sha===signed.sha && Date.now()<signed.expires));
 if(store.settings().paused) { if(command!=='tick') console.log('Paused'); process.exit(0); }
 const db=new DatabaseSync(file);
 db.exec(`PRAGMA busy_timeout=3000;
@@ -38,15 +49,18 @@ db.exec('COMMIT');
 const date=window.date.replaceAll('-','');
 if(command==='status'){
   console.log(JSON.stringify({window,active,events:active?store.history(active.id).map(({version,action,role,payload})=>({version,action,role,fields:JSON.parse(payload)})):[]}));
+} else if(command==='submit'){
+  if(!active || active.id!==signed.ticket || !windowAt(new Date())) throw Error('No active assignment');
+  console.log(JSON.stringify(store.apply({role:'dev',principal:'supervisor/dev'},signed)));
 } else if(command==='tick'){
   if(active?.state==='Blocked'){
     const reason=store.history(active.id).find(e=>e.action==='block');
     notify('pm','LC-'+active.id+'-blocked-v'+reason.version,
       'A dependency is blocking LC-'+active.id+'. Review the reason and responsible party in https://laundry.center/admin/agents?id='+active.id);
-  } else if (active && new Date().getTime()-Date.parse(db.prepare('SELECT started FROM dispatches WHERE date=? AND slot=?').get(window.date,window.slot).started+'Z')>45*60000) {
+  } else if (active && new Date().getTime()-Date.parse(db.prepare('SELECT started FROM dispatches WHERE date=? AND slot=?').get(window.date,window.slot).started+'Z')>75*60000) {
     const last=store.history(active.id)[0];
-    if(Date.now()-Date.parse(last.recorded+'Z')>45*60000)
-      notify('pm','LC-'+active.id+'-stalled-'+date,'No recorded progress for 45 minutes on LC-'+active.id+' ('+active.state+'). Check the Codex worker and https://laundry.center/admin/agents?id='+active.id);
+    if(Date.now()-Date.parse(last.recorded+'Z')>75*60000)
+      notify('pm','LC-'+active.id+'-stalled-'+date,'No recorded progress for 75 minutes on LC-'+active.id+' ('+active.state+'). Check the Codex worker and https://laundry.center/admin/agents?id='+active.id);
   }
 } else if (command==='record'){
   // The supervisor may file proposals and development work only. No release or approval capability.
