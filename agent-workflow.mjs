@@ -200,6 +200,7 @@ export function openWorkflow(path, verifyCandidate = () => false) {
         Object.assign(next,fields);
       }
       if(action==='resume') {
+        check(old.reviewDecision!=='rework','Fresh automated review required');
         if(old.previous==='Released') check(!coreBlockers(records,old).length,'Resolve linked core bugs first');
         if(old.previous==='In Development') check(!records.some(t=>t.state==='In Development'),'Development busy');
         // A block interrupts review. Require a new submission even if the head appears unchanged.
