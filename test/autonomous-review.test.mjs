@@ -316,3 +316,35 @@ test('credential references cannot hide longer sensitive identifiers',async()=>{
   assert.throws(()=>sanitize(JSON.stringify({raw})),/Redaction/);
   assert.ok(safeDiff('+const label=credentials.match(sample)'));
 });
+test('ticket processing cannot skip a predecessor or reuse changed evidence',t=>{
+  const {store,step}=fixture(t);
+  const stages=Object.keys(roles);
+  for(const [index,stage] of stages.entries()){
+    if(index+1<stages.length) assert.throws(()=>step(stages[index+1]),/Missing independent/);
+    if(index>=3) assert.throws(()=>begin(store,1,stage,{...context,sha:'f'.repeat(40)}),/Changed candidate/);
+    if(index<5) assert.throws(()=>releaseCheck(store,1,context));
+    step(stage);
+  }
+});
+test('ticket release denies individual stale, missing or mismatched controls',t=>{
+  const {store,step}=fixture(t);
+  for(const stage of Object.keys(roles).slice(0,-1)) step(stage);
+  const review=store.read(1);
+  for(const field of ['ci','masterSha','artifact','sha']) assert.throws(()=>releaseCheck(store,1,{...context,[field]:''}));
+  for(const key of Object.keys(review.passes)){
+    const passes={...review.passes};
+    delete passes[key];
+    assert.throws(()=>releaseCheck({read:()=>({...review,passes})},1,context));
+  }
+  assert.throws(()=>releaseCheck({read:()=>({...review,time:Date.now()-3600001})},1,context),/Repeat MASTER/);
+});
+test('fresh MASTER authorization binds exact artifact and commit',t=>{
+  const {store,step}=fixture(t);
+  for(const stage of Object.keys(roles).slice(0,-1)) step(stage);
+  assert.ok(releaseCheck(store,1,context));
+  assert.throws(()=>releaseCheck(store,1,{...context,artifact:'e'.repeat(64)}),/Changed candidate/);
+  assert.throws(()=>releaseCheck(store,1,{...context,masterSha:'f'.repeat(40)}),/MASTER changed/);
+  assert.throws(()=>releaseCheck(store,2,context),/No current MASTER/);
+  const stale={...store.read(1),time:Date.now()-3600001};
+  assert.throws(()=>releaseCheck({read:()=>stale},1,context),/Repeat MASTER/);
+});

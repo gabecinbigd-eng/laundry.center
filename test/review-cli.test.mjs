@@ -66,7 +66,7 @@ test('CLI checks a full isolated release despite a ticket outage, then invalidat
       assert(url.startsWith('https://api.github.com/repos/'+project+'/'));
       if(url.includes('/branches/')) return Response.json({name:'main',commit:{sha},protected:true});
       if(url.endsWith('/jobs')) return Response.json({jobs:[{name:'verify',head_sha:sha,conclusion:'success',steps:[{name:process.env.PRIVATE||'verify',conclusion:'success'}]}]});
-      return Response.json({workflow_runs:[{id:1,head_repository:{full_name:project},head_sha:sha,head_branch:'main',conclusion:'success',html_url:'fixture',run_attempt:1}]});
+      return Response.json({workflow_runs:[{id:1,head_repository:{full_name:project},head_sha:sha,head_branch:'main',conclusion:process.env.PRIVATE==='failed-ci'?'failure':'success',html_url:'fixture',run_attempt:1}]});
     };
   `;
   let version=1;
@@ -92,6 +92,12 @@ test('CLI checks a full isolated release despite a ticket outage, then invalidat
   assert.notEqual(run('gate',true).status,0);
   assert.notEqual(run('gate').status,0);
   assert.equal(JSON.parse(run('status').stdout).decision,'rework');
+  version++;
+  pass('prompt');pass('design');
+  const ci=run('code','failed-ci');
+  assert.notEqual(ci.status,0);
+  assert.match(ci.stderr,/Exact commit CI required/);
+  assert.notEqual(run('gate').status,0);
   for(const name of ['private'+'@invalid.test','/'+'Users/example/check']){
     version++;
     pass('prompt');pass('design');

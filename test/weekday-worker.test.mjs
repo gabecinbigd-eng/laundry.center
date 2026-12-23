@@ -1,3 +1,4 @@
+import {choose,windowAt} from '../delivery-window.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
@@ -47,11 +48,21 @@ test('hosted assignment honors pause and cutoff and requires signed exact-versio
   const signature=sign(null,Buffer.from(payload),privateKey).toString('base64');
   assert.notEqual(run('submit',{payload:payload+' ',signature}).status,0);
   assert.notEqual(run('submit',{payload,signature},now+60000).status,0);
+  const morning=windowAt(new Date(now));
+  const afternoon=windowAt(new Date(now+7*3600000));
+  const prior={...morning,ticket:1};
+  assert.notEqual(run('submit',{payload}).status,0);
+  assert.notEqual(run('submit',{payload:payload.replace('a'.repeat(40),'b'.repeat(40)),signature}).status,0);
+  assert.equal(choose(store.list(),prior,morning).id,1);
+  assert.equal(choose(store.list(),prior,afternoon).id,1);
   const result=run('submit',{payload,signature});
   assert.equal(result.status,0,result.stderr);
   assert.equal(JSON.parse(result.stdout).state,'Ready for Acceptance');
   assert.notEqual(run('submit',{payload,signature}).status,0);
   assert.equal(JSON.parse(run('status').stdout).active,null);
+  assert.equal(choose(store.list(),prior,morning),null);
+  assert.equal(choose(store.list(),prior,afternoon).id,2);
+  assert.equal(choose(store.list(),{...afternoon,ticket:1},afternoon),null);
   const pm=now+7*3600000;
   const owner={role:'owner',principal:'owner'};
   for(const n of [3,4]) store.apply(owner,{action:'bug',request:'fixture-'+n,impact:'non-core',need:'Bug '+n});
@@ -62,5 +73,17 @@ test('hosted assignment honors pause and cutoff and requires signed exact-versio
     const next=JSON.parse(run('status',{},pm).stdout).active;
     assert.equal(next.id,id+1);
     assert.equal(next.status,'Gathering Info');
+  }
+});
+test('assigned correction resumes before fresh work and canceled work is excluded',()=>{
+  const window=windowAt(new Date('2026-12-24T19:00:00Z'));
+  const fresh={id:1,state:'Ready for Development',priority:1};
+  const correction={id:2,state:'Returned for Fix',priority:4};
+  const prior={...window,ticket:2};
+  assert.equal(choose([fresh,correction],prior,window).id,2);
+  for(const state of ['Canceled','Cancelled','Deferred','Closed','Blocked']){
+    const rows=[fresh,{...correction,state}];
+    assert.equal(choose(rows,prior,window),null);
+    assert.equal(choose(rows,null,window).id,1);
   }
 });

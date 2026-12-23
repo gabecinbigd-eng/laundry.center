@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Ticket"
+  short_description: "Prepare a Laundry.center story through analysis"
+  default_prompt: "Use $create-ticket to prepare a Laundry.center ticket and stop before development."
