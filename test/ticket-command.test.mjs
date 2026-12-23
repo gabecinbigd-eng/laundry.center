@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import {openWorkflow} from '../agent-workflow.mjs';
 import {run,reserve,transport,route} from '../scripts/ticket-command.mjs';
 import {saveIntake} from '../scripts/ticket-intake.mjs';
-import {readFileSync,statSync,writeFileSync} from 'node:fs';
+import {readdirSync,readFileSync,statSync,writeFileSync} from 'node:fs';
 import {choose,windowAt} from '../delivery-window.mjs';
 
 const origin='https://github.com/gabecinbigd-eng/laundry.center.git';
@@ -62,9 +62,19 @@ test('dry runs and invalid input never reach private transport',t=>{
   for(const input of [{need:'Private',tenantId:4},{need:'workspace: private'},{need:'555-555-0100'},{need:'Customer ID: 87'},{need:'person'+'@example.invalid'},
     {need:'unsafe',action:'release'},{need:'bad',role:'ops'},{need:'unsafe',kind:'bug'},{need:'two',requestId:'invalid'}])
     assert.throws(()=>run('create',{requestId,...input},{origin,directory,send}));
-  assert.throws(()=>run('create',{need:'ok'},{origin:'another project',send}));
-  assert.equal(run('create',{need:'sample'},{origin,send,dry:true}).dry,true);
-  assert.equal(run('next',null,{origin,send,dry:true}).reserved,false);
+  assert.throws(()=>run('create',{requestId,need:'sample'},{origin:'another project',directory,send}),/Use the Laundry.center checkout/);
+  assert.equal(calls,0);
+  const board=openWorkflow(join(directory,'workflow.sqlite'));
+  const snapshot=()=>({
+    rows:board.list(),settings:board.settings(),
+    files:readdirSync(directory).sort().map(name=>[name,readFileSync(join(directory,name)),statSync(join(directory,name)).mtimeMs])
+  });
+  const before=snapshot();
+  assert.equal(run('create',{need:'sample'},{origin,directory,send,dry:true}).dry,true);
+  assert.deepEqual(snapshot(),before);
+  assert.equal(run('next',null,{origin,directory,send,dry:true}).reserved,false);
+  assert.deepEqual(snapshot(),before);
+  board.close();
   assert.throws(()=>run('create',{need:'valid request'},{origin,send}));
   assert.equal(calls,0);
 });
