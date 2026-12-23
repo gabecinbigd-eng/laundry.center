@@ -30,7 +30,7 @@ test('an intake retry reuses one record and changes conflict',t=>{
   const create=input=>run('create',{requestId,...input},{origin,send,directory:dir});
   assert.throws(()=>saveIntake({requestId,need,role:'owner'},board,db));
   const first=create({need});
-  assert.equal(first.state,'Suggested Improvement');
+  assert.equal(first.state,'Gathering Info');
   assert.equal(create({need:' '+need}).reused,true);
   assert.equal(create({need,requestId:first.requestId}).id,first.id);
   assert.throws(()=>create({need:'changed',requestId:first.requestId}),/Conflicting/);
@@ -60,7 +60,7 @@ test('respect hosted pause and existing dispatch, regular work before bugs',()=>
   const blocked={id:1,state:'Blocked'};
   const regular={id:2,state:'Ready for Development',priority:3};
   const bug={id:3,state:'Ready for Development',priority:1,kind:'bug'};
-  const wip={id:4,state:'In Development'};
+  const wip={id:4,version:2,state:'In Development'};
   assert.equal(choose([blocked,bug,regular,wip],null,window).id,wip.id);
   assert.equal(choose([blocked,bug,regular],null,window).id,regular.id);
   assert.equal(choose([blocked,bug],null,window).id,bug.id);
@@ -128,13 +128,13 @@ test('only reserved normalized records reach fixed SSH and private validation',t
     assert.deepEqual(args,['-T','fixture','cd ~/private/laundry-center-agents/runner && /opt/alt/alt-nodejs24/root/usr/bin/node scripts/ticket-intake.mjs']);
     assert.deepEqual(options.env,{PATH:'/usr/bin:/bin'});
     assert.deepEqual(JSON.parse(options.input),{requestId,need:'sample',title:'sample',kind:'ticket'});
-    return '{}';
+    return JSON.stringify({id:2,version:1,state:'Suggested Improvement',requestId,reused:false,paused:false,private:'tenant ID 123'});
   });
   const create=input=>run('create',{requestId,need:' sample ',...input},{origin,directory,send});
   assert.throws(()=>create({requestId:'intake-'+'c'.repeat(64)}));
   for(const need of ['tenant ID 42','account: private','person'+'@example.invalid']) assert.throws(()=>create({need}));
   assert.equal(count,0);
-  create({});
+  assert(!JSON.stringify(create({})).includes("tenant ID"));
   assert.equal(count,1);
   const parent={id:9,releaseId:'release-nine'};
   const bug={requestId,kind:'bug',impact:'core',parentId:'LC-9',need:'show detail'};
@@ -153,4 +153,19 @@ test('reject lookalikes and resume any existing work',()=>{
   assert.throws(()=>run('work-check',{local:0},{origin}));
   for(const state of ['Deferred','Blocked','Closed'])
     assert.equal(choose([{id:1,state}],null,windowAt(new Date('2026-12-24T13:00:00Z'))),null);
+});
+test('project active and inactive replies and capture only sanitized review fields',()=>{
+  const privateData='Tenant ID: 508';
+  for(const active of [null,{id:5,version:1,state:'In Development',need:privateData}]){
+    const response={active,events:[privateData],window:{date:'2026-12-23',minutesLeft:12,slot:'afternoon',extra:privateData}};
+    const next=()=>run('next',null,{origin,send:()=>JSON.stringify(response)});
+    assert(!JSON.stringify(next()).includes(privateData));
+    response.window.slot=privateData;
+    assert.throws(next);
+  }
+  const captured=[];
+  const submit=story=>captured.push(run('review-input',{sourceVersion:1,story,metadata:privateData},{origin}));
+  for(const value of [privateData,'person'+'@example.invalid','workspace: private']) assert.throws(()=>submit(value));
+  submit('Show the redacted queue');
+  assert.deepEqual(captured,[{sourceVersion:1,story:'Show the redacted queue'}]);
 });

@@ -338,3 +338,13 @@ test('ticket release denies individual stale, missing or mismatched controls',t=
   }
   assert.throws(()=>releaseCheck({read:()=>({...review,time:Date.now()-3600001})},1,context),/Repeat MASTER/);
 });
+test('fresh MASTER authorization binds exact artifact and commit',t=>{
+  const {store,step}=fixture(t);
+  for(const stage of Object.keys(roles).slice(0,-1)) step(stage);
+  assert.ok(releaseCheck(store,1,context));
+  assert.throws(()=>releaseCheck(store,1,{...context,artifact:'e'.repeat(64)}),/Changed candidate/);
+  assert.throws(()=>releaseCheck(store,1,{...context,masterSha:'f'.repeat(40)}),/MASTER changed/);
+  assert.throws(()=>releaseCheck(store,2,context),/No current MASTER/);
+  const stale={...store.read(1),time:Date.now()-3600001};
+  assert.throws(()=>releaseCheck({read:()=>stale},1,context),/Repeat MASTER/);
+});
