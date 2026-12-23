@@ -31,13 +31,13 @@ test('an intake retry reuses one record and changes conflict',t=>{
   assert.throws(()=>saveIntake({requestId,need,role:'owner'},board,db));
   const first=create({need});
   assert.equal(first.state,'Gathering Info');
-  assert.equal(create({need:' '+need}).reused,true);
-  assert.equal(create({need,requestId:first.requestId}).id,first.id);
-  assert.throws(()=>create({need:'changed',requestId:first.requestId}),/Conflicting/);
+  assert.deepEqual(create({need:' '+need}),first);
+  assert.equal(create({need,requestId}).id,first.id);
+  assert.throws(()=>create({need:'changed',requestId}),/Conflicting/);
   assert.equal(board.history(first.id).length,1);
   const bug={requestId:reserve(dir),sourceRelease:'sample-release',kind:'bug',need:'Heading wraps',impact:'non-core',parentId:'LC-1'};
   assert.equal(create(bug).id,2);
-  assert.equal(create(bug).reused,true);
+  assert.equal(create(bug).id,2);
   assert.equal(board.list()[0].parentId,1);
   assert.throws(()=>create({...bug,sourceRelease:undefined}),/Conflicting/);
   assert.equal(board.list().length,2);
@@ -134,7 +134,7 @@ test('only reserved normalized records reach fixed SSH and private validation',t
   assert.throws(()=>create({requestId:'intake-'+'c'.repeat(64)}));
   for(const need of ['tenant ID 42','account: private','person'+'@example.invalid']) assert.throws(()=>create({need}));
   assert.equal(count,0);
-  assert(!JSON.stringify(create({})).includes("tenant ID"));
+  assert.deepEqual(create({}),{id:2,version:1,state:'Gathering Info'});
   assert.equal(count,1);
   const parent={id:9,releaseId:'release-nine'};
   const bug={requestId,kind:'bug',impact:'core',parentId:'LC-9',need:'show detail'};
@@ -159,6 +159,8 @@ test('project active and inactive replies and capture only sanitized review fiel
   for(const active of [null,{id:5,version:1,state:'In Development',need:privateData}]){
     const response={active,events:[privateData],window:{date:'2026-12-23',minutesLeft:12,slot:'afternoon',extra:privateData}};
     const next=()=>run('next',null,{origin,send:()=>JSON.stringify(response)});
+    assert.deepEqual(next(),{active:active?{id:5,version:1,state:'WIP'}:null,
+      window:{date:'2026-12-23',minutesLeft:12,slot:'afternoon'}});
     assert(!JSON.stringify(next()).includes(privateData));
     response.window.slot=privateData;
     assert.throws(next);
@@ -168,4 +170,36 @@ test('project active and inactive replies and capture only sanitized review fiel
   for(const value of [privateData,'person'+'@example.invalid','workspace: private']) assert.throws(()=>submit(value));
   submit('Show the redacted queue');
   assert.deepEqual(captured,[{sourceVersion:1,story:'Show the redacted queue'}]);
+});
+test('review CLI submits only accepted stdout to an isolated broker stdin',async t=>{
+  const {execFileSync,spawnSync}=await import('node:child_process');
+  const {resolve}=await import('node:path');
+  const cwd=mkdtempSync(join(tmpdir(),'review-boundary-'));
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}));
+  const options={cwd,env:{PATH:'/usr/bin:/bin'},encoding:'utf8'};
+  execFileSync('git',['init','-q'],options);
+  execFileSync('git',['remote','add','origin',origin],options);
+  const captured=[];
+  function submit(input){
+    const filter=spawnSync(process.execPath,[resolve('scripts/ticket-command.mjs'),'review-input'],
+      {...options,input:JSON.stringify(input)});
+    if(filter.status!==0){
+      assert.equal(filter.stdout,'');
+      return;
+    }
+    const received=execFileSync(process.execPath,['-e','process.stdin.pipe(process.stdout)'],
+      {...options,input:filter.stdout});
+    captured.push(JSON.parse(received));
+  }
+  for(const key of ['story','plan','tests']){
+    const common=key==='story'?{sourceVersion:2}:{};
+    const before=captured.length;
+    for(const value of ['tenant ID: 987','person'+'@example.invalid'])
+      submit({...common,[key]:value});
+    assert.equal(captured.length,before);
+    const payload={...common,[key]:'Sanitized review text'};
+    submit({...payload,extra:'tenant ID: 987'});
+    assert.equal(captured.length,before+1);
+    assert.deepEqual(captured.at(-1),payload);
+  }
 });

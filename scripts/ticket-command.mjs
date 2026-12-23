@@ -74,7 +74,7 @@ export function run(action,input,{origin,dry=false,send=transport,directory=root
     const response=JSON.parse(send(create,JSON.stringify(normalized)));
     const {reused,paused}=response;
     assert(response.requestId===request&&typeof reused==='boolean'&&typeof paused==='boolean');
-    return {...ticket(response),requestId:request,reused,paused};
+    return ticket(response);
   }
   assert.equal(action,'next');
   if(dry) return {dry:true,reserved:false};
